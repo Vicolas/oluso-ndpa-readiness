@@ -1,0 +1,7 @@
+# Default branding. The branding switcher (M8) overrides this for one session;
+# a white-label deployment would load a different file per tenant.
+
+firm_name: Olùṣọ́
+tagline: Know where you stand before the audit.
+primary_colour: "#1F4E5F"
+custom_disclaimer: null

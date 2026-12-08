@@ -1,0 +1,46 @@
+# --- Secrets: never commit ---------------------------------------------------
+.env
+.env.*
+!.env.example
+.streamlit/secrets.toml
+
+# --- Official PDFs: downloaded locally, not re-hosted (brief Section 4.4) ----
+corpus/raw/
+
+# --- Pilot Mode exports: a real organisation's data, never committed ---------
+pilot_data/
+
+# --- Caches and local outputs ------------------------------------------------
+.cache/
+cache/
+outputs/
+*.log
+
+# --- Python ------------------------------------------------------------------
+__pycache__/
+*.py[cod]
+*.egg-info/
+build/
+dist/
+.venv/
+venv/
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+.coverage
+htmlcov/
+
+# --- Editors and OS ----------------------------------------------------------
+.DS_Store
+.idea/
+.vscode/
+
+# --- Local-only project brief (read from disk, never committed) --------------
+docs/BUILD_BRIEF.md
+
+# --- Local-only Claude Code context and settings ------------------------------
+CLAUDE.md
+.claude/
+
+# --- Local-only learning notes (personal; never committed) --------------------
+docs/learning/

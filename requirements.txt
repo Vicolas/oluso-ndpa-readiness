@@ -1,0 +1,9 @@
+# Runtime dependencies, pinned. Streamlit Community Cloud installs this file.
+# Add a package here only in the milestone that first uses it.
+streamlit==1.68.0
+pydantic==2.14.4
+pydantic-settings==2.16.4
+PyYAML==6.0.4
+python-dotenv==1.2.4
+# Install the oluso package itself (from src/) so `import oluso` works everywhere.
+.

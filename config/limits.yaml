@@ -1,0 +1,10 @@
+# Public-demo limits that protect the shared free-tier LLM quotas (brief Section 3.2).
+# The README "NB" box quotes these numbers, so update it if they change.
+
+session:
+  live_assessments_per_session: 3
+  chat_questions_per_session: 15
+
+upload:
+  max_file_mb: 5
+  max_rows: 50000

@@ -1,0 +1,13 @@
+# Streamlit settings shared by local runs and Streamlit Community Cloud.
+
+[theme]
+# Matches config/branding.yaml. The branding switcher (M8) overrides it per session.
+primaryColor = "#1F4E5F"
+base = "light"
+
+[browser]
+# No usage statistics sent to Streamlit (brief Section 4.2: no trackers).
+gatherUsageStats = false
+
+[client]
+showErrorDetails = false

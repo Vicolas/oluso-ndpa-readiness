@@ -1,0 +1,184 @@
+"""Configuration loading.
+
+Two kinds of configuration, kept separate on purpose:
+
+1. **Environment settings** (``Settings``): things that differ per machine or
+   deployment, and secrets. Read from environment variables and, locally, from
+   ``.env``. API keys are ``SecretStr`` so they print as ``**********`` if a
+   settings object is ever logged by mistake.
+
+2. **Project configuration** (``config/*.yaml``): versioned, reviewed data that
+   is the same everywhere: official source URLs, local PDF filenames, session
+   limits, default branding, filing deadlines. Each file is validated into a
+   Pydantic model when loaded, so a typo fails immediately with a clear error
+   instead of surfacing later as a wrong answer.
+
+This module sits outside ``core/`` because it touches the file system and the
+environment. Core code receives already-loaded values; it never reads config
+itself.
+"""
+
+from __future__ import annotations
+
+import os
+from datetime import date
+from enum import StrEnum
+from functools import lru_cache
+from pathlib import Path
+from typing import Literal
+
+import yaml
+from pydantic import BaseModel, ConfigDict, Field, HttpUrl, SecretStr
+from pydantic_settings import BaseSettings, SettingsConfigDict
+
+from oluso.core.models import Branding
+
+# --------------------------------------------------------------------------- #
+# Locating the repository
+# --------------------------------------------------------------------------- #
+
+
+def project_root() -> Path:
+    """Return the repository root.
+
+    Order of precedence:
+    1. ``OLUSO_PROJECT_ROOT``, for unusual deployments.
+    2. Three levels above this file (src/oluso/config.py), which is right for
+       an editable install and for running from a checkout.
+    3. The current working directory. Streamlit Community Cloud runs from the
+       repository root, so this covers a non-editable install there.
+    """
+    if env_root := os.environ.get("OLUSO_PROJECT_ROOT"):
+        return Path(env_root).resolve()
+    candidate = Path(__file__).resolve().parents[2]
+    if (candidate / "config").is_dir():
+        return candidate
+    return Path.cwd()
+
+
+def config_dir() -> Path:
+    return project_root() / "config"
+
+
+# --------------------------------------------------------------------------- #
+# Environment settings
+# --------------------------------------------------------------------------- #
+
+
+class Mode(StrEnum):
+    """``demo``: public, fictional data only. ``pilot``: local run for a real business."""
+
+    DEMO = "demo"
+    PILOT = "pilot"
+
+
+class Settings(BaseSettings):
+    """Per-deployment settings from environment variables (and ``.env`` locally).
+
+    Model IDs have no defaults: free-tier model names change, and the brief
+    forbids hard-coding them. Code that needs a model must handle ``None``.
+    """
+
+    model_config = SettingsConfigDict(env_file=".env", env_file_encoding="utf-8", extra="ignore")
+
+    oluso_mode: Mode = Mode.DEMO
+
+    gemini_api_key: SecretStr | None = None
+    gemini_model: str | None = None
+    groq_api_key: SecretStr | None = None
+    groq_model: str | None = None
+    ollama_host: str = "http://localhost:11434"
+    ollama_model: str | None = None
+
+
+# --------------------------------------------------------------------------- #
+# YAML project configuration
+# --------------------------------------------------------------------------- #
+
+
+class _Strict(BaseModel):
+    # Reject unknown keys so a misspelt field in YAML is an error, not ignored.
+    model_config = ConfigDict(extra="forbid", frozen=True)
+
+
+class SourceDocument(_Strict):
+    title: str
+    short_name: Literal["NDPA", "GAID"]
+    reference: str | None = None
+    issued: date | None = None
+    # Path relative to the project root. The PDF is git-ignored and never re-hosted.
+    local_file: str
+    official_page_url: HttpUrl
+    download_url: HttpUrl
+
+    def local_path(self) -> Path:
+        return project_root() / self.local_file
+
+
+class SourcesConfig(_Strict):
+    corpus_as_at: date
+    documents: dict[str, SourceDocument]
+    # NDPC's list of licensed DPCOs. Linked, never copied (brief Section 6.8).
+    dpco_list_url: HttpUrl | None = None
+
+
+class SessionLimits(_Strict):
+    live_assessments_per_session: int = Field(ge=0)
+    chat_questions_per_session: int = Field(ge=0)
+
+
+class UploadLimits(_Strict):
+    max_file_mb: float = Field(gt=0)
+    max_rows: int = Field(gt=0)
+
+
+class LimitsConfig(_Strict):
+    session: SessionLimits
+    upload: UploadLimits
+
+
+class Deadline(_Strict):
+    due: date
+    source: str
+    # Set only when an NDPC notice in the corpus extends the deadline.
+    extended_by_notice: str | None = None
+    # False until the M1 reference tests confirm ``source`` against the corpus.
+    verified: bool = False
+
+
+class DeadlinesConfig(_Strict):
+    car_deadline: Deadline
+
+
+def _read_yaml(name: str) -> dict:
+    path = config_dir() / name
+    with path.open(encoding="utf-8") as f:
+        data = yaml.safe_load(f)  # safe_load: never construct arbitrary objects
+    if not isinstance(data, dict):
+        raise ValueError(f"{path} must contain a YAML mapping at the top level")
+    return data
+
+
+@lru_cache
+def load_sources() -> SourcesConfig:
+    return SourcesConfig.model_validate(_read_yaml("sources.yaml"))
+
+
+@lru_cache
+def load_limits() -> LimitsConfig:
+    return LimitsConfig.model_validate(_read_yaml("limits.yaml"))
+
+
+@lru_cache
+def load_deadlines() -> DeadlinesConfig:
+    return DeadlinesConfig.model_validate(_read_yaml("deadlines.yaml"))
+
+
+@lru_cache
+def load_default_branding() -> Branding:
+    return Branding.model_validate(_read_yaml("branding.yaml"))
+
+
+@lru_cache
+def get_settings() -> Settings:
+    return Settings()

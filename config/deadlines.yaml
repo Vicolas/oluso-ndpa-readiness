@@ -1,0 +1,10 @@
+# Filing deadlines. Never hard-code these in code: the NDPC can extend them by notice.
+
+car_deadline:
+  # Next Compliance Audit Return deadline for UHL and EHL organisations.
+  due: 2027-03-31
+  source: GAID Art. 7(c)
+  # Only set when an NDPC notice in the corpus extends the deadline.
+  extended_by_notice: null
+  # Set to true once the M1 reference tests confirm the source text.
+  verified: false

@@ -1,0 +1,30 @@
+# Official sources for the corpus.
+# The PDFs are downloaded locally into corpus/raw/ and are git-ignored: Olùṣọ́
+# links to the NDPC rather than re-hosting official documents (brief Section 4.4).
+# Code must always read file locations from here, never hard-code a filename.
+
+# The date the corpus was downloaded and checked against the NDPC website.
+corpus_as_at: 2026-12-08
+
+documents:
+  ndpa:
+    title: Nigeria Data Protection Act, 2023
+    short_name: NDPA
+    local_file: corpus/raw/Nigeria_Data_Protection_Act_2023.pdf
+    official_page_url: https://ndpc.gov.ng/ndp-act-2023/
+    download_url: https://ndpc.gov.ng/wp-content/uploads/2024/03/Nigeria_Data_Protection_Act_2023.pdf
+
+  gaid:
+    title: Nigeria Data Protection Act (NDP Act) 2023 General Application and Implementation Directive (GAID) 2025
+    short_name: GAID
+    # Reference and issue date are taken from the build brief; confirmed against
+    # the PDF text in M1 (docs/regulatory-notes.md).
+    reference: NDPC/NDP ACT-GAID/01/2025
+    issued: 2025-03-20
+    local_file: corpus/raw/NDP-ACT-GAID-2025-MARCH-20TH.pdf
+    official_page_url: https://ndpc.gov.ng/resources/
+    # The NDPC also serves a copy under /uploads/2025/07/; M1 checks they match.
+    download_url: https://ndpc.gov.ng/wp-content/uploads/2025/03/NDP-ACT-GAID-2025-MARCH-20TH.pdf
+
+# NDPC's official list of licensed DPCOs. To be confirmed on the NDPC site in M8.
+dpco_list_url: null
