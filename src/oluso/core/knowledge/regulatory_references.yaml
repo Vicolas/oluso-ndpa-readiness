@@ -1,0 +1,458 @@
+# Regulatory reference register.
+#
+# Every regulatory rule Olùṣọ́ encodes (build brief Section 5) is listed here with
+# the provision it comes from. tests/test_regulatory_references.py proves, on every
+# run, that each reference exists in the processed corpus and that its text contains
+# the key terms of the rule. The rules engine (M4) and obligations register point at
+# these ids, so no rule can exist without a confirmed source.
+#
+# Fields
+#   id              stable id used by other files (e.g. config/deadlines.yaml)
+#   ref             canonical reference (see src/oluso/core/citations/refs.py)
+#   claim           the rule in a few words, as the code will rely on it
+#   terms           phrases that must appear in the referenced text. Matching ignores
+#                   case, repeated spaces and curly-vs-straight quotes and dashes.
+#   items           optional: {kind: letter|roman|number, count: N} list items the
+#                   provision must contain (e.g. 13 sectors)
+#   test_passed     written by `make inspect-corpus` from check_reference(): true when
+#                   the reference resolves, every term is present and any item count
+#                   matches. Never edit by hand; tests/test_regulatory_references.py
+#                   fails if it disagrees with a fresh check.
+#   human_reviewed  set only by the project owner after reading the quoted text against
+#                   the printed PDF (docs/review/M01-human-review-checklist.md).
+#   note            optional: why an entry is unconfirmed, or oddities in the text
+#
+# The rules engine (M4) may use an entry only when test_passed AND human_reviewed
+# are both true (ReferenceEntry.usable).
+#
+# corpus_version: NDPA-2023 / GAID-2025 (corpus as at 2026-12-08)
+
+corpus_version: NDPA-2023 / GAID-2025
+effective_from: 2026-12-08
+
+references:
+  # ---------------------------------------------------------------- 5.1 Instruments
+  - id: REF-GAID-REFERENCE-NUMBER
+    ref: GAID Title
+    claim: The GAID's reference number is NDPC/NDP ACT-GAID/01/2025.
+    terms: ["GENERAL APPLICATION AND IMPLEMENTATION DIRECTIVE", "NDPC/NDP ACT-GAID/01/2025"]
+    test_passed: true
+    human_reviewed: true
+
+  - id: REF-GAID-ISSUED
+    ref: GAID Closing
+    claim: The GAID was issued on the 20th day of March 2025.
+    terms: ["20th", "Day of March, 2025", "National Commissioner"]
+    test_passed: true
+    human_reviewed: true
+    note: >-
+      Extraction artefact, not an error in the text: the day "20th" is printed above the
+      dashed line in "Issued under my hand this ----- Day of March, 2025", so it extracts
+      first. The Library reader shows it as "Issued under my hand this 20th day of March,
+      2025" (core/knowledge/display_corrections.yaml).
+
+  - id: REF-GAID-REPLACES-NDPR
+    ref: GAID Art. 3(3)
+    claim: On issue of the GAID, the Commission ceases to apply the NDPR 2019.
+    terms: ["cease to apply", "Nigeria Data Protection Regulation (NDPR) 2019"]
+    test_passed: true
+    human_reviewed: true
+    note: >-
+      The corpus names the NDPR 2019 only. The "NDPR Implementation Framework" that the
+      brief mentions is not named anywhere in the corpus.
+
+  # ------------------------------------------- 5.2 Who must register (Art. 8 and 9)
+  - id: REF-MAJOR-IMPORTANCE-DEFINITION
+    ref: NDPA s.65
+    claim: The NDPA defines a data controller or processor of major importance.
+    terms:
+      - "data controller or data processor of major importance"
+      - "particular value or significance to the economy, society or security of Nigeria"
+    test_passed: true
+    human_reviewed: true
+
+  - id: REF-ART8-MAJOR-IMPORTANCE
+    ref: GAID Art. 8(1)
+    claim: Major importance follows NDPA s.65.
+    terms: ["Section 65 of the NDP Act", "major importance", "value or significance"]
+    test_passed: true
+    human_reviewed: true
+
+  - id: REF-ART8-OPERATING-IN-NIGERIA
+    ref: GAID Art. 8(2)
+    claim: Operating in Nigeria includes targeting data subjects in Nigeria without being domiciled there.
+    terms: ["Operating in Nigeria", "targets a data subject in Nigeria", "may not be domiciled"]
+    test_passed: true
+    human_reviewed: true
+
+  - id: REF-ART8-SIGNIFICANCE-FACTORS
+    ref: GAID Art. 8(3)
+    claim: Factors the Commission considers when assessing value or significance.
+    terms: ["sensitivity of the personal data", "cross-border data flows", "Number of data subjects"]
+    items: {kind: letter, count: 9}
+    test_passed: true
+    human_reviewed: true
+
+  - id: REF-ART8-THREE-LEVELS
+    ref: GAID Art. 8(4)
+    claim: Three levels of major data processing - UHL, EHL and OHL.
+    terms: ["Ultra-High Level (UHL)", "Extra-High Level (EHL)", "Ordinary-High Level (OHL)"]
+    test_passed: true
+    human_reviewed: true
+
+  - id: REF-ART8-SCHEDULE-7
+    ref: GAID Art. 8(5)
+    claim: Classes and fees are set by the Guidance Notice reproduced as Schedule 7.
+    terms: ["Schedule 7", "fees payable"]
+    test_passed: true
+    human_reviewed: true
+
+  - id: REF-REG-FILING-SYSTEM
+    ref: GAID Sch. 7 para. 1(1)
+    claim: Registration requires keeping or accessing a filing system for personal data, plus one trigger.
+    terms: ["major importance", "filing system (whether analogue or digital)"]
+    test_passed: true
+    human_reviewed: true
+
+  - id: REF-REG-200-IN-SIX-MONTHS
+    ref: GAID Sch. 7 para. 1(1)(a)
+    claim: Trigger (a) - more than 200 data subjects in six months.
+    terms: ["more than Two-Hundred (200) data subjects", "six (6) months"]
+    test_passed: true
+    human_reviewed: true
+
+  - id: REF-REG-COMMERCIAL-ICT
+    ref: GAID Sch. 7 para. 1(1)(b)
+    claim: Trigger (b) - commercial ICT services on devices holding others' personal data.
+    terms: ["commercial Information Communication Technology (ICT) services", "belongs to another individual"]
+    test_passed: true
+    human_reviewed: true
+
+  - id: REF-REG-LISTED-SECTORS
+    ref: GAID Sch. 7 para. 1(1)(c)
+    claim: Trigger (c) - processing personal data in one of 13 listed sectors.
+    terms:
+      - "Aviation"
+      - "Communication"
+      - "Education"
+      - "Electric Power"
+      - "Export and Import"
+      - "Financial"
+      - "Health"
+      - "Hospitality"
+      - "Insurance"
+      - "Oil and Gas"
+      - "Tourism"
+      - "E-Commerce"
+      - "Public Service"
+    items: {kind: roman, count: 13}
+    test_passed: true
+    human_reviewed: true
+
+  - id: REF-REG-HOUSEHOLD-EXCLUDED
+    ref: GAID Sch. 7 para. 1(2)
+    claim: Purely personal or household processing is excluded from designation.
+    terms: ["Section 3 of the NDP Act", "personal or household purposes"]
+    test_passed: true
+    human_reviewed: true
+
+  - id: REF-NDPA-HOUSEHOLD-EXEMPTION
+    ref: NDPA s.3(1)
+    claim: The NDPA does not apply to processing solely for personal or household purposes.
+    terms: ["shall not apply", "solely for personal or household purposes"]
+    test_passed: true
+    human_reviewed: true
+
+  - id: REF-UHL-FACTORS
+    ref: GAID Sch. 7 para. 2(2)
+    claim: UHL - any 4 of 6 factors, including more than 5,000 data subjects.
+    terms: ["Ultra-High Level (UHL)", "over Five-Thousand (5,000) data subjects", "any four (4) of the foregoing factors"]
+    items: {kind: letter, count: 6}
+    test_passed: true
+    human_reviewed: true
+
+  - id: REF-EHL-FACTORS
+    ref: GAID Sch. 7 para. 2(3)
+    claim: EHL - any 4 of 7 factors, including government establishment and more than 1,000 data subjects.
+    terms: ["Extra-High Level (EHL)", "establishment of government", "over One-Thousand (1,000) data subjects", "any four (4) of the foregoing factors"]
+    items: {kind: letter, count: 7}
+    test_passed: true
+    human_reviewed: true
+
+  - id: REF-OHL-FACTORS
+    ref: GAID Sch. 7 para. 2(4)
+    claim: OHL - any 4 of 6 factors, including vulnerability, systematic processing and more than 200 data subjects.
+    terms: ["Ordinary-High Level", "vulnerability of data subjects", "systematic or automated manner", "over Two-Hundred (200) data subjects", "any four (4) of the foregoing factors"]
+    items: {kind: letter, count: 6}
+    test_passed: true
+    human_reviewed: true
+    note: >-
+      The heading in the corpus reads "Ordinary-High Level (MDP-OHL)"; para. 2(1)(a)
+      also reads "Ultra-High (UHL)" without "Level". Wording only; no effect on the rule.
+
+  - id: REF-UHL-LIST-AND-FEE
+    ref: GAID Sch. 7 para. 3(1)(a)
+    claim: UHL registration fee N250,000 and the 11 listed UHL types.
+    terms: ["Ultra-High Level (UHL)", "N250,000", "Commercial banks", "Telecommunication companies", "Payment gateway service providers", "Fintechs"]
+    items: {kind: roman, count: 11}
+    test_passed: true
+    human_reviewed: true
+
+  - id: REF-UHL-VOLUME
+    ref: GAID Sch. 7 para. 3(1)(b)
+    claim: Others processing more than 5,000 data subjects in six months are UHL.
+    terms: ["over Five-Thousand (5,000) data subjects in six (6) months", "Ultra-High Level (UHL)"]
+    test_passed: true
+    human_reviewed: true
+
+  - id: REF-EHL-LIST-AND-FEE
+    ref: GAID Sch. 7 para. 3(1)(c)
+    claim: EHL registration fee N100,000 and the 5 listed EHL types.
+    terms: ["Extra-High Level (EHL)", "N100,000", "Micro Finance Banks", "Higher Institutions", "tertiary or secondary medical services", "Mortgage Banks"]
+    items: {kind: roman, count: 5}
+    test_passed: true
+    human_reviewed: true
+
+  - id: REF-EHL-VOLUME
+    ref: GAID Sch. 7 para. 3(1)(d)
+    claim: Others processing over 1,000 but less than 5,000 data subjects in six months are EHL.
+    terms: ["over One-Thousand (1,000) data subjects but less than Five-Thousand (5,000)", "six (6) months", "MDP-EHL"]
+    test_passed: true
+    human_reviewed: true
+    note: >-
+      Boundary gap: "over 1,000 but less than 5,000" (EHL) and "over 5,000" (UHL) leave
+      exactly 5,000 in no band, and "over 200 but less than 1000" (OHL) leaves exactly
+      1,000 in no band. The classifier (M4) must return "needs professional
+      confirmation" at these values. The text also says "Apart from those mentioned in
+      sub-paragraph 3(1)(e)", which appears to mean 3(1)(c).
+
+  - id: REF-OHL-LIST-AND-FEE
+    ref: GAID Sch. 7 para. 3(1)(e)
+    claim: OHL registration fee N10,000 and the 6 listed OHL types.
+    terms: ["Ordinary High Level (OHL)", "N10,000", "Primary and Secondary Schools", "Corporate Training Service Providers", "Primary Health Centres", "Independent Medical Laboratories", "less than fifty (50) suites", "more than Two-Hundred (200) data subjects for commercial purposes"]
+    items: {kind: roman, count: 6}
+    test_passed: true
+    human_reviewed: true
+    note: >-
+      The corpus says "Hotels and Guest Houses with less than fifty (50) suites" (the brief
+      says hotels only) and "Processors who process sensitive personal of more than..."
+      (the word "data" is missing in the original).
+
+  - id: REF-OHL-VOLUME
+    ref: GAID Sch. 7 para. 3(1)(f)
+    claim: Others processing over 200 but less than 1,000 data subjects in six months are OHL.
+    terms: ["over Two-Hundred (200) data subjects but less than One-Thousand (1000)", "six (6) months", "MDP-OHL"]
+    test_passed: true
+    human_reviewed: true
+    note: >-
+      The text says "Apart from those mentioned in sub-paragraph 3(1)(g)"; there is no
+      3(1)(g), so this appears to mean 3(1)(e). It also prints "Apa rt" for "Apart".
+
+  - id: REF-PROCESSOR-FEE
+    ref: GAID Sch. 7 para. 7(1)
+    claim: A UHL controller pays N5,000 per processor engaged within twelve months.
+    terms: ["MDP-UHL", "Five-Thousand-naira", "for each processor it engages", "twelve (12) months"]
+    test_passed: true
+    human_reviewed: true
+    note: The amount is printed "(N5, 000)" with a space; the words "Five-Thousand-naira" are unambiguous.
+
+  - id: REF-PROCESSOR-FEE-TRANSFER-EXCEPTION
+    ref: GAID Sch. 7 para. 7(2)
+    claim: No processor fee for a replacement processor within twelve calendar months.
+    terms: ["transfers the data processing activity", "new processor", "twelve (12) calendar months"]
+    test_passed: true
+    human_reviewed: true
+
+  - id: REF-PROCESSOR-FEE-OHL-EXCEPTION
+    ref: GAID Sch. 7 para. 7(3)
+    claim: No processor fee for a processor whose OHL registration renewal the controller pays.
+    terms: ["renewal of registration", "category of OHL", "shall not be required to pay data processing fee"]
+    test_passed: true
+    human_reviewed: true
+
+  - id: REF-ART9-REGISTER
+    ref: GAID Art. 9(1)
+    claim: Designated entities register under the Schedule 7 Guidance Notice.
+    terms: ["shall register with the Commission", "Schedule 7"]
+    test_passed: true
+    human_reviewed: true
+
+  - id: REF-ART9-UHL-EHL-REGISTER-ONCE
+    ref: GAID Art. 9(2)
+    claim: UHL and EHL register once and file a CAR annually.
+    terms: ["UHL or EHL", "register once", "file CAR annually"]
+    test_passed: true
+    human_reviewed: true
+
+  - id: REF-ART9-OHL-RENEW
+    ref: GAID Art. 9(3)
+    claim: OHL renews registration annually and does not file a CAR.
+    terms: ["OHL", "renew its registration", "annual basis", "not be required to file annual CAR"]
+    test_passed: true
+    human_reviewed: true
+
+  - id: REF-ART9-SIGNIFICANT-CHANGE
+    ref: GAID Art. 9(4)
+    claim: Significant changes are reported within 60 days.
+    terms: ["significant change", "sixty (60) days"]
+    test_passed: true
+    human_reviewed: true
+
+  - id: REF-ART9-DEREGISTRATION
+    ref: GAID Art. 9(5)
+    claim: An entity that no longer qualifies may request removal from the register.
+    terms: ["no longer qualifies", "request removal from the register"]
+    test_passed: true
+    human_reviewed: true
+
+  - id: REF-ART9-OUTSTANDING-FEES
+    ref: GAID Art. 9(6)
+    claim: Outstanding fees remain due after removal.
+    terms: ["outstanding fees"]
+    test_passed: true
+    human_reviewed: true
+
+  - id: REF-ART9-PUBLIC-REGISTER
+    ref: GAID Art. 9(7)
+    claim: The Commission publishes the register and updates it at least annually.
+    terms: ["publish on its website the register", "at least once annually"]
+    test_passed: true
+    human_reviewed: true
+
+  # --------------------------------------- 5.3 CAR and the DPO report (Art. 7, 10, 13)
+  - id: REF-CAR-DEADLINE
+    ref: GAID Art. 7(c)
+    claim: UHL and EHL file a CAR by 31 March each year.
+    terms: ["Ultra High Level and Extra-High Level", "Compliance Audit Returns (CAR)", "31st of March of each year"]
+    test_passed: true
+    human_reviewed: true
+
+  - id: REF-CAR-ANNUAL-SCHEDULE-2
+    ref: GAID Art. 10(6)
+    claim: The annual CAR uses the Schedule 2 template.
+    terms: ["file CAR on an annual basis", "Schedule 2"]
+    test_passed: true
+    human_reviewed: true
+
+  - id: REF-CAR-ESTABLISHED-BEFORE
+    ref: GAID Art. 10(7)
+    claim: Entities established before 12 June 2023 file by 31 March each year.
+    terms: ["established before the 12th day of June, 2023", "31st of March each year"]
+    test_passed: true
+    human_reviewed: true
+
+  - id: REF-CAR-ESTABLISHED-AFTER
+    ref: GAID Art. 10(8)
+    claim: Entities established after 12 June 2023 file within 15 months, then annually.
+    terms: ["established after the 12th day of June 2023", "fifteen (15) months after its establishment", "annually"]
+    test_passed: true
+    human_reviewed: true
+
+  - id: REF-CAR-LATE-PENALTY
+    ref: GAID Art. 10(9)
+    claim: Late filing attracts a penalty of 50% of the filing fee.
+    terms: ["administrative penalty", "50% of the stipulated CAR filing fee"]
+    test_passed: true
+    human_reviewed: true
+
+  - id: REF-CAR-FEES-SCHEDULE-10
+    ref: GAID Art. 10(10)
+    claim: UHL and EHL CAR filing fees are in Schedule 10.
+    terms: ["CAR filing fees for UHL and EHL", "Schedule 10"]
+    test_passed: true
+    human_reviewed: true
+
+  - id: REF-CAR-ADDITIONAL-INFO
+    ref: GAID Art. 10(11)
+    claim: The Commission may direct that additional information be provided.
+    terms: ["additional information"]
+    test_passed: true
+    human_reviewed: true
+
+  - id: REF-CAR-PORTAL
+    ref: GAID Art. 10(12)
+    claim: CAR filing is via the Commission's automated platform or portal.
+    terms: ["automated platform or portal"]
+    test_passed: true
+    human_reviewed: true
+    note: The text refers to the filing "prescribed in Sub-Article 8"; annual filing is in Art. 10(6)-(8).
+
+  - id: REF-CAR-CERTIFICATE
+    ref: GAID Art. 10(13)
+    claim: The Commission (not Olùṣọ́) may issue a CAR certificate.
+    terms: ["Compliance Audit Returns Certificate"]
+    test_passed: true
+    human_reviewed: true
+
+  - id: REF-CAR-THROUGH-DPCO
+    ref: GAID Art. 10(14)
+    claim: UHL and EHL file their CAR through a licensed DPCO unless the Commission approves otherwise.
+    terms: ["Except as otherwise approved by the Commission", "UHL and EHL", "Data Protection Compliance Organisation (DPCO)", "Section 33 of the NDP Act"]
+    test_passed: true
+    human_reviewed: true
+
+  - id: REF-DPO-REPORT-VERIFIED-BY-DPCO
+    ref: GAID Art. 13(4)
+    claim: The DPO's semi-annual report is verified by a DPCO during the compliance audit.
+    terms: ["verified by a DPCO", "compliance audit"]
+    test_passed: true
+    human_reviewed: true
+
+  - id: REF-NDPA-DPCO-LICENSING
+    ref: NDPA s.33
+    claim: The Commission may license persons to monitor, audit and report on compliance (DPCOs).
+    terms: ["may license", "monitor, audit and report on compliance"]
+    test_passed: true
+    human_reviewed: true
+
+  - id: REF-NDPA-DPO
+    ref: NDPA s.32(1)
+    claim: A data controller of major importance designates a Data Protection Officer.
+    terms: ["data controller of major importance shall designate a Data Protection Officer"]
+    test_passed: true
+    human_reviewed: true
+
+  - id: REF-CAR-FEE-UHL
+    ref: GAID Sch. 10
+    claim: >-
+      UHL CAR filing fees - band A (50,000 data subjects and above) N1,000,000; band B
+      (25,000-49,999) N750,000; band C (below 25,000) N500,000.
+    # Schedule 10 is a table. Extraction puts each fee after the band's first words
+    # ("A – 50,000 data 1,000,000 subjects and above"), so these terms tie each band to
+    # its fee. Pairing confirmed by the project owner against the printed PDF.
+    terms:
+      - "Ultra-High Level – UHL"
+      - "A – 50,000 data 1,000,000 subjects and above"
+      - "B – 25,000-49,999 750,000 data subjects"
+      - "C – below 25,000 data 500,000 subjects"
+    test_passed: true
+    human_reviewed: true
+
+  # EHL fees are split by band: bands A and C are clear in the printed PDF; band B
+  # is printed reversed and stays unconfirmed (see docs/regulatory-notes.md).
+  - id: REF-CAR-FEE-EHL-A
+    ref: GAID Sch. 10
+    claim: EHL CAR filing fee - band A (10,000 data subjects and above) N250,000.
+    terms: ["Extra-High Level – EHL", "A – 10,000 data 250,000 subjects and above"]
+    test_passed: true
+    human_reviewed: true
+
+  - id: REF-CAR-FEE-EHL-B
+    ref: GAID Sch. 10
+    claim: EHL CAR filing fee - band B N200,000; the band is printed as "5,000-2,500".
+    terms: ["Extra-High Level – EHL", "B – 5,000-2,500 data 200,000 subjects"]
+    test_passed: true
+    human_reviewed: false
+    note: >-
+      The printed PDF (confirmed by the project owner) gives band B as "5,000-2,500 data
+      subjects": the range is reversed, so 2,500-9,999 data subjects is not clearly
+      defined. M4 must not present this fee as certain: for an EHL organisation with
+      2,500-9,999 data subjects, show "N200,000 per GAID Schedule 10, but the band is
+      unclear in the official text; confirm with the NDPC or your DPCO".
+
+  - id: REF-CAR-FEE-EHL-C
+    ref: GAID Sch. 10
+    claim: EHL CAR filing fee - band C (below 2,500 data subjects) N100,000.
+    terms: ["Extra-High Level – EHL", "C – below 2,500 data 100,000 subjects"]
+    test_passed: true
+    human_reviewed: true

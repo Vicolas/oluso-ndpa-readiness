@@ -27,6 +27,10 @@ Repository = "https://github.com/Vicolas/oluso-ndpa-readiness"
 [tool.setuptools.packages.find]
 where = ["src"]
 
+[tool.setuptools.package-data]
+# Versioned regulatory data ships with the code that reads it.
+"oluso.core.knowledge" = ["*.yaml"]
+
 [tool.pytest.ini_options]
 testpaths = ["tests"]
 addopts = "-ra --strict-markers"

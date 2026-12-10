@@ -64,14 +64,52 @@ class LLMResult(BaseModel):
     output_tokens: int | None = None
 
 
-class Chunk(BaseModel):
-    """A retrievable piece of the NDPA or GAID, with the metadata needed to cite it."""
+Instrument = Literal["NDPA", "GAID"]
 
-    chunk_id: str
-    instrument: Literal["NDPA", "GAID"]
+
+class CorpusUnit(BaseModel):
+    """One citable provision, whole and unsplit: an NDPA section, a GAID article,
+    a GAID schedule (or one numbered paragraph of Schedule 7), or a preamble.
+
+    ``section_or_article`` is the canonical unit reference used in citations,
+    e.g. ``"s.32"``, ``"Art. 10"``, ``"Sch. 7 para. 2"``, ``"Preamble"``.
+    In ``text``, every numbered or lettered sub-provision such as ``(14)``,
+    ``(c)``, ``c)`` or ``iv.`` starts on a new line, so a citation like
+    ``Art. 10(14)`` can be resolved to the exact words it points at.
+    """
+
+    model_config = ConfigDict(frozen=True)
+
+    unit_id: str
+    instrument: Instrument
     part: str | None = None
     section_or_article: str
     title: str | None = None
     page: int
+    page_end: int
+    text: str
+    # The PDF page on which each line of ``text`` (split on "\n") starts. The
+    # chunker uses it to give each chunk accurate page numbers.
+    line_pages: tuple[int, ...]
+    corpus_version: str
+
+
+class Chunk(BaseModel):
+    """A retrievable piece of the NDPA or GAID, with the metadata needed to cite it.
+
+    Long units are split into several chunks; ``unit_id`` points back to the
+    whole provision.
+    """
+
+    model_config = ConfigDict(frozen=True)
+
+    chunk_id: str
+    unit_id: str
+    instrument: Instrument
+    part: str | None = None
+    section_or_article: str
+    title: str | None = None
+    page: int
+    page_end: int
     text: str
     corpus_version: str

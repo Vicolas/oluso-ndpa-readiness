@@ -117,9 +117,14 @@ class SourceDocument(_Strict):
 
 class SourcesConfig(_Strict):
     corpus_as_at: date
+    corpus_version: str
+    processed_dir: str
     documents: dict[str, SourceDocument]
     # NDPC's list of licensed DPCOs. Linked, never copied (brief Section 6.8).
     dpco_list_url: HttpUrl | None = None
+
+    def processed_path(self) -> Path:
+        return project_root() / self.processed_dir
 
 
 class SessionLimits(_Strict):
@@ -140,10 +145,12 @@ class LimitsConfig(_Strict):
 class Deadline(_Strict):
     due: date
     source: str
+    # Id in src/oluso/core/knowledge/regulatory_references.yaml. The deadline is
+    # confirmed only when that entry is usable (test_passed and human_reviewed);
+    # the status lives in the register alone, so it cannot drift out of step.
+    reference_id: str
     # Set only when an NDPC notice in the corpus extends the deadline.
     extended_by_notice: str | None = None
-    # False until the M1 reference tests confirm ``source`` against the corpus.
-    verified: bool = False
 
 
 class DeadlinesConfig(_Strict):

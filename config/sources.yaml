@@ -5,6 +5,10 @@
 
 # The date the corpus was downloaded and checked against the NDPC website.
 corpus_as_at: 2026-12-08
+# Stamped on every unit and chunk; change it when a new instrument version is added.
+corpus_version: NDPA-2023 / GAID-2025
+# Where `make build-corpus` writes units, chunks and the manifest (committed).
+processed_dir: corpus/processed
 
 documents:
   ndpa:
@@ -23,8 +27,9 @@ documents:
     issued: 2025-03-20
     local_file: corpus/raw/NDP-ACT-GAID-2025-MARCH-20TH.pdf
     official_page_url: https://ndpc.gov.ng/resources/
-    # The NDPC also serves a copy under /uploads/2025/07/; M1 checks they match.
+    # The NDPC also serves a copy under /uploads/2025/07/. On 2026-12-09 both copies
+    # were byte-identical (SHA-256 e4359e90...cc5a); see docs/regulatory-notes.md.
     download_url: https://ndpc.gov.ng/wp-content/uploads/2025/03/NDP-ACT-GAID-2025-MARCH-20TH.pdf
 
 # NDPC's official list of licensed DPCOs. To be confirmed on the NDPC site in M8.
-dpco_list_url: null
+dpco_list_url:

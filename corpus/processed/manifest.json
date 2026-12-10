@@ -1,0 +1,32 @@
+{
+  "attribution": "Text extracted from official publications of the Federal Republic of Nigeria and the Nigeria Data Protection Commission (NDPC). The original PDFs are not redistributed; download them from the NDPC links in this manifest. Processed text may contain extraction errors: verify against the official documents on the NDPC website.",
+  "chunking": {
+    "max_words": 350,
+    "overlap_max_words": 80
+  },
+  "corpus_as_at": "2026-12-08",
+  "corpus_version": "NDPA-2023 / GAID-2025",
+  "documents": [
+    {
+      "chunks": 77,
+      "download_url": "https://ndpc.gov.ng/wp-content/uploads/2024/03/Nigeria_Data_Protection_Act_2023.pdf",
+      "local_file": "corpus/raw/Nigeria_Data_Protection_Act_2023.pdf",
+      "official_page_url": "https://ndpc.gov.ng/ndp-act-2023/",
+      "sha256": "5bfb22cf7b344e92ecca9b80decf73db694a0d1000c4f42188f46e047d8df075",
+      "short_name": "NDPA",
+      "title": "Nigeria Data Protection Act, 2023",
+      "units": 67
+    },
+    {
+      "chunks": 129,
+      "download_url": "https://ndpc.gov.ng/wp-content/uploads/2025/03/NDP-ACT-GAID-2025-MARCH-20TH.pdf",
+      "local_file": "corpus/raw/NDP-ACT-GAID-2025-MARCH-20TH.pdf",
+      "official_page_url": "https://ndpc.gov.ng/resources/",
+      "sha256": "e4359e90c9a11cd772f9605c797d6f36af000c58a27bfba251fa37a89824cc5a",
+      "short_name": "GAID",
+      "title": "Nigeria Data Protection Act (NDP Act) 2023 General Application and Implementation Directive (GAID) 2025",
+      "units": 72
+    }
+  ],
+  "parser_version": "1.1.0"
+}

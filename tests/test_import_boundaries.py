@@ -42,6 +42,10 @@ FORBIDDEN = {
     "redis",
     "requests",
     "httpx",
+    # PDF parsing is offline tooling (oluso.corpus), never domain logic
+    "pdfplumber",
+    "pdfminer",
+    "oluso.corpus",
     # Outer layers of this package
     "oluso.adapters",
     "oluso.services",

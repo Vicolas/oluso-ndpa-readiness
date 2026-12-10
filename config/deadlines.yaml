@@ -4,7 +4,9 @@ car_deadline:
   # Next Compliance Audit Return deadline for UHL and EHL organisations.
   due: 2027-03-31
   source: GAID Art. 7(c)
+  # The register entry that proves `source` against the corpus (GAID Art. 7(c),
+  # PDF page 13). Its test_passed and human_reviewed fields are the deadline's
+  # status: the rules engine uses the deadline only when both are true.
+  reference_id: REF-CAR-DEADLINE
   # Only set when an NDPC notice in the corpus extends the deadline.
   extended_by_notice: null
-  # Set to true once the M1 reference tests confirm the source text.
-  verified: false

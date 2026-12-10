@@ -4,3 +4,5 @@ pytest==9.2.0
 ruff==0.17.6
 pre-commit==4.7.0
 detect-secrets==1.5.0
+# Offline corpus build only (make build-corpus); not needed by the deployed app.
+pdfplumber==0.11.11

@@ -1,0 +1,24 @@
+# Display corrections for the Library reader (M8).
+#
+# These fix extraction artefacts (where text comes out of the PDF in the wrong
+# order), never the wording of the law. The processed corpus, retrieval and the
+# reference tests always use the text exactly as extracted; only the reader
+# shows the corrected form. Every correction must be confirmed by the project
+# owner against the printed PDF, and `find` must occur exactly once in its unit
+# (tested), so a parser change cannot silently disable or misapply one.
+#
+# Fields
+#   unit_id   processed unit the correction applies to (corpus/processed/units.jsonl)
+#   find      exact extracted text to replace
+#   replace   what the reader shows instead
+#   reason    why the extracted order is wrong
+#   reference register entry that records the artefact
+
+corrections:
+  - unit_id: gaid-closing
+    find: "20th Issued under my hand this -------------------Day of March, 2025"
+    replace: "Issued under my hand this 20th day of March, 2025"
+    reason: >-
+      "20th" is printed above the dashed line, so extraction puts it before the
+      sentence. Confirmed against the printed PDF by the project owner (M1 review).
+    reference: REF-GAID-ISSUED

@@ -23,6 +23,7 @@ from oluso.config import (
 def test_sources_config_loads_with_agreed_values() -> None:
     sources = load_sources()
     assert sources.corpus_as_at == date(2026, 12, 8)
+    assert sources.corpus_version == "NDPA-2023 / GAID-2025"
     assert set(sources.documents) == {"ndpa", "gaid"}
     for doc in sources.documents.values():
         assert doc.local_file.startswith("corpus/raw/")
@@ -41,12 +42,12 @@ def test_limits_match_brief_defaults() -> None:
     assert limits.session.chat_questions_per_session == 15
 
 
-def test_car_deadline_is_unverified_until_m1() -> None:
+def test_car_deadline_values() -> None:
     car = load_deadlines().car_deadline
     assert car.due == date(2027, 3, 31)
     assert car.source == "GAID Art. 7(c)"
+    assert car.reference_id == "REF-CAR-DEADLINE"
     assert car.extended_by_notice is None
-    assert car.verified is False
 
 
 def test_default_branding_is_oluso() -> None:
@@ -55,11 +56,12 @@ def test_default_branding_is_oluso() -> None:
     assert branding.tenant_id is None
 
 
-def test_unknown_yaml_key_is_rejected() -> None:
-    with pytest.raises(ValidationError):
-        DeadlinesConfig.model_validate(
-            {"car_deadline": {"due": "2027-03-31", "source": "x", "verifed": True}}
-        )
+@pytest.mark.parametrize("key", ["verifed", "verified"])
+def test_unknown_yaml_key_is_rejected(key: str) -> None:
+    # "verified" was removed: the deadline's status lives in the reference register.
+    car = {"due": "2027-03-31", "source": "x", "reference_id": "REF-X", key: True}
+    with pytest.raises(ValidationError, match=key):
+        DeadlinesConfig.model_validate({"car_deadline": car})
 
 
 def test_settings_default_to_demo_mode_without_model_ids(monkeypatch) -> None:
