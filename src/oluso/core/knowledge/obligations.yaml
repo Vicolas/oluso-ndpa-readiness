@@ -182,7 +182,7 @@ obligations:
     related_documents: [dpia_template]
 
   - id: OBL-SOFTWARE-001
-    title: Meet the GAID's duties for data processing software that tracks or contacts people
+    title: Apply the NDPA to software that tracks or contacts people
     refs: [REF-OBL-SOFTWARE-DEPLOYMENT]
     applies_when: [deploys_tracking_software]
     evidence_questions:

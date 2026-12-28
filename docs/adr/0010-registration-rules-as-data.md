@@ -27,10 +27,10 @@ the NDPC issues new notices, and a white-label version must be able to update th
   (the U09 rule, applied only where para. 4 fits; (a), (b) and (c) alike, as the law lists them
   with the same standing); listed types in two classes; fewer than four factors where no list
   or band decides.
-- **The list decides a listed type's class.** Para. 3's volume bands add organisations
-  "apart from those mentioned" in the lists; the 2024 Guidance Notice shows the GAID's
-  cross-references in 3(1)(d) and (f) are copying slips. A volume band pointing elsewhere is
-  shown as a note, not a conflict (docs/regulatory-notes.md).
+- **The list decides a listed type's class, except upwards.** Numbers pointing to a lower class
+  never move a named type down (shown as a note). Numbers pointing to a higher class give
+  "needs professional confirmation", because read literally para. 3(1)(b) and (d) cover every
+  organisation not on their own class's list (docs/regulatory-notes.md).
 - **No band, no answer.** Exactly 1,000 or 5,000 data subjects get no class. The EHL CAR fee
   band printed "5,000-2,500" is read as 2,500-9,999 and always shown with its doubt.
 - **Only confirmed sources decide.** A decision resting on a register entry that is not

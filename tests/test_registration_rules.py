@@ -252,11 +252,28 @@ def test_exact_band_edges_need_confirmation(count: int) -> None:
     assert any(f.code == "volume-boundary" for f in result.needs_confirmation)
 
 
-def test_large_microfinance_bank_is_classed_by_its_list() -> None:
-    # A microfinance bank (EHL by list) with over 5,000 data subjects stays EHL.
+def test_numbers_above_the_listed_class_need_confirmation() -> None:
+    # Read literally, para. 3(1)(b) puts any organisation not on the UHL list with over
+    # 5,000 data subjects in UHL: a microfinance bank (EHL list) with 8,000 is both.
     result = ok(data_subjects_6_months=8000, listed_types={"microfinance_bank"})
-    assert result.tier is Tier.EHL
-    assert any(f.code == "listed-over-volume" for f in result.findings)
+    assert result.tier is None
+    assert any(f.code == "volume-above-list" for f in result.needs_confirmation)
+
+
+def test_large_primary_school_needs_confirmation_not_ohl() -> None:
+    # Found on the Mac: a school with 6,000 pupils must not be shown OHL (N10,000) as certain.
+    result = ok(
+        data_subjects_6_months=6000,
+        listed_types={"school_primary_secondary"},
+        sectors={"education"},
+    )
+    assert result.tier is None and result.registration_fee is None
+
+
+def test_half_answered_trader_questions_are_not_no() -> None:
+    # Found on the Mac: "not a trader" with the artisan question unanswered gave "must register".
+    result = ok(data_subjects_6_months=3000, is_trader=False, is_artisan=None)
+    assert result.major_importance is NC
 
 
 @pytest.mark.parametrize("count", [1000, 5000])
@@ -303,6 +320,14 @@ def test_faith_based_organisation_is_exempt_from_registration_only() -> None:
     reminders = {r.code: r.refs for r in result.reminders}
     assert reminders["act-still-applies"] == ("REF-NDPA-APPLICATION",)
     assert "REF-NDPA-SENSITIVE-DEFINITION" in reminders["religious-data-sensitive"]
+
+
+def test_exempt_body_is_never_shown_a_registration_fee() -> None:
+    # Found on the Mac: a church with unanswered trader questions was shown N100,000.
+    result = ok(
+        data_subjects_6_months=1500, exempt_class="faith_based", is_trader=None, is_artisan=None
+    )
+    assert result.registration_fee is None
 
 
 def test_exempt_class_car_question_is_flagged() -> None:

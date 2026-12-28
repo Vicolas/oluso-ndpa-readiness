@@ -6,7 +6,11 @@ the two and works out when an organisation's first CAR is due:
 
 - established before 12 June 2023: the configured deadline (31 March each year);
 - established after 12 June 2023: 15 months after establishment, then annually
-  (GAID Art. 10(8)), shown with the configured annual deadline for later years.
+  (GAID Art. 10(8)). If that first date has already passed, it is shown as passed,
+  and the next date is the configured annual deadline.
+
+A date that has passed is never shown as the next one: if the configured deadline
+itself is past, the result says to check the NDPC for the next.
 """
 
 from __future__ import annotations
@@ -14,6 +18,7 @@ from __future__ import annotations
 from dataclasses import dataclass
 from datetime import date
 
+from oluso.adapters.clock import SystemClock
 from oluso.config import load_deadlines
 from oluso.core.classification.models import Classification, Decision, RegistrationFacts
 from oluso.core.classification.rules import classify
@@ -31,6 +36,8 @@ class CarDate:
     confirmed: bool  # False if any source is not yet human-reviewed
     extended_by_notice: str | None = None
     assumption: str | None = None  # what was assumed because a fact was missing
+    first_due_passed: date | None = None  # a first CAR date that is already in the past
+    stale: bool = False  # the configured deadline itself has passed
 
 
 @dataclass(frozen=True)
@@ -51,21 +58,39 @@ def _add_months(start: date, months: int) -> date:
 
 
 def assess_registration(
-    facts: RegistrationFacts, established_on: date | None = None
+    facts: RegistrationFacts, established_on: date | None = None, today: date | None = None
 ) -> RegistrationOutcome:
+    today = today or SystemClock().today()
     classification = classify(facts)
     if classification.files_car is Decision.NO:
         return RegistrationOutcome(classification, None)
     register = load_reference_register()
     deadline = load_deadlines().car_deadline
     if established_on is not None and established_on > ACT_COMMENCED:
-        refs = ("REF-CAR-ESTABLISHED-AFTER",)
-        car = CarDate(
-            due=_add_months(established_on, FIRST_CAR_MONTHS),
-            rule="First CAR within 15 months of establishment, then every year.",
-            refs=refs,
-            confirmed=all(register.get(r).usable for r in refs),
-        )
+        first = _add_months(established_on, FIRST_CAR_MONTHS)
+        if first >= today:
+            refs = ("REF-CAR-ESTABLISHED-AFTER",)
+            car = CarDate(
+                due=first,
+                rule="First CAR within 15 months of establishment, then every year.",
+                refs=refs,
+                confirmed=all(register.get(r).usable for r in refs),
+            )
+        else:
+            refs = ("REF-CAR-ESTABLISHED-AFTER", deadline.reference_id)
+            car = CarDate(
+                due=deadline.due,
+                rule=(
+                    f"The first CAR was due by {first:%-d %B %Y}, 15 months after "
+                    f"establishment; after that it is filed every year, next by "
+                    f"{deadline.due:%-d %B %Y} ({deadline.source})."
+                ),
+                refs=refs,
+                confirmed=all(register.get(r).usable for r in refs),
+                extended_by_notice=deadline.extended_by_notice,
+                first_due_passed=first,
+                stale=deadline.due < today,
+            )
     else:
         refs = (deadline.reference_id, "REF-CAR-ESTABLISHED-BEFORE")
         car = CarDate(
@@ -74,6 +99,7 @@ def assess_registration(
             refs=refs,
             confirmed=all(register.get(r).usable for r in refs),
             extended_by_notice=deadline.extended_by_notice,
+            stale=deadline.due < today,
             assumption=None
             if established_on is not None
             else (

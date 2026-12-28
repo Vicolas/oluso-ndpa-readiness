@@ -493,7 +493,7 @@ references:
 
   - id: REF-NDPA-EXEMPTION-POWER
     ref: NDPA s.44(6)
-    claim: The Commission may exempt classes of entities of major importance from registration only.
+    claim: The Commission may exempt classes of entities of major importance from the registration requirements of NDPA s.44.
     terms: ["may exempt a class of data controllers or data processors of major importance from the registration requirements"]
     test_passed: true
     human_reviewed: false
@@ -599,7 +599,7 @@ references:
 
   - id: REF-OBL-SOFTWARE-DEPLOYMENT
     ref: GAID Art. 31(1)
-    claim: Deploying data processing software that tracks or communicates with data subjects brings extra duties.
+    claim: Anyone deploying software that tracks or communicates with data subjects must abide by the NDPA.
     terms: ["deploys or intends to deploy data processing software", "tracking a data subject"]
     test_passed: true
     human_reviewed: false
@@ -668,8 +668,8 @@ references:
     human_reviewed: false
 
   - id: REF-OBL-ROPA
-    ref: GAID Art. 13(2)
-    claim: The semi-annual report goes to the officer authorised to receive the Record of Processing Activities.
-    terms: ["Record of Processing Activities (RoPA)"]
+    ref: GAID Art. 13(3)
+    claim: The DPO's semi-annual report forms part of the controller's Record of Processing Activities (so a ROPA is kept).
+    terms: ["shall form part of the ROPA by the data controller or data processor"]
     test_passed: true
     human_reviewed: false
