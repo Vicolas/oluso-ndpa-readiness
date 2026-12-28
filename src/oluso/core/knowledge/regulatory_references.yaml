@@ -456,3 +456,220 @@ references:
     terms: ["Extra-High Level – EHL", "C – below 2,500 data 100,000 subjects"]
     test_passed: true
     human_reviewed: true
+
+  # ------------------------------------------- M4: who is not of major importance, exemptions
+  # Added for the M4 classifier (owner decisions of 2026-12-14 and 2026-12-28).
+  # human_reviewed stays false until the project owner confirms each entry in
+  # docs/review/M01-human-review-checklist.md; until then the classifier treats any rule
+  # resting on them as "needs professional confirmation".
+  - id: REF-NOT-MAJOR-TRADERS-NO-TRANSMISSION
+    ref: GAID Sch. 7 para. 4(a)
+    claim: Traders or artisans who do not pass personal data on as a trade object are not of major importance.
+    terms: ["Traders or artisans", "do not transmit personal data as a trade or business object"]
+    test_passed: true
+    human_reviewed: false
+
+  - id: REF-NOT-MAJOR-SMALL-TRADERS
+    ref: GAID Sch. 7 para. 4(b)
+    claim: Traders with fewer than 15 employees, or artisans, keeping only routine contact files are not of major importance.
+    terms: ["Traders with less than fifteen (15) employees", "routine phone contacts files, receipts data, contact addresses and electronic mail addresses"]
+    test_passed: true
+    human_reviewed: false
+
+  - id: REF-NOT-MAJOR-SOCIAL-COMMUNITY
+    ref: GAID Sch. 7 para. 4(c)
+    claim: A community of friends, professionals or people of common interest on social media is not of major importance.
+    terms: ["Community of Friends, Professionals or People of Common Interest", "Social Media Platforms"]
+    test_passed: true
+    human_reviewed: false
+
+  - id: REF-REGISTRATION-EXEMPT-CLASSES
+    ref: GAID Sch. 7 para. 6
+    claim: Five classes are exempt from registration only (community-based, faith-based, embassies, judicial, multigovernmental).
+    terms: ["section 44(6) of the NDP Act", "exempts the following categories", "from registration", "Community-Based Associations", "Faith-Based Organisations", "Foreign Embassies and High Commissions", "adjudicatory functions", "Multigovernmental Organisations"]
+    items: {kind: letter, count: 5}
+    test_passed: true
+    human_reviewed: false
+
+  - id: REF-NDPA-EXEMPTION-POWER
+    ref: NDPA s.44(6)
+    claim: The Commission may exempt classes of entities of major importance from registration only.
+    terms: ["may exempt a class of data controllers or data processors of major importance from the registration requirements"]
+    test_passed: true
+    human_reviewed: false
+
+  - id: REF-NDPA-APPLICATION
+    ref: NDPA s.2
+    claim: The NDPA applies to processing by entities operating in Nigeria or processing data of people in Nigeria.
+    terms: ["shall apply to the processing of personal data", "operating in Nigeria", "data subject in Nigeria"]
+    test_passed: true
+    human_reviewed: false
+
+  - id: REF-NDPA-SENSITIVE-DATA
+    ref: NDPA s.30(1)
+    claim: Sensitive personal data may be processed only on one of the listed grounds.
+    terms: ["shall not process", "sensitive personal data, unless"]
+    test_passed: true
+    human_reviewed: false
+
+  - id: REF-NDPA-SENSITIVE-DEFINITION
+    ref: NDPA s.65
+    claim: Religious or similar beliefs are sensitive personal data.
+    terms: ["“sensitive personal data” means", "religious or similar beliefs"]
+    test_passed: true
+    human_reviewed: false
+
+  # --------------------------------------------------- M4: sources of the obligations register
+  - id: REF-OBL-PRINCIPLES
+    ref: NDPA s.24(1)
+    claim: Personal data must be processed fairly, lawfully and transparently, for specified purposes, minimised and kept no longer than necessary.
+    terms: ["fair, lawful and transparent manner", "specified, explicit, and legitimate purposes", "retained for not longer than is necessary"]
+    test_passed: true
+    human_reviewed: false
+
+  - id: REF-OBL-RETENTION
+    ref: NDPA s.24(1)(d)
+    claim: Personal data must not be kept longer than needed for its lawful basis.
+    terms: ["retained for not longer than is necessary"]
+    test_passed: true
+    human_reviewed: false
+
+  - id: REF-OBL-LAWFUL-BASIS
+    ref: NDPA s.25(1)
+    claim: Processing is lawful only on one of the listed bases.
+    terms: ["data processing shall be lawful, where", "given and not withdrawn consent"]
+    test_passed: true
+    human_reviewed: false
+
+  - id: REF-OBL-CONSENT-PROOF
+    ref: NDPA s.26(1)
+    claim: The data controller must be able to prove consent.
+    terms: ["burden of proof for establishing a data subject’s consent"]
+    test_passed: true
+    human_reviewed: false
+
+  - id: REF-OBL-CONSENT-REQUIRED
+    ref: GAID Art. 18(1)
+    claim: Consent is required for direct marketing, sensitive data and other listed processing.
+    terms: ["consent is required", "direct marketing", "sensitive personal data"]
+    test_passed: true
+    human_reviewed: false
+
+  - id: REF-OBL-NOTICE
+    ref: NDPA s.27(1)
+    claim: Before collecting personal data directly, the controller must give the listed information.
+    terms: ["Before a data controller collects personal data directly from a data subject", "shall inform the data subject"]
+    test_passed: true
+    human_reviewed: false
+
+  - id: REF-OBL-PRIVACY-POLICY
+    ref: GAID Art. 7(k)
+    claim: Publish the organisation's privacy policy on its platforms.
+    terms: ["Publish its organisational privacy policies on its platforms"]
+    test_passed: true
+    human_reviewed: false
+
+  - id: REF-OBL-COOKIE-NOTICE
+    ref: GAID Art. 7(l)
+    claim: Provide privacy and cookie notices on the website home page, with a choice to accept or decline.
+    terms: ["privacy and cookie notices at the homepage of its website", "decline or accept"]
+    test_passed: true
+    human_reviewed: false
+
+  - id: REF-OBL-COOKIES
+    ref: GAID Art. 19(1)
+    claim: Cookies and other tracking tools must follow the data protection principles.
+    terms: ["cookies and other tracking tools", "section 24 of the NDP Act"]
+    test_passed: true
+    human_reviewed: false
+
+  - id: REF-OBL-RIGHTS
+    ref: NDPA s.34(1)
+    claim: Data subjects may obtain confirmation of and information about the processing of their data.
+    terms: ["A data subject has the right to obtain from a data controller", "without constraint or unreasonable delay"]
+    test_passed: true
+    human_reviewed: false
+
+  - id: REF-OBL-DPIA
+    ref: NDPA s.28(1)
+    claim: High-risk processing needs a data privacy impact assessment before it starts.
+    terms: ["high risk to the rights and freedoms of a data subject", "carry out a data privacy impact assessment"]
+    test_passed: true
+    human_reviewed: false
+
+  - id: REF-OBL-SOFTWARE-DEPLOYMENT
+    ref: GAID Art. 31(1)
+    claim: Deploying data processing software that tracks or communicates with data subjects brings extra duties.
+    terms: ["deploys or intends to deploy data processing software", "tracking a data subject"]
+    test_passed: true
+    human_reviewed: false
+
+  - id: REF-OBL-PROCESSORS
+    ref: NDPA s.29(1)
+    claim: A controller engaging a processor must ensure the processor complies with the Act.
+    terms: ["engages the services of a data processor", "complies with the principles and obligations set out in this Act"]
+    test_passed: true
+    human_reviewed: false
+
+  - id: REF-OBL-DPA
+    ref: GAID Art. 34(1)
+    claim: Processing on behalf of a controller relies on a Data Processing Agreement.
+    terms: ["Data Processing Agreement (DPA)", "on behalf of the data controller"]
+    test_passed: true
+    human_reviewed: false
+
+  - id: REF-OBL-CHILDREN
+    ref: NDPA s.31(1)
+    claim: Consent for a child's data comes from a parent or legal guardian.
+    terms: ["data subject is a child", "consent of the parent or legal guardian"]
+    test_passed: true
+    human_reviewed: false
+
+  - id: REF-OBL-SECURITY
+    ref: NDPA s.39(1)
+    claim: Appropriate technical and organisational security measures are required.
+    terms: ["appropriate technical and organisational measures", "security, integrity and confidentiality of personal data"]
+    test_passed: true
+    human_reviewed: false
+
+  - id: REF-OBL-SECURITY-SCHEDULES
+    ref: GAID Art. 29(1)
+    claim: Keep schedules for monitoring, evaluating and maintaining data security systems.
+    terms: ["schedules for monitoring, evaluation and maintenance of data security systems"]
+    test_passed: true
+    human_reviewed: false
+
+  - id: REF-OBL-BREACH-NOTICE
+    ref: NDPA s.40(2)
+    claim: Notify the Commission within 72 hours of becoming aware of a risky breach.
+    terms: ["within 72 hours of becoming aware of a breach", "notify the Commission"]
+    test_passed: true
+    human_reviewed: false
+
+  - id: REF-OBL-TRANSFERS
+    ref: NDPA s.41(1)
+    claim: Personal data leaves Nigeria only with adequate protection or another listed basis.
+    terms: ["shall not transfer or permit personal data to be transferred from Nigeria to another country"]
+    test_passed: true
+    human_reviewed: false
+
+  - id: REF-OBL-TRAINING
+    ref: GAID Art. 30(1)
+    claim: Prepare and implement a schedule for internal privacy sensitisation and training.
+    terms: ["organisational schedule for internal sensitisation and training on privacy"]
+    test_passed: true
+    human_reviewed: false
+
+  - id: REF-OBL-DPO-REPORT
+    ref: GAID Art. 13(1)
+    claim: The DPO compiles a semi-annual data protection report for management.
+    terms: ["semi-annual data protection report is compiled by its DPO"]
+    test_passed: true
+    human_reviewed: false
+
+  - id: REF-OBL-ROPA
+    ref: GAID Art. 13(2)
+    claim: The semi-annual report goes to the officer authorised to receive the Record of Processing Activities.
+    terms: ["Record of Processing Activities (RoPA)"]
+    test_passed: true
+    human_reviewed: false

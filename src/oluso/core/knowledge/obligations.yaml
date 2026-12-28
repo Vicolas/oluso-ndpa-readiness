@@ -1,0 +1,298 @@
+# Obligations register (brief Section 5.4): what the NDPA and GAID require, as data.
+#
+# Each entry cites register ids (regulatory_references.yaml), never free-text references,
+# so tests prove every source against the corpus. An obligation is used in an assessment
+# only when ALL its refs are usable (test_passed AND human_reviewed); the others are
+# listed as "awaiting review" and left out (brief: "excluded from assessments").
+#
+# applies_when: every condition listed must hold. Conditions are a closed set, defined in
+# src/oluso/core/classification/applicability.py; an unknown answer makes the obligation
+# "may apply" rather than dropping it.
+#
+# Wording: "readiness", "evidence", "draft". Never "audit" or "compliant" (brief 4.1).
+
+corpus_version: NDPA-2023 / GAID-2025
+effective_from: 2026-12-08
+
+obligations:
+  - id: OBL-LAWFUL-001
+    title: Identify a lawful basis for each processing purpose
+    refs: [REF-OBL-LAWFUL-BASIS]
+    applies_when: [always]
+    evidence_questions:
+      - Has the organisation recorded which lawful basis it relies on for each purpose?
+      - Can it explain why that basis fits each purpose?
+    evidence_artifacts: [Record of processing with lawful bases]
+    severity: high
+    remediation_hint: List each purpose and the lawful basis relied on, and review it when purposes change.
+    related_documents: [ropa]
+
+  - id: OBL-PRINCIPLES-001
+    title: Follow the data protection principles
+    refs: [REF-OBL-PRINCIPLES]
+    applies_when: [always]
+    evidence_questions:
+      - Is personal data collected for stated purposes and limited to what those purposes need?
+      - Is there a regular review of data that is no longer needed?
+    evidence_artifacts: [Data protection policy, Data minimisation review notes]
+    severity: high
+    remediation_hint: Write down each purpose, cut fields you do not need, and schedule a periodic review.
+    related_documents: [privacy_policy]
+
+  - id: OBL-CONSENT-001
+    title: Be able to prove consent where consent is relied on
+    refs: [REF-OBL-CONSENT-PROOF, REF-OBL-CONSENT-REQUIRED]
+    applies_when: [relies_on_consent]
+    evidence_questions:
+      - Are consents recorded with what was agreed and when?
+      - Can people withdraw consent as easily as they gave it?
+    evidence_artifacts: [Consent records, Consent wording]
+    severity: high
+    remediation_hint: Keep a record of each consent (who, what, when, how) and offer a simple way to withdraw.
+    related_documents: [consent_form]
+
+  - id: OBL-NOTICE-001
+    title: Tell people how their data is used when it is collected
+    refs: [REF-OBL-NOTICE]
+    applies_when: [collects_directly]
+    evidence_questions:
+      - Are people given the information the NDPA lists before their data is collected?
+      - Does the notice name the lawful basis and the purposes?
+    evidence_artifacts: [Privacy notice at each collection point]
+    severity: high
+    remediation_hint: Add a short privacy notice to each form, app or counter where data is collected.
+    related_documents: [privacy_policy]
+
+  - id: OBL-POLICY-001
+    title: Publish a privacy policy
+    refs: [REF-OBL-PRIVACY-POLICY]
+    applies_when: [always]
+    evidence_questions:
+      - Is a privacy policy published on the organisation's platforms?
+      - Has it been reviewed against the NDPA?
+    evidence_artifacts: [Published privacy policy]
+    severity: medium
+    remediation_hint: Publish a privacy policy on the website and other platforms, and review it yearly.
+    related_documents: [privacy_policy]
+
+  - id: OBL-COOKIES-001
+    title: Show a cookie notice that lets visitors accept or decline
+    refs: [REF-OBL-COOKIE-NOTICE, REF-OBL-COOKIES]
+    applies_when: [has_website, uses_cookies]
+    evidence_questions:
+      - Does the home page show a cookie notice with a real choice to accept or decline?
+      - Are non-essential cookies set only after acceptance?
+    evidence_artifacts: [Cookie notice, Cookie list]
+    severity: medium
+    remediation_hint: Show a prominent cookie notice on the home page with accept and decline options.
+    related_documents: [cookie_notice]
+
+  - id: OBL-RIGHTS-001
+    title: Handle requests from people about their data
+    refs: [REF-OBL-RIGHTS]
+    applies_when: [always]
+    evidence_questions:
+      - Is there a way for people to ask what data the organisation holds about them?
+      - Are requests logged and answered without unreasonable delay?
+    evidence_artifacts: [Data subject request procedure, Request log]
+    severity: high
+    remediation_hint: Set up one contact point for requests, a log, and a written procedure with response times.
+    related_documents: [rights_procedure]
+
+  - id: OBL-REGISTER-001
+    title: Register with the Nigeria Data Protection Commission
+    refs: [REF-ART9-REGISTER]
+    applies_when: [registration_required]
+    evidence_questions:
+      - Has the organisation registered with the Commission?
+      - Is the registration up to date after any significant change?
+    evidence_artifacts: [Registration confirmation]
+    severity: high
+    remediation_hint: Register on the Commission's portal in the class the classifier shows, and pay the fee.
+    related_documents: []
+
+  - id: OBL-RENEW-001
+    title: Renew registration every year (OHL)
+    refs: [REF-ART9-OHL-RENEW]
+    applies_when: [renews_registration]
+    evidence_questions:
+      - Has this year's registration renewal been made?
+    evidence_artifacts: [Renewal confirmation]
+    severity: medium
+    remediation_hint: Diary the renewal date and assign someone to make it each year.
+    related_documents: []
+
+  - id: OBL-CAR-001
+    title: File Compliance Audit Returns through a licensed DPCO (UHL and EHL)
+    refs: [REF-CAR-DEADLINE, REF-CAR-THROUGH-DPCO, REF-ART9-UHL-EHL-REGISTER-ONCE]
+    applies_when: [files_car]
+    evidence_questions:
+      - Has a licensed DPCO been engaged for this year's Compliance Audit Returns?
+      - Is the evidence the DPCO will ask for being gathered ahead of the deadline?
+    evidence_artifacts: [DPCO engagement letter, Evidence folder for the CAR]
+    severity: high
+    remediation_hint: Engage a licensed DPCO early and prepare the evidence pack before the deadline.
+    related_documents: [readiness_pack]
+
+  - id: OBL-DPO-001
+    title: Designate a Data Protection Officer
+    refs: [REF-NDPA-DPO]
+    applies_when: [major_importance]
+    evidence_questions:
+      - Has a Data Protection Officer been designated?
+      - Can the DPO's expert knowledge of data protection be shown?
+    evidence_artifacts: [DPO appointment letter, DPO qualifications]
+    severity: high
+    remediation_hint: Appoint a staff member or a contracted DPO with data protection expertise, in writing.
+    related_documents: [dpo_appointment_letter]
+
+  - id: OBL-DPO-REPORT-001
+    title: Prepare the DPO's semi-annual data protection report
+    refs: [REF-OBL-DPO-REPORT, REF-DPO-REPORT-VERIFIED-BY-DPCO]
+    applies_when: [major_importance]
+    evidence_questions:
+      - Has the DPO compiled a data protection report in the last six months?
+      - Was it submitted to management and acknowledged?
+    evidence_artifacts: [Semi-annual data protection reports]
+    severity: medium
+    remediation_hint: Schedule the report twice a year; a DPCO will check it during the compliance audit.
+    related_documents: [dpo_report_template]
+
+  - id: OBL-ROPA-001
+    title: Keep a record of processing activities
+    refs: [REF-OBL-ROPA]
+    applies_when: [major_importance]
+    evidence_questions:
+      - Is there a record of what personal data is processed, why, where it is kept and who receives it?
+    evidence_artifacts: [Record of processing activities]
+    severity: medium
+    remediation_hint: Build a simple register of processing activities and keep it current.
+    related_documents: [ropa]
+
+  - id: OBL-DPIA-001
+    title: Carry out a data privacy impact assessment before high-risk processing
+    refs: [REF-OBL-DPIA]
+    applies_when: [high_risk_processing]
+    evidence_questions:
+      - Has a data privacy impact assessment been done for each high-risk activity?
+      - Were its actions completed before the processing started?
+    evidence_artifacts: [DPIA reports]
+    severity: high
+    remediation_hint: Assess high-risk processing before it starts, and record the risks and safeguards.
+    related_documents: [dpia_template]
+
+  - id: OBL-SOFTWARE-001
+    title: Meet the GAID's duties for data processing software that tracks or contacts people
+    refs: [REF-OBL-SOFTWARE-DEPLOYMENT]
+    applies_when: [deploys_tracking_software]
+    evidence_questions:
+      - Has the organisation reviewed the privacy of software that tracks or communicates with people?
+    evidence_artifacts: [Software privacy assessment]
+    severity: medium
+    remediation_hint: Review tracking and messaging software for privacy before deployment, and keep the review.
+    related_documents: [dpia_template]
+
+  - id: OBL-SECURITY-001
+    title: Protect personal data with technical and organisational measures
+    refs: [REF-OBL-SECURITY]
+    applies_when: [always]
+    evidence_questions:
+      - Are access controls, backups and encryption in place for personal data?
+      - Are staff duties around personal data defined?
+    evidence_artifacts: [Information security policy, Access control list]
+    severity: high
+    remediation_hint: Set access controls, backups and encryption, and write down who may access what.
+    related_documents: [security_policy]
+
+  - id: OBL-SECURITY-002
+    title: Monitor, evaluate and maintain data security systems on a schedule
+    refs: [REF-OBL-SECURITY-SCHEDULES]
+    applies_when: [always]
+    evidence_questions:
+      - Is there a schedule for checking and maintaining security systems?
+    evidence_artifacts: [Security maintenance schedule, Review records]
+    severity: medium
+    remediation_hint: Set a calendar for security checks and record each one.
+    related_documents: [security_policy]
+
+  - id: OBL-BREACH-001
+    title: Be ready to notify the Commission of a breach within 72 hours
+    refs: [REF-OBL-BREACH-NOTICE]
+    applies_when: [always]
+    evidence_questions:
+      - Is there a written breach response plan naming who decides and who notifies?
+      - Could the Commission be notified within 72 hours of becoming aware of a breach?
+    evidence_artifacts: [Breach response plan, Breach log]
+    severity: high
+    remediation_hint: Write a breach response plan with roles and a 72-hour timeline, and test it.
+    related_documents: [breach_response_plan]
+
+  - id: OBL-PROCESSORS-001
+    title: Make sure processors protect data, under a data processing agreement
+    refs: [REF-OBL-PROCESSORS, REF-OBL-DPA]
+    applies_when: [uses_processors]
+    evidence_questions:
+      - Is there a data processing agreement with each processor (for example payroll or cloud providers)?
+      - Are processors checked for the protections the NDPA requires?
+    evidence_artifacts: [Data processing agreements, Processor checks]
+    severity: high
+    remediation_hint: Sign a data processing agreement with each processor and check their safeguards.
+    related_documents: [dpa_template]
+
+  - id: OBL-TRANSFER-001
+    title: Have a lawful basis for sending personal data outside Nigeria
+    refs: [REF-OBL-TRANSFERS]
+    applies_when: [transfers_abroad]
+    evidence_questions:
+      - Is each transfer outside Nigeria covered by adequate protection or another NDPA basis?
+    evidence_artifacts: [Transfer register, Contract clauses]
+    severity: high
+    remediation_hint: List every transfer abroad and the basis relied on, such as contractual clauses.
+    related_documents: [ropa]
+
+  - id: OBL-RETENTION-001
+    title: Keep personal data no longer than necessary
+    refs: [REF-OBL-RETENTION]
+    applies_when: [always]
+    evidence_questions:
+      - Is there a retention schedule saying how long each kind of data is kept?
+      - Is data deleted or anonymised when the period ends?
+    evidence_artifacts: [Retention schedule, Deletion records]
+    severity: medium
+    remediation_hint: Set retention periods for each kind of data and delete it when they end.
+    related_documents: [retention_schedule]
+
+  - id: OBL-TRAINING-001
+    title: Train staff on privacy on a schedule
+    refs: [REF-OBL-TRAINING]
+    applies_when: [always]
+    evidence_questions:
+      - Is there a training schedule on data privacy for staff?
+      - Is attendance recorded?
+    evidence_artifacts: [Training schedule, Attendance records]
+    severity: medium
+    remediation_hint: Plan privacy training for all staff, at least yearly, and record who attended.
+    related_documents: [training_plan]
+
+  - id: OBL-CHILDREN-001
+    title: Get parental consent and check age for children's data
+    refs: [REF-OBL-CHILDREN]
+    applies_when: [processes_children_data]
+    evidence_questions:
+      - Is a parent's or guardian's consent obtained where children's data relies on consent?
+      - Is there a way to verify age?
+    evidence_artifacts: [Parental consent forms, Age verification steps]
+    severity: high
+    remediation_hint: Collect parental consent and set an age check before processing children's data on consent.
+    related_documents: [consent_form]
+
+  - id: OBL-SENSITIVE-001
+    title: Process sensitive personal data only on a ground the NDPA lists
+    refs: [REF-NDPA-SENSITIVE-DATA]
+    applies_when: [processes_sensitive_data]
+    evidence_questions:
+      - Is a listed ground recorded for each kind of sensitive personal data (health, religion and so on)?
+    evidence_artifacts: [Sensitive data register with grounds]
+    severity: high
+    remediation_hint: Identify sensitive data you hold and record the NDPA ground for each.
+    related_documents: [ropa]

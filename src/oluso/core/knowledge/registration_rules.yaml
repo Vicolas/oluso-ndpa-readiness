@@ -1,0 +1,140 @@
+# Registration and tier rules (GAID Art. 8-10, Schedules 7 and 10), as versioned data.
+#
+# The classifier (src/oluso/core/classification/rules.py) reads this file; it holds no
+# names, numbers or fees of its own. Every list, band and fee carries the id of the
+# register entry that proves it (regulatory_references.yaml). The classifier relies on a
+# rule only when that entry is usable (test_passed AND human_reviewed); otherwise the
+# outcome is "needs professional confirmation". tests/test_registration_rules.py keeps
+# the lists here equal in length to the corpus lists the register counts.
+#
+# Wording is the corpus's, shortened only where noted.
+
+corpus_version: NDPA-2023 / GAID-2025
+effective_from: 2026-12-08
+
+designation:
+  filing_system_ref: REF-REG-FILING-SYSTEM
+  household_refs: [REF-NDPA-HOUSEHOLD-EXEMPTION, REF-REG-HOUSEHOLD-EXCLUDED]
+  volume_trigger: {more_than: 200, ref: REF-REG-200-IN-SIX-MONTHS}
+  ict_trigger_ref: REF-REG-COMMERCIAL-ICT
+  sectors_ref: REF-REG-LISTED-SECTORS
+  sectors:   # GAID Sch. 7 para. 1(1)(c), i. to xiii.
+    aviation: Aviation
+    communication: Communication
+    education: Education
+    electric_power: Electric Power
+    export_import: Export and Import
+    financial: Financial
+    health: Health
+    hospitality: Hospitality
+    insurance: Insurance
+    oil_gas: Oil and Gas
+    tourism: Tourism
+    e_commerce: E-Commerce
+    public_service: Public Service
+
+not_of_major_importance:   # GAID Sch. 7 para. 4
+  traders_no_transmission_ref: REF-NOT-MAJOR-TRADERS-NO-TRANSMISSION   # 4(a)
+  small_traders_ref: REF-NOT-MAJOR-SMALL-TRADERS                       # 4(b)
+  small_trader_staff_fewer_than: 15
+  social_community_ref: REF-NOT-MAJOR-SOCIAL-COMMUNITY                 # 4(c)
+
+registration:
+  duty_refs: [REF-ART9-REGISTER]
+  exemption_refs: [REF-REGISTRATION-EXEMPT-CLASSES, REF-NDPA-EXEMPTION-POWER]
+  exempt_classes:   # GAID Sch. 7 para. 6, a) to e). Exempt from registration only.
+    community_based: Community-Based Associations
+    faith_based: Faith-Based Organisations
+    embassy: Foreign Embassies and High Commissions
+    judicial: Judicial establishments or bodies carrying out adjudicatory functions
+    multigovernmental: Multigovernmental Organisations
+  # Reminders for exempt classes: the Act still applies (s.2), and for faith-based
+  # organisations, religious beliefs are sensitive personal data (s.30, defined in s.65).
+  still_applies_ref: REF-NDPA-APPLICATION
+  faith_sensitive_refs: [REF-NDPA-SENSITIVE-DATA, REF-NDPA-SENSITIVE-DEFINITION]
+
+tiers:
+  UHL:
+    name: Ultra-High Level
+    listed_ref: REF-UHL-LIST-AND-FEE
+    registration_fee: 250000
+    listed_types:   # GAID Sch. 7 para. 3(1)(a), i. to xi.
+      commercial_bank: Commercial banks operating at national or regional level
+      telecoms: Telecommunication companies
+      insurance_company: Insurance companies
+      multinational: Multinational companies
+      electricity_distribution: Electricity distribution companies
+      oil_gas_company: Oil and Gas companies
+      social_media_app: Public social media App developers and proprietors
+      email_app: Public e-mail App developers and proprietors
+      device_manufacturer: Communication devices manufacturers
+      payment_gateway: Payment gateway service providers
+      fintech: Fintechs
+    volume: {more_than: 5000, ref: REF-UHL-VOLUME}   # para. 3(1)(b)
+    factors_ref: REF-UHL-FACTORS                     # para. 2(2), any 4 of 6
+    factors: [sensitive_data, financial_assets, third_party_servers, cross_border, data_subjects_over_5000, international_certifications]
+  EHL:
+    name: Extra-High Level
+    listed_ref: REF-EHL-LIST-AND-FEE
+    registration_fee: 100000
+    listed_types:   # para. 3(1)(c), i. to v.
+      mda: Ministries, Departments and Agencies (MDAs) of government
+      microfinance_bank: Micro Finance Banks
+      higher_institution: Higher Institutions
+      hospital_secondary_tertiary: Hospitals providing tertiary or secondary medical services
+      mortgage_bank: Mortgage Banks
+    volume: {more_than: 1000, less_than: 5000, ref: REF-EHL-VOLUME}   # para. 3(1)(d)
+    factors_ref: REF-EHL-FACTORS                                     # para. 2(3), any 4 of 7
+    factors: [sensitive_data, financial_assets, government_establishment, third_party_servers, cross_border, data_subjects_over_1000, standard_certifications]
+  OHL:
+    name: Ordinary-High Level
+    listed_ref: REF-OHL-LIST-AND-FEE
+    registration_fee: 10000
+    listed_types:   # para. 3(1)(e), i. to vi.
+      school_primary_secondary: Primary and Secondary Schools
+      corporate_training: Corporate Training Service Providers
+      primary_health_centre: Primary Health Centres
+      medical_laboratory: Independent Medical Laboratories
+      small_hotel: Hotels and Guest Houses with less than fifty (50) suites
+      sensitive_data_processor: Processors of sensitive personal data of more than 200 data subjects for commercial purposes
+    volume: {more_than: 200, less_than: 1000, ref: REF-OHL-VOLUME}   # para. 3(1)(f)
+    factors_ref: REF-OHL-FACTORS                                    # para. 2(4), any 4 of 6
+    factors: [sensitive_data, vulnerable_data_subjects, systematic_or_automated, data_subjects_over_200, technical_organisational_measures, standard_certifications]
+  factors_needed: 4
+
+factor_labels:   # plain wording for questionnaires; each paraphrases a para. 2 factor
+  sensitive_data: Holds sensitive personal data
+  financial_assets: Holds data-driven financial assets entrusted by data subjects
+  third_party_servers: Relies on third-party servers or cloud services for substantial processing
+  cross_border: Substantially involved in cross-border data flows
+  government_establishment: Functions as an establishment of government
+  vulnerable_data_subjects: Typically engages with vulnerable data subjects
+  systematic_or_automated: Processing is systematic or automated and high-risk to privacy
+  technical_organisational_measures: Needs adequate technical and organisational measures
+  international_certifications: Needs international standard certifications (e.g. for confidentiality, integrity, availability)
+  standard_certifications: Needs reputable, standardised certifications
+  data_subjects_over_5000: Processes the personal data of over 5,000 data subjects
+  data_subjects_over_1000: Processes the personal data of over 1,000 data subjects
+  data_subjects_over_200: Processes the personal data of over 200 data subjects
+
+processor_fee:   # GAID Sch. 7 para. 7: UHL controllers only
+  per_processor: 5000
+  ref: REF-PROCESSOR-FEE
+  exception_refs: [REF-PROCESSOR-FEE-TRANSFER-EXCEPTION, REF-PROCESSOR-FEE-OHL-EXCEPTION]
+
+annual_duties:
+  files_car: {tiers: [UHL, EHL], refs: [REF-ART9-UHL-EHL-REGISTER-ONCE, REF-CAR-DEADLINE, REF-CAR-THROUGH-DPCO]}
+  renews_registration: {tiers: [OHL], refs: [REF-ART9-OHL-RENEW]}
+  late_penalty_ref: REF-CAR-LATE-PENALTY
+
+car_fees:   # GAID Sch. 10, by number of data subjects (the Schedule gives no period)
+  UHL:
+    - {at_least: 50000, fee: 1000000, ref: REF-CAR-FEE-UHL}
+    - {at_least: 25000, fee: 750000, ref: REF-CAR-FEE-UHL}
+    - {at_least: 0, fee: 500000, ref: REF-CAR-FEE-UHL}
+  EHL:
+    - {at_least: 10000, fee: 250000, ref: REF-CAR-FEE-EHL-A}
+    # Band B is printed "5,000-2,500" (reversed and short). Read as 2,500-9,999 by
+    # elimination, it is never shown as certain (docs/regulatory-notes.md).
+    - {at_least: 2500, fee: 200000, ref: REF-CAR-FEE-EHL-B, unclear: "the band is unclear in the official text; confirm with the NDPC or your DPCO"}
+    - {at_least: 0, fee: 100000, ref: REF-CAR-FEE-EHL-C}

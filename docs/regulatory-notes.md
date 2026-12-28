@@ -80,6 +80,36 @@ The rules engine (M4) may use an entry only when **both** are "yes".
 | `REF-CAR-FEE-EHL-A` | GAID Sch. 10 | 117 | EHL CAR filing fee - band A (10,000 data subjects and above) N250,000. | yes | yes |
 | `REF-CAR-FEE-EHL-B` | GAID Sch. 10 | 117 | EHL CAR filing fee - band B N200,000; the band is printed as "5,000-2,500". | yes | **no** |
 | `REF-CAR-FEE-EHL-C` | GAID Sch. 10 | 117 | EHL CAR filing fee - band C (below 2,500 data subjects) N100,000. | yes | yes |
+| `REF-NOT-MAJOR-TRADERS-NO-TRANSMISSION` | GAID Sch. 7 para. 4(a) | 108 | Traders or artisans who do not pass personal data on as a trade object are not of major importance. | yes | **no** |
+| `REF-NOT-MAJOR-SMALL-TRADERS` | GAID Sch. 7 para. 4(b) | 108 | Traders with fewer than 15 employees, or artisans, keeping only routine contact files are not of major importance. | yes | **no** |
+| `REF-NOT-MAJOR-SOCIAL-COMMUNITY` | GAID Sch. 7 para. 4(c) | 108 | A community of friends, professionals or people of common interest on social media is not of major importance. | yes | **no** |
+| `REF-REGISTRATION-EXEMPT-CLASSES` | GAID Sch. 7 para. 6 | 108 | Five classes are exempt from registration only (community-based, faith-based, embassies, judicial, multigovernmental). | yes | **no** |
+| `REF-NDPA-EXEMPTION-POWER` | NDPA s.44(6) | 29 | The Commission may exempt classes of entities of major importance from registration only. | yes | **no** |
+| `REF-NDPA-APPLICATION` | NDPA s.2 | 7 | The NDPA applies to processing by entities operating in Nigeria or processing data of people in Nigeria. | yes | **no** |
+| `REF-NDPA-SENSITIVE-DATA` | NDPA s.30(1) | 20 | Sensitive personal data may be processed only on one of the listed grounds. | yes | **no** |
+| `REF-NDPA-SENSITIVE-DEFINITION` | NDPA s.65 | 37 | Religious or similar beliefs are sensitive personal data. | yes | **no** |
+| `REF-OBL-PRINCIPLES` | NDPA s.24(1) | 16 | Personal data must be processed fairly, lawfully and transparently, for specified purposes, minimised and kept no longer than necessary. | yes | **no** |
+| `REF-OBL-RETENTION` | NDPA s.24(1)(d) | 16 | Personal data must not be kept longer than needed for its lawful basis. | yes | **no** |
+| `REF-OBL-LAWFUL-BASIS` | NDPA s.25(1) | 17 | Processing is lawful only on one of the listed bases. | yes | **no** |
+| `REF-OBL-CONSENT-PROOF` | NDPA s.26(1) | 17 | The data controller must be able to prove consent. | yes | **no** |
+| `REF-OBL-CONSENT-REQUIRED` | GAID Art. 18(1) | 24 | Consent is required for direct marketing, sensitive data and other listed processing. | yes | **no** |
+| `REF-OBL-NOTICE` | NDPA s.27(1) | 18 | Before collecting personal data directly, the controller must give the listed information. | yes | **no** |
+| `REF-OBL-PRIVACY-POLICY` | GAID Art. 7(k) | 13 | Publish the organisation's privacy policy on its platforms. | yes | **no** |
+| `REF-OBL-COOKIE-NOTICE` | GAID Art. 7(l) | 14 | Provide privacy and cookie notices on the website home page, with a choice to accept or decline. | yes | **no** |
+| `REF-OBL-COOKIES` | GAID Art. 19(1) | 24 | Cookies and other tracking tools must follow the data protection principles. | yes | **no** |
+| `REF-OBL-RIGHTS` | NDPA s.34(1) | 22 | Data subjects may obtain confirmation of and information about the processing of their data. | yes | **no** |
+| `REF-OBL-DPIA` | NDPA s.28(1) | 19 | High-risk processing needs a data privacy impact assessment before it starts. | yes | **no** |
+| `REF-OBL-SOFTWARE-DEPLOYMENT` | GAID Art. 31(1) | 35 | Deploying data processing software that tracks or communicates with data subjects brings extra duties. | yes | **no** |
+| `REF-OBL-PROCESSORS` | NDPA s.29(1) | 19 | A controller engaging a processor must ensure the processor complies with the Act. | yes | **no** |
+| `REF-OBL-DPA` | GAID Art. 34(1) | 39 | Processing on behalf of a controller relies on a Data Processing Agreement. | yes | **no** |
+| `REF-OBL-CHILDREN` | NDPA s.31(1) | 21 | Consent for a child's data comes from a parent or legal guardian. | yes | **no** |
+| `REF-OBL-SECURITY` | NDPA s.39(1) | 25 | Appropriate technical and organisational security measures are required. | yes | **no** |
+| `REF-OBL-SECURITY-SCHEDULES` | GAID Art. 29(1) | 34 | Keep schedules for monitoring, evaluating and maintaining data security systems. | yes | **no** |
+| `REF-OBL-BREACH-NOTICE` | NDPA s.40(2) | 26 | Notify the Commission within 72 hours of becoming aware of a risky breach. | yes | **no** |
+| `REF-OBL-TRANSFERS` | NDPA s.41(1) | 27 | Personal data leaves Nigeria only with adequate protection or another listed basis. | yes | **no** |
+| `REF-OBL-TRAINING` | GAID Art. 30(1) | 34 | Prepare and implement a schedule for internal privacy sensitisation and training. | yes | **no** |
+| `REF-OBL-DPO-REPORT` | GAID Art. 13(1) | 19 | The DPO compiles a semi-annual data protection report for management. | yes | **no** |
+| `REF-OBL-ROPA` | GAID Art. 13(2) | 19 | The semi-annual report goes to the officer authorised to receive the Record of Processing Activities. | yes | **no** |
 <!-- END GENERATED -->
 
 ## Source documents
@@ -165,11 +195,28 @@ The project owner reviewed every entry against the printed PDFs on 10 December 2
 
 ## How M4 handles unclear text
 
+Implemented in `src/oluso/core/classification/rules.py` (ADR 0010) and tested in
+`tests/test_registration_rules.py`.
+
 - **EHL organisation with 2,500–9,999 data subjects (CAR filing fee):** show
   "₦200,000 per GAID Schedule 10, but the band is unclear in the official text; confirm with
   the NDPC or your DPCO". Never present this fee as certain.
 - **Exactly 1,000 or exactly 5,000 data subjects (designation level):** return "needs
   professional confirmation" (see "Where the corpus differs from the build brief").
+- **A para. 1 trigger and a para. 4 exception both fit** (for example a small e-commerce
+  trader with routine contact files, the U09 case): "needs professional confirmation", citing
+  both. Where para. 4 does not fit, the para. 1 trigger stands. Para. 4(a) and 4(c) are treated
+  the same way as 4(b).
+- **A listed type and the volume band point to different classes** (for example a small
+  fintech, listed UHL but OHL by volume): "needs professional confirmation". The volume
+  sub-paragraphs apply "apart from" the listed types, but cite sub-paragraphs 3(1)(e) and
+  3(1)(g) where 3(1)(c) and 3(1)(e) appear to be meant, so the text does not settle it.
+- **Faith-based and the other para. 6 classes:** exempt from registration only. The result
+  says the NDPA still applies (s.2), and that religious beliefs are sensitive personal data
+  (s.30, defined in s.65). Whether exempt classes still file a CAR is not stated, and is
+  flagged.
+- **Schedule 10 gives no period** for its data-subject bands; the result uses the six-month
+  figure and says so.
 
 ## Context only (not encoded, not in the corpus)
 
