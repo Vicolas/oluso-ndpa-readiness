@@ -46,9 +46,9 @@ the NDPC issues new notices, and a white-label version must be able to update th
 
 ## Consequences
 - A new NDPC notice is a data change plus register entries and tests, not a code change.
-- Until the owner reviews the 30 entries added in this milestone, rules resting on them (the
-  para. 4 exceptions, the para. 6 exemptions, most obligations) return "needs professional
-  confirmation" or wait for review. That is deliberate: no rule runs on an unchecked source.
+- No rule runs on an unchecked source. The 30 entries added in this milestone were reviewed
+  by the owner on 28 December 2026 before any of these rules could decide; an entry added or
+  reworded later waits for review again.
 - The classifier is deterministic and fully unit-tested, so the classification evaluation
   (M5) can run in CI with no model.
 - Where the GAID is silent (whether exempt classes still file a CAR; which period Schedule 10

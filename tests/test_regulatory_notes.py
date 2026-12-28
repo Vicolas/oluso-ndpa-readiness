@@ -10,6 +10,7 @@ from oluso.config import project_root
 from oluso.core.knowledge.references import load_reference_register
 from oluso.corpus.reports import (
     checklist_answers,
+    checklist_claims,
     quote_for_review,
     reference_table,
     refresh_test_passed,
@@ -39,6 +40,27 @@ def test_human_reviewed_matches_the_owners_checklist_answers() -> None:
     for entry in load_reference_register().references:
         confirmed = answers.get(entry.id, "").startswith("Y")
         assert entry.human_reviewed == confirmed, entry.id
+
+
+def test_every_answer_was_given_to_the_current_claim() -> None:
+    # An approval belongs to the claim the owner read. If a claim is reworded after
+    # review, this fails until the row is re-asked (make inspect-corpus --checklist).
+    text = CHECKLIST.read_text("utf-8")
+    claims, answers = checklist_claims(text), checklist_answers(text)
+    for entry in load_reference_register().references:
+        if entry.id in answers:
+            assert claims[entry.id] == entry.claim.replace("|", "\\|"), entry.id
+
+
+def test_a_reworded_claim_loses_its_answer_on_rewrite() -> None:
+    from oluso.corpus.reports import review_checklist
+
+    text = CHECKLIST.read_text("utf-8")
+    claims = checklist_claims(text)
+    first = load_reference_register().references[0]
+    claims[first.id] = "a claim the owner never saw"
+    rewritten = review_checklist(checklist_answers(text), claims)
+    assert first.id not in checklist_answers(rewritten)
 
 
 def test_checklist_answers_survive_a_rewrite() -> None:

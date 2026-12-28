@@ -111,8 +111,28 @@ def test_not_designated_organisation_has_no_tier_duties() -> None:
 
 
 def test_obligations_with_unreviewed_sources_are_not_assessed() -> None:
-    # With the real register, new sources await the owner's review and are left out.
-    result = applicable_obligations(classification(data_subjects_6_months=2000), ProfileFacts())
+    # An obligation whose source is not human-reviewed waits for review and is left out.
+    real = load_reference_register()
+    entries = [
+        e.model_copy(update={"human_reviewed": e.id != "REF-OBL-BREACH-NOTICE"})
+        for e in real.references
+    ]
+    register = real.model_copy(update={"references": entries})
+    result = applicable_obligations(
+        classification(data_subjects_6_months=2000), ProfileFacts(), register=register
+    )
     waiting = {o.id for o in result.awaiting_review}
-    assert "OBL-BREACH-001" in waiting
-    assert "OBL-DPO-001" not in waiting  # its source (NDPA s.32) was confirmed in M1
+    assert waiting == {"OBL-BREACH-001"}
+
+
+def test_every_obligation_is_assessable_with_the_real_register() -> None:
+    # All 30 sources added in M4 were reviewed by the owner on 2026-12-28.
+    result = applicable_obligations(classification(data_subjects_6_months=2000), ProfileFacts())
+    assert result.awaiting_review == ()
+
+
+def test_ropa_applies_to_every_organisation() -> None:
+    result = applicable_obligations(
+        classification(data_subjects_6_months=50), ProfileFacts(), register=all_reviewed()
+    )
+    assert "OBL-ROPA-001" in {a.obligation.id for a in result.applicable}

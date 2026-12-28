@@ -80,36 +80,36 @@ The rules engine (M4) may use an entry only when **both** are "yes".
 | `REF-CAR-FEE-EHL-A` | GAID Sch. 10 | 117 | EHL CAR filing fee - band A (10,000 data subjects and above) N250,000. | yes | yes |
 | `REF-CAR-FEE-EHL-B` | GAID Sch. 10 | 117 | EHL CAR filing fee - band B N200,000; the band is printed as "5,000-2,500". | yes | **no** |
 | `REF-CAR-FEE-EHL-C` | GAID Sch. 10 | 117 | EHL CAR filing fee - band C (below 2,500 data subjects) N100,000. | yes | yes |
-| `REF-NOT-MAJOR-TRADERS-NO-TRANSMISSION` | GAID Sch. 7 para. 4(a) | 108 | Traders or artisans who do not pass personal data on as a trade object are not of major importance. | yes | **no** |
-| `REF-NOT-MAJOR-SMALL-TRADERS` | GAID Sch. 7 para. 4(b) | 108 | Traders with fewer than 15 employees, or artisans, keeping only routine contact files are not of major importance. | yes | **no** |
-| `REF-NOT-MAJOR-SOCIAL-COMMUNITY` | GAID Sch. 7 para. 4(c) | 108 | A community of friends, professionals or people of common interest on social media is not of major importance. | yes | **no** |
-| `REF-REGISTRATION-EXEMPT-CLASSES` | GAID Sch. 7 para. 6 | 108 | Five classes are exempt from registration only (community-based, faith-based, embassies, judicial, multigovernmental). | yes | **no** |
-| `REF-NDPA-EXEMPTION-POWER` | NDPA s.44(6) | 29 | The Commission may exempt classes of entities of major importance from the registration requirements of NDPA s.44. | yes | **no** |
-| `REF-NDPA-APPLICATION` | NDPA s.2 | 7 | The NDPA applies to processing by entities operating in Nigeria or processing data of people in Nigeria. | yes | **no** |
-| `REF-NDPA-SENSITIVE-DATA` | NDPA s.30(1) | 20 | Sensitive personal data may be processed only on one of the listed grounds. | yes | **no** |
-| `REF-NDPA-SENSITIVE-DEFINITION` | NDPA s.65 | 37 | Religious or similar beliefs are sensitive personal data. | yes | **no** |
-| `REF-OBL-PRINCIPLES` | NDPA s.24(1) | 16 | Personal data must be processed fairly, lawfully and transparently, for specified purposes, minimised and kept no longer than necessary. | yes | **no** |
-| `REF-OBL-RETENTION` | NDPA s.24(1)(d) | 16 | Personal data must not be kept longer than needed for its lawful basis. | yes | **no** |
-| `REF-OBL-LAWFUL-BASIS` | NDPA s.25(1) | 17 | Processing is lawful only on one of the listed bases. | yes | **no** |
-| `REF-OBL-CONSENT-PROOF` | NDPA s.26(1) | 17 | The data controller must be able to prove consent. | yes | **no** |
-| `REF-OBL-CONSENT-REQUIRED` | GAID Art. 18(1) | 24 | Consent is required for direct marketing, sensitive data and other listed processing. | yes | **no** |
-| `REF-OBL-NOTICE` | NDPA s.27(1) | 18 | Before collecting personal data directly, the controller must give the listed information. | yes | **no** |
-| `REF-OBL-PRIVACY-POLICY` | GAID Art. 7(k) | 13 | Publish the organisation's privacy policy on its platforms. | yes | **no** |
-| `REF-OBL-COOKIE-NOTICE` | GAID Art. 7(l) | 14 | Provide privacy and cookie notices on the website home page, with a choice to accept or decline. | yes | **no** |
-| `REF-OBL-COOKIES` | GAID Art. 19(1) | 24 | Cookies and other tracking tools must follow the data protection principles. | yes | **no** |
-| `REF-OBL-RIGHTS` | NDPA s.34(1) | 22 | Data subjects may obtain confirmation of and information about the processing of their data. | yes | **no** |
-| `REF-OBL-DPIA` | NDPA s.28(1) | 19 | High-risk processing needs a data privacy impact assessment before it starts. | yes | **no** |
-| `REF-OBL-SOFTWARE-DEPLOYMENT` | GAID Art. 31(1) | 35 | Anyone deploying software that tracks or communicates with data subjects must abide by the NDPA. | yes | **no** |
-| `REF-OBL-PROCESSORS` | NDPA s.29(1) | 19 | A controller engaging a processor must ensure the processor complies with the Act. | yes | **no** |
-| `REF-OBL-DPA` | GAID Art. 34(1) | 39 | Processing on behalf of a controller relies on a Data Processing Agreement. | yes | **no** |
-| `REF-OBL-CHILDREN` | NDPA s.31(1) | 21 | Consent for a child's data comes from a parent or legal guardian. | yes | **no** |
-| `REF-OBL-SECURITY` | NDPA s.39(1) | 25 | Appropriate technical and organisational security measures are required. | yes | **no** |
-| `REF-OBL-SECURITY-SCHEDULES` | GAID Art. 29(1) | 34 | Keep schedules for monitoring, evaluating and maintaining data security systems. | yes | **no** |
-| `REF-OBL-BREACH-NOTICE` | NDPA s.40(2) | 26 | Notify the Commission within 72 hours of becoming aware of a risky breach. | yes | **no** |
-| `REF-OBL-TRANSFERS` | NDPA s.41(1) | 27 | Personal data leaves Nigeria only with adequate protection or another listed basis. | yes | **no** |
-| `REF-OBL-TRAINING` | GAID Art. 30(1) | 34 | Prepare and implement a schedule for internal privacy sensitisation and training. | yes | **no** |
-| `REF-OBL-DPO-REPORT` | GAID Art. 13(1) | 19 | The DPO compiles a semi-annual data protection report for management. | yes | **no** |
-| `REF-OBL-ROPA` | GAID Art. 13(3) | 19 | The DPO's semi-annual report forms part of the controller's Record of Processing Activities (so a ROPA is kept). | yes | **no** |
+| `REF-NOT-MAJOR-TRADERS-NO-TRANSMISSION` | GAID Sch. 7 para. 4(a) | 108 | Traders or artisans who do not pass personal data on as a trade object are not of major importance. | yes | yes |
+| `REF-NOT-MAJOR-SMALL-TRADERS` | GAID Sch. 7 para. 4(b) | 108 | Traders with fewer than 15 employees, or artisans, keeping only routine contact files are not of major importance. | yes | yes |
+| `REF-NOT-MAJOR-SOCIAL-COMMUNITY` | GAID Sch. 7 para. 4(c) | 108 | A community of friends, professionals or people of common interest on social media is not of major importance. | yes | yes |
+| `REF-REGISTRATION-EXEMPT-CLASSES` | GAID Sch. 7 para. 6 | 108 | Five classes are exempt from registration only (community-based, faith-based, embassies, judicial, multigovernmental). | yes | yes |
+| `REF-NDPA-EXEMPTION-POWER` | NDPA s.44(6) | 29 | The Commission may exempt classes of entities of major importance from the registration requirements of NDPA s.44. | yes | yes |
+| `REF-NDPA-APPLICATION` | NDPA s.2 | 7 | The NDPA applies to processing by entities operating in Nigeria or processing data of people in Nigeria. | yes | yes |
+| `REF-NDPA-SENSITIVE-DATA` | NDPA s.30(1) | 20 | Sensitive personal data may be processed only on one of the listed grounds. | yes | yes |
+| `REF-NDPA-SENSITIVE-DEFINITION` | NDPA s.65 | 37 | Religious or similar beliefs are sensitive personal data. | yes | yes |
+| `REF-OBL-PRINCIPLES` | NDPA s.24(1) | 16 | Personal data must be processed fairly, lawfully and transparently, for specified purposes, minimised and kept no longer than necessary. | yes | yes |
+| `REF-OBL-RETENTION` | NDPA s.24(1)(d) | 16 | Personal data must not be kept longer than needed for its lawful basis. | yes | yes |
+| `REF-OBL-LAWFUL-BASIS` | NDPA s.25(1) | 17 | Processing is lawful only on one of the listed bases. | yes | yes |
+| `REF-OBL-CONSENT-PROOF` | NDPA s.26(1) | 17 | The data controller must be able to prove consent. | yes | yes |
+| `REF-OBL-CONSENT-REQUIRED` | GAID Art. 18(1) | 24 | Consent is required for direct marketing, sensitive data and other listed processing. | yes | yes |
+| `REF-OBL-NOTICE` | NDPA s.27(1) | 18 | Before collecting personal data directly, the controller must give the listed information. | yes | yes |
+| `REF-OBL-PRIVACY-POLICY` | GAID Art. 7(k) | 13 | Publish the organisation's privacy policy on its platforms. | yes | yes |
+| `REF-OBL-COOKIE-NOTICE` | GAID Art. 7(l) | 14 | Provide privacy and cookie notices on the website home page, with a choice to accept or decline. | yes | yes |
+| `REF-OBL-COOKIES` | GAID Art. 19(1) | 24 | Cookies and other tracking tools must follow the data protection principles. | yes | yes |
+| `REF-OBL-RIGHTS` | NDPA s.34(1) | 22 | Data subjects may obtain confirmation of and information about the processing of their data. | yes | yes |
+| `REF-OBL-DPIA` | NDPA s.28(1) | 19 | High-risk processing needs a data privacy impact assessment before it starts. | yes | yes |
+| `REF-OBL-SOFTWARE-DEPLOYMENT` | GAID Art. 31(1) | 35 | Anyone deploying software that tracks or communicates with data subjects must abide by the NDPA. | yes | yes |
+| `REF-OBL-PROCESSORS` | NDPA s.29(1) | 19 | A controller engaging a processor must ensure the processor complies with the Act. | yes | yes |
+| `REF-OBL-DPA` | GAID Art. 34(1) | 39 | Processing on behalf of a controller relies on a Data Processing Agreement. | yes | yes |
+| `REF-OBL-CHILDREN` | NDPA s.31(1) | 21 | Consent for a child's data comes from a parent or legal guardian. | yes | yes |
+| `REF-OBL-SECURITY` | NDPA s.39(1) | 25 | Appropriate technical and organisational security measures are required. | yes | yes |
+| `REF-OBL-SECURITY-SCHEDULES` | GAID Art. 29(1) | 34 | Keep schedules for monitoring, evaluating and maintaining data security systems. | yes | yes |
+| `REF-OBL-BREACH-NOTICE` | NDPA s.40(2) | 26 | Notify the Commission within 72 hours of becoming aware of a risky breach. | yes | yes |
+| `REF-OBL-TRANSFERS` | NDPA s.41(1) | 27 | Personal data leaves Nigeria only with adequate protection or another listed basis. | yes | yes |
+| `REF-OBL-TRAINING` | GAID Art. 30(1) | 34 | Prepare and implement a schedule for internal privacy sensitisation and training. | yes | yes |
+| `REF-OBL-DPO-REPORT` | GAID Art. 13(1) | 19 | The DPO compiles a semi-annual data protection report for management. | yes | yes |
+| `REF-OBL-ROPA` | GAID Art. 13(3) | 19 | The DPO's semi-annual report forms part of the controller's Record of Processing Activities (so a ROPA is kept). | yes | yes |
 <!-- END GENERATED -->
 
 ## Source documents
@@ -186,8 +186,13 @@ These are faithful to the PDFs. None changes a rule, except where noted.
 
 ## Human review status
 
-The project owner reviewed every entry against the printed PDFs on 10 December 2026
-(`docs/review/M01-human-review-checklist.md`): 50 confirmed, 1 not confirmed.
+The project owner reviewed every entry against the printed PDFs
+(`docs/review/M01-human-review-checklist.md`): the first 51 on 10 December 2026 (50
+confirmed, 1 not confirmed), and the 30 added for Milestone 4 on 28 December 2026 (all
+confirmed), reading each against a highlighted crop of the printed page.
+
+An approval belongs to the claim the owner read. If a claim is reworded later, its answer
+is dropped when the checklist is rewritten and a test fails until the owner re-confirms it.
 
 - **Not confirmed:** `REF-CAR-FEE-EHL-B` (Schedule 10, EHL band B). The text is printed as
   shown above; it is the official text that is unclear, so this entry stays

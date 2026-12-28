@@ -190,18 +190,18 @@ def test_para_4_agrees_when_no_trigger_applies() -> None:
     assert any(f.code == "exception-agrees" for f in result.findings)
 
 
-def test_para_4b_rests_on_an_unreviewed_entry_with_the_real_register() -> None:
-    result = classify(
-        facts(
-            data_subjects_6_months=150,
-            sectors={"e_commerce"},
-            is_trader=True,
-            staff_count=6,
-            routine_contact_files_only=True,
-        )
-    )
+def test_a_rule_on_an_unreviewed_entry_needs_confirmation() -> None:
+    # Any decision resting on an entry not yet human-reviewed degrades to "needs
+    # professional confirmation". Shown here by un-reviewing the sector trigger.
+    real = load_reference_register()
+    entries = [
+        e.model_copy(update={"human_reviewed": e.id != "REF-REG-LISTED-SECTORS"})
+        for e in real.references
+    ]
+    register = real.model_copy(update={"references": entries})
+    result = classify(facts(data_subjects_6_months=150, sectors={"e_commerce"}), register=register)
     assert result.major_importance is NC
-    assert "REF-NOT-MAJOR-SMALL-TRADERS" in result.unconfirmed_refs
+    assert "REF-REG-LISTED-SECTORS" in result.unconfirmed_refs
 
 
 # --------------------------------------------------------------------------- #

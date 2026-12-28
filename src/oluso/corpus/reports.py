@@ -139,6 +139,17 @@ def checklist_answers(checklist: str) -> dict[str, str]:
     return {m.group(1): m.group(2).strip() for m in _ROW.finditer(checklist) if m.group(2).strip()}
 
 
+def checklist_claims(checklist: str) -> dict[str, str]:
+    """The claim each checklist row showed the owner, by entry id (as written in the cell)."""
+    claims: dict[str, str] = {}
+    for line in checklist.splitlines():
+        if not re.match(r"^\| \d+ \| `REF-", line):
+            continue
+        cells = [c.strip() for c in re.split(r"(?<!\\)\|", line)]
+        claims[cells[2].strip("`")] = cells[6]
+    return claims
+
+
 def _answer_summary(answers: dict[str, str]) -> str:
     total = len(load_reference_register().references)
     yes = sum(a.startswith("Y") for a in answers.values())
@@ -146,9 +157,19 @@ def _answer_summary(answers: dict[str, str]) -> str:
     return f"**Answers recorded:** {yes} Y, {no} N, {total - yes - no} not yet answered."
 
 
-def review_checklist(answers: dict[str, str] | None = None) -> str:
-    """The checklist, carrying over any answers already given, by entry id."""
-    answers = answers or {}
+def review_checklist(
+    answers: dict[str, str] | None = None, claims: dict[str, str] | None = None
+) -> str:
+    """The checklist, carrying over any answers already given, by entry id.
+
+    With ``claims`` (what each row showed when it was answered), an answer is carried
+    over only if the claim is unchanged: a reworded claim goes back to the owner.
+    """
+    answers = dict(answers or {})
+    if claims is not None:
+        for entry in load_reference_register().references:
+            if entry.id in answers and claims.get(entry.id) != _cell(entry.claim):
+                del answers[entry.id]
     index = _index()
     out = [
         "# M01 human review checklist",

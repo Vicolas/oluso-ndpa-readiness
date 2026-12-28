@@ -161,7 +161,9 @@ obligations:
   - id: OBL-ROPA-001
     title: Keep a record of processing activities
     refs: [REF-OBL-ROPA]
-    applies_when: [major_importance]
+    # GAID Art. 13 addresses every data controller and processor, not only those of
+    # major importance (owner decision, 2026-12-28).
+    applies_when: [always]
     evidence_questions:
       - Is there a record of what personal data is processed, why, where it is kept and who receives it?
     evidence_artifacts: [Record of processing activities]
