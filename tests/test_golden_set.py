@@ -35,9 +35,10 @@ def test_golden_set_is_frozen() -> None:
     )
 
 
-def test_shape_of_draft_2() -> None:
-    # draft-2 (2026-12-28) adds the owner's U11-U19 and X11 (her U20); nothing else changed.
-    assert SET.version == "draft-2"
+def test_shape_of_draft_3() -> None:
+    # draft-2 (2026-12-28) added the owner's U11-U19 and X11 (her U20); draft-3 records her
+    # review of those ten. Nothing else changed.
+    assert SET.version == "draft-3"
     assert len(SET.questions) == 57
     assert len(SET.user_written) == 19
     assert len(SET.out_of_scope) == 11

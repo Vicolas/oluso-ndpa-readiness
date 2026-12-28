@@ -3,8 +3,8 @@
     "eval": "retrieval",
     "answer_key_status": "provisional: answer key not yet human-reviewed",
     "date": "2026-12-28",
-    "golden_version": "draft-2",
-    "golden_sha256": "19c1931698d7adfb58ae75504900a09d7120935c05027b2a08c05765646c1c70",
+    "golden_version": "draft-3",
+    "golden_sha256": "e393ba76c813bd296bd3a7babac662fcf45b157dc702d995d10d3b33130e2bfb",
     "counts": {
       "test": 28,
       "dev": 29,

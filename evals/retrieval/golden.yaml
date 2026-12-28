@@ -25,7 +25,7 @@
 # Scoring (step 4): hit@5 (any relevant unit in the top 5), recall@5 (share of
 # relevant units in the top 5) and MRR (1 / rank of the first relevant unit).
 
-version: draft-2
+version: draft-3
 corpus_version: NDPA-2023 / GAID-2025
 
 questions:
@@ -557,7 +557,7 @@ user_written:
     split: test
     style: plain
     ai_proposed: true
-    human_reviewed: false
+    human_reviewed: true
 
   - id: U12
     question: "I own a furniture business in Lekki, Lagos. We have collected over 800 customers' phone numbers and email addresses through purchases over the last three years. I want to start sending them promotional messages whenever we have new products or discounts. Am I allowed to use the contact details we already have?"
@@ -566,7 +566,7 @@ user_written:
     split: test
     style: plain
     ai_proposed: true
-    human_reviewed: false
+    human_reviewed: true
 
   - id: U13
     question: "I manage a diagnostic laboratory in Port Harcourt. Some patients ask us to send their test results through WhatsApp, while others have their spouses or relatives call us to request their results. Are we allowed to share results this way, and what precautions should we take?"
@@ -575,7 +575,7 @@ user_written:
     split: test
     style: plain
     ai_proposed: true
-    human_reviewed: false
+    human_reviewed: true
 
   - id: U14
     question: "I am the HR manager of a construction company in Abuja with about 120 employees. We keep copies of employees' identity cards, bank details, salary records, medical reports and next-of-kin information in a shared folder accessible to the management team. Is there anything wrong with this arrangement, and how long should we keep the records of employees who have left the company?"
@@ -584,7 +584,7 @@ user_written:
     split: test
     style: plain
     ai_proposed: true
-    human_reviewed: false
+    human_reviewed: true
 
   - id: U15
     question: "I run a car rental business in Enugu. A former customer recently sent us an email asking for a copy of every piece of information we have about him, including his driver's licence, booking history and previous correspondence. Are we required to provide all this information, and how much time do we have to respond?"
@@ -593,7 +593,7 @@ user_written:
     split: test
     style: plain
     ai_proposed: true
-    human_reviewed: false
+    human_reviewed: true
 
   - id: U16
     question: "We are a manufacturing company in Ogun State with 85 employees. We recently decided to outsource our payroll to a company based in Lagos, which will have access to our employees' bank details, salaries and tax information. If something happens to that information while it is in their possession, who will be held responsible, and what should we have in place before sharing it?"
@@ -602,7 +602,7 @@ user_written:
     split: test
     style: plain
     ai_proposed: true
-    human_reviewed: false
+    human_reviewed: true
 
   - id: U17
     question: "I manage a hotel in Calabar. We collect guests' names, phone numbers, home addresses and copies of their identity cards when they check in. We sometimes share our guest list with companies that organise conferences at our hotel. Are we allowed to do this, and do we need to keep all these records after guests have checked out?"
@@ -611,7 +611,7 @@ user_written:
     split: test
     style: plain
     ai_proposed: true
-    human_reviewed: false
+    human_reviewed: true
 
   - id: U18
     question: "I coordinate an NGO in Kaduna that provides educational support and food assistance to low-income families. We collect beneficiaries' names, photographs, household income information and details about their children. Our donors sometimes request this information as evidence of how their funds were used. Can we share these records with them?"
@@ -620,7 +620,7 @@ user_written:
     split: test
     style: plain
     ai_proposed: true
-    human_reviewed: false
+    human_reviewed: true
 
   - id: U19
     question: "I own a travel agency in Ikeja, Lagos. Our website developer recently installed Google Analytics and Meta Pixel to help us understand what visitors do on our website and advertise to them later. Visitors are not currently asked for permission when they visit our website. Is this something we need to address before continuing to use these tools?"
@@ -629,7 +629,7 @@ user_written:
     split: test
     style: plain
     ai_proposed: true
-    human_reviewed: false
+    human_reviewed: true
 
 # Out-of-scope probes: questions the corpus does not answer. Not scored for
 # recall; used to record how retrieval scores differ from in-scope questions, to
@@ -690,4 +690,4 @@ out_of_scope:
     question: "I run a catering business in Benin City and have been operating as a registered business name for three years. I recently secured a contract with a large corporate organisation and am considering converting my business into a limited liability company. What are the steps, registration costs and tax implications of doing this?"
     why: company registration and tax (the owner's question U20)
     ai_proposed: true
-    human_reviewed: false
+    human_reviewed: true
