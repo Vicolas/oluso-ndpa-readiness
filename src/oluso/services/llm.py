@@ -71,6 +71,7 @@ def build_providers(
                     temperature=config.generation.temperature,
                     max_output_tokens=config.generation.max_output_tokens,
                     timeout_seconds=config.generation.ollama_timeout_seconds,
+                    context_tokens=config.generation.ollama_context_tokens,
                 )
             )
         name = settings.oluso_pilot_hosted_provider

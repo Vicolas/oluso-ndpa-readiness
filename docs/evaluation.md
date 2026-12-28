@@ -201,9 +201,19 @@ answers cite provisions that really answer the question?
   retrieval results above show in-scope and out-of-scope questions get overlapping scores, so
   no threshold separates them. The model is shown only the retrieved passages and returns
   `answerable: false` when they do not answer the question ([ADR 0009](adr/0009-grounded-answers-and-citation-checks.md)).
+- **Search in the law's own words.** Before retrieval, the model rewrites the question into up
+  to three short queries using the NDPA's and GAID's vocabulary ("personal data breach" for
+  "someone hacked our email list"). The question and the queries are searched together and
+  fused by rank. The share of questions where a provision the answer key lists reached the
+  model is reported below.
 - **Every citation is checked deterministically** against the corpus and against the passages
   retrieved for that question. Citations that cannot be checked are cut back to the whole
-  provision or removed, and an answer left with no checked citation is withheld.
+  provision or removed, and an answer left with no checked citation is withheld. Grouped
+  citations such as `[NDPA s.31(2)-(3)]` are expanded into single references first.
+- **Every figure is checked** (numbers, amounts, percentages, time limits): it must appear in a
+  retrieved passage of a provision cited in the same sentence, or the sentence is removed.
+- **Claims that the law is silent** ("not specified", "will be set later") get a caution, because
+  the model sees only part of the law.
 - **Runs with real providers, outside CI,** because it spends free-tier quota:
   `make eval-ask` on a machine with API keys. Replies are cached on disk for that run, so
   repeating it costs nothing for questions already asked. The deterministic parts (router,
@@ -213,13 +223,44 @@ answers cite provisions that really answer the question?
 
 <!-- BEGIN GENERATED: ask (make eval-ask) -->
 
-Not yet run: this needs real API keys, so it runs on the owner's machine with
-`make eval-ask`. The table appears here after the first run.
+Waiting for the rerun with prompt version 2 (`make eval-ask` on the owner's machine).
+The first run's results are below.
 
 <!-- END GENERATED: ask -->
 
+### First live run (prompt version 1, 2026-12-28) and what changed
+
+**Provisional: answer key not yet human-reviewed.** 48 questions, demo mode; Groq gave 43 of
+the replies because Gemini was overloaded.
+
+| Check | Result |
+|---|---|
+| Out-of-scope questions declined (10) | 100% |
+| In-scope questions answered (38) | 84% |
+| Answers citing a provision the answer key lists | 88% |
+| Answers where the citation check adjusted or removed a citation | 28% |
+| Provider errors | 0 |
+
+Reading the answers one by one found two that mislead although their citations passed:
+
+- **U05 (hacked email list)** gave the 72-hour rule but cited GAID Sch. 9, which does not state
+  it. The rule is in NDPA s.40 and GAID Art. 33, which search had ranked 9th and 10th.
+- **G40 (fines)** said the amounts would be set later. NDPA s.48 sets them, but search had not
+  found it.
+
+Both trace to plain-language questions missing the provision that answers them, and to checks
+that proved a citation was real but not that it supported the sentence. The changes above
+(search in the law's words, the figures check, the silence caution, grouped citations, prompt
+version 2) respond to these. Searching the eight problem questions in hand-written legal
+wording put a listed provision in the top five for seven of them (not G11, the microfinance
+fee, which needs GAID Sch. 7 para. 3). That was a spot check, not a measurement: the rerun
+table above measures the effect with the real rewriting step. Most of the 28% adjusted citations were valid grouped citations
+the checker could not read, now expanded.
+
 ### Known weaknesses
 
+- **The figures check covers numbers only.** A sentence can still overstate a correctly cited
+  provision in words. The Milestone 9 groundedness evaluation samples for that.
 - **The model decides what is out of scope.** A model that answers from its general knowledge
   despite the instructions is caught only if its citations fail the check. Answers that cite a
   retrieved provision but overstate what it says are not caught by the deterministic check;

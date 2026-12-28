@@ -189,6 +189,7 @@ class GenerationConfig(_Strict):
     max_output_tokens: int = Field(ge=64)
     timeout_seconds: float = Field(gt=0)
     ollama_timeout_seconds: float = Field(gt=0)
+    ollama_context_tokens: int = Field(ge=2048)
 
 
 class RetryConfig(_Strict):
@@ -198,6 +199,7 @@ class RetryConfig(_Strict):
 
 
 class AskTheLawConfig(_Strict):
+    rewrite_queries: bool
     retrieval_k: int = Field(ge=1, le=10)
     history_turns: int = Field(ge=0)
     max_question_chars: int = Field(ge=50)

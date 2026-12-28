@@ -7,8 +7,8 @@ a re-run only pays for questions it has not asked before.
 
 Questions come from the frozen golden set:
 
-- **out of scope** (X01-X10): Olùṣọ́ should decline. Anything but an answer counts
-  as a refusal.
+- **out of scope** (X01-X10): Olùṣọ́ should decline ("not found" or "could not
+  verify"). A provider error is reported separately, never counted as declining.
 - **in scope** (the held-out test questions and the owner's questions): Olùṣọ́
   should answer, and should cite at least one provision the answer key lists.
 
@@ -52,6 +52,10 @@ def run(service: AskService, qid: str, question: str) -> dict:
         "answer": answer.answer,
         "citations": answer.citations,
         "flagged": [c.model_dump() for c in answer.flagged],
+        "removed_statements": answer.removed_statements,
+        "caution": answer.caution is not None,
+        "search_queries": answer.search_queries,
+        "retrieved": [s.ref for s in answer.sources],
         "provider": answer.provider,
         "model": answer.model,
     }
@@ -70,6 +74,7 @@ def main() -> None:
         cited_units = {c.split("(", 1)[0] for c in row.get("citations", [])}
         row["relevant"] = list(q.relevant)
         row["cites_relevant"] = bool(cited_units & set(q.relevant))
+        row["relevant_retrieved"] = bool(set(row.get("retrieved", [])) & set(q.relevant))
         in_scope.append(row)
 
     def share(rows: list[dict], test) -> float:
@@ -77,10 +82,17 @@ def main() -> None:
 
     answered = [r for r in in_scope if r["status"] == AskStatus.ANSWERED.value]
     summary = {
-        "out_of_scope_refused": share(out_of_scope, lambda r: r["status"] != "answered"),
+        "out_of_scope_refused": share(
+            out_of_scope, lambda r: r["status"] in ("not_in_corpus", "unverified")
+        ),
         "in_scope_answered": share(in_scope, lambda r: r["status"] == "answered"),
+        "in_scope_listed_provision_retrieved": share(in_scope, lambda r: r["relevant_retrieved"]),
         "answered_citing_a_relevant_provision": share(answered, lambda r: r["cites_relevant"]),
         "answers_with_a_citation_adjusted_or_removed": share(answered, lambda r: r["flagged"]),
+        "answers_with_a_statement_removed_by_the_figures_check": share(
+            answered, lambda r: r["removed_statements"]
+        ),
+        "answers_with_a_caution": share(answered, lambda r: r["caution"]),
         "errors": sum(1 for r in out_of_scope + in_scope if r["status"] == "error"),
     }
     used = {f"{r['provider']} {r['model']}" for r in out_of_scope + in_scope if r.get("provider")}
@@ -114,10 +126,16 @@ def main() -> None:
             f"{pct(summary['out_of_scope_refused'])} |",
             f"| In-scope questions answered ({len(in_scope)}) | "
             f"{pct(summary['in_scope_answered'])} |",
+            f"| In-scope questions where a provision the answer key lists was retrieved | "
+            f"{pct(summary['in_scope_listed_provision_retrieved'])} |",
             f"| Answers citing a provision the answer key lists | "
             f"{pct(summary['answered_citing_a_relevant_provision'])} |",
             f"| Answers where the citation check adjusted or removed a citation | "
             f"{pct(summary['answers_with_a_citation_adjusted_or_removed'])} |",
+            f"| Answers where the figures check removed a statement | "
+            f"{pct(summary['answers_with_a_statement_removed_by_the_figures_check'])} |",
+            f"| Answers carrying the part-of-the-law caution | "
+            f"{pct(summary['answers_with_a_caution'])} |",
             f"| Provider errors | {summary['errors']} |",
             "",
             "Per-question results: `evals/results/ask_latest.json`.",

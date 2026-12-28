@@ -74,3 +74,27 @@ def test_docs_have_the_ask_block() -> None:
     script = load_script()
     text = (ROOT / "docs" / "evaluation.md").read_text(encoding="utf-8")
     assert script.BEGIN in text and script.END in text
+
+
+def test_provider_errors_are_not_counted_as_declined(tmp_path, monkeypatch) -> None:
+    from oluso.core.llm.errors import ProviderUnavailableError
+
+    script = load_script()
+    doc = tmp_path / "evaluation.md"
+    doc.write_text(f"{script.BEGIN}\n{script.END}\n", encoding="utf-8")
+    monkeypatch.setattr(script, "RESULTS", tmp_path / "ask_latest.json")
+    monkeypatch.setattr(script, "DOC", doc)
+
+    def failing(_store) -> AskService:
+        return AskService(
+            InMemorySessionStore(),
+            settings=Settings(_env_file=None),
+            retriever=AllUnits,
+            router=lambda _key: ProviderRouter([FakeProvider([ProviderUnavailableError("x")])]),
+        )
+
+    monkeypatch.setattr(script, "AskService", failing)
+    script.main()
+    summary = json.loads((tmp_path / "ask_latest.json").read_text(encoding="utf-8"))["summary"]
+    assert summary["out_of_scope_refused"] == 0
+    assert summary["errors"] == 48

@@ -93,3 +93,15 @@ def test_bracket_with_several_references_keeps_the_good_ones() -> None:
 def test_text_without_citations_has_nothing_cited() -> None:
     result = check("No brackets here.", S24)
     assert result.cited == [] and result.checks == ()
+
+
+def test_grouped_citations_are_expanded_not_removed() -> None:
+    # Forms the live run produced: ranges, letter ranges and comma siblings.
+    result = check("Rules [NDPA s.40(2), (3)].", "ndpa-s-40-01")
+    assert result.text == "Rules [NDPA s.40(2); NDPA s.40(3)]."
+    assert all(c.status != "removed" for c in result.checks)
+
+
+def test_range_expands_into_single_references() -> None:
+    result = check("Rules [NDPA s.24(1)(a)-(c)].", S24)
+    assert result.text == "Rules [NDPA s.24(1)(a); NDPA s.24(1)(b); NDPA s.24(1)(c)]."

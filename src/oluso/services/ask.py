@@ -30,6 +30,7 @@ from oluso.services.llm import OwnKey, build_router
 log = logging.getLogger("oluso.ask")
 
 PROMPT = "ask_the_law"
+SEARCH_PROMPT = "search_queries"
 _USED = "ask.questions_used"
 _HISTORY = "ask.history"
 
@@ -112,6 +113,7 @@ class AskService:
             self._corpus(),
             prompt=load_prompt(PROMPT),
             prompt_version=prompt_version(PROMPT),
+            search_prompt=load_prompt(SEARCH_PROMPT) if self.config.rewrite_queries else None,
             k=self.config.retrieval_k,
             history_turns=self.config.history_turns,
         )

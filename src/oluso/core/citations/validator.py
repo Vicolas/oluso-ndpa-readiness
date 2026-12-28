@@ -5,7 +5,9 @@ article exists in the corpus *and* that it was actually retrieved for this
 question. Unverifiable citations are removed and flagged, never shown as fact.
 
 Citations are written inline in square brackets in the canonical form, e.g.
-``[GAID Art. 10(14)]`` or ``[NDPA s.24; NDPA s.25]``. Each one ends up as:
+``[GAID Art. 10(14)]`` or ``[NDPA s.24; NDPA s.25]``. Grouped forms that models
+also write (``[NDPA s.31(2)-(3)]``, ``[NDPA s.40(2), (5)]``) are expanded into
+single references first. Each one ends up as:
 
 - **verified**: the provision exists, was retrieved, and any sub-provision it
   names is in a retrieved passage;
@@ -104,6 +106,63 @@ def _check(ref: LegalRef, retrieved: Sequence[Chunk], corpus: CorpusIndex, writt
     return CitationCheck(written=written, status="verified", ref=ref)
 
 
+_RANGE = re.compile(r"^(?P<head>.*?)\((?P<a>\w{1,4})\)?\s*[-–]\s*\(?(?P<b>\w{1,4})\)$")
+_MAX_RANGE = 12
+
+
+def _expand_range(piece: str) -> list[str]:
+    """``s.31(2)-(3)`` -> ``s.31(2)``, ``s.31(3)``; ``s.39(2)(a-d)`` -> ``(a)`` ... ``(d)``.
+
+    Only plain number or single-letter ranges are expanded, up to 12 items. Anything else
+    is returned unchanged and left for the parser to accept or reject.
+    """
+    found = _RANGE.match(piece)
+    if found is None:
+        return [piece]
+    head, a, b = found["head"], found["a"], found["b"]
+    if a.isdigit() and b.isdigit() and 0 < int(b) - int(a) < _MAX_RANGE:
+        values = [str(n) for n in range(int(a), int(b) + 1)]
+    elif len(a) == len(b) == 1 and a.isalpha() and b.isalpha() and 0 < ord(b) - ord(a) < _MAX_RANGE:
+        values = [chr(c) for c in range(ord(a), ord(b) + 1)]
+    else:
+        return [piece]
+    return [f"{head}({v})" for v in values]
+
+
+def _pieces(group: str) -> list[str]:
+    """Split one bracket into single references, filling in what grouped forms leave out.
+
+    ``NDPA s.24; s.25`` -> both NDPA. ``NDPA s.40(2), (5)`` -> ``NDPA s.40(5)`` for the second.
+    ``NDPA s.31(2)-(3)`` -> two references.
+    """
+    out: list[str] = []
+    instrument, previous = "", ""
+    for raw in re.split(r"[;,]", group):
+        piece = raw.strip()
+        if not piece:
+            continue
+        if piece.startswith("(") and previous:
+            # A sibling of the previous reference's last sub-provision.
+            base = re.sub(r"\(\w{1,5}\)$", "", previous)
+            piece = f"{base}{piece}"
+        elif not re.match(r"(?i)(NDPA|GAID)\b", piece) and instrument:
+            piece = f"{instrument} {piece}"
+        if found := re.match(r"(?i)(NDPA|GAID)\b", piece):
+            instrument = found.group(1).upper()
+        for single in _expand_range(piece):
+            out.append(single)
+            previous = single
+    return out
+
+
+def refs_in_brackets(text: str) -> list[str]:
+    """The canonical references written in a text's brackets, e.g. after validation."""
+    found: list[str] = []
+    for match in _BRACKET.finditer(text):
+        found.extend(p.strip() for p in match.group(1).split(";") if p.strip())
+    return found
+
+
 def validate_citations(
     text: str, retrieved: Sequence[Chunk], corpus: CorpusIndex
 ) -> ValidatedAnswer:
@@ -111,17 +170,9 @@ def validate_citations(
 
     def rewrite(match: re.Match[str]) -> str:
         kept: list[str] = []
-        instrument = ""
-        for part in match.group(1).split(";"):
-            written = part.strip()
-            if not written:
-                continue
-            # "[NDPA s.24; s.25]": a part without an instrument inherits the previous one.
-            candidate = (
-                written if re.match(r"(?i)(NDPA|GAID)\b", written) else f"{instrument} {written}"
-            )
+        for written in _pieces(match.group(1)):
             try:
-                ref = parse_ref(candidate)
+                ref = parse_ref(written)
             except InvalidReferenceError:
                 checks.append(
                     CitationCheck(
@@ -131,7 +182,6 @@ def validate_citations(
                     )
                 )
                 continue
-            instrument = ref.instrument
             check = _check(ref, retrieved, corpus, written)
             checks.append(check)
             if check.ref is not None and str(check.ref) not in kept:

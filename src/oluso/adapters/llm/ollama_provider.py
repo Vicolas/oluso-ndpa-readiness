@@ -31,9 +31,13 @@ class OllamaProvider:
         temperature: float = 0.2,
         max_output_tokens: int = 1024,
         timeout_seconds: float = 120.0,
+        context_tokens: int = 8192,
         client: httpx.Client | None = None,
     ) -> None:
         self.model = model
+        # Set explicitly: Ollama's default window can drop the start of a long prompt
+        # without any error.
+        self.context_tokens = context_tokens
         self.temperature = temperature
         self.max_output_tokens = max_output_tokens
         self.data_leaves_machine = urlparse(host).hostname not in _LOCAL_HOSTS
@@ -44,7 +48,11 @@ class OllamaProvider:
             "model": self.model,
             "messages": [{"role": m.role, "content": m.content} for m in messages],
             "stream": False,
-            "options": {"temperature": self.temperature, "num_predict": self.max_output_tokens},
+            "options": {
+                "temperature": self.temperature,
+                "num_predict": self.max_output_tokens,
+                "num_ctx": self.context_tokens,
+            },
         }
         if schema is not None:
             body["format"] = "json"

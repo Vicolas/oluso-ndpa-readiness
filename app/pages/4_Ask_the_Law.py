@@ -69,6 +69,14 @@ def show_answer(answer: AskAnswer) -> None:
         st.info(answer.answer)
     else:
         st.warning(answer.answer)
+    if answer.caution:
+        st.info(answer.caution)
+    if answer.removed_statements:
+        count = len(answer.removed_statements)
+        st.caption(
+            f"Figures check: {count} statement{'s were' if count > 1 else ' was'} removed because "
+            "its figures were not in the law it cited."
+        )
     if answer.redaction.changed:
         st.caption(answer.redaction.summary())
     if answer.flagged:
@@ -100,9 +108,15 @@ def show_answer(answer: AskAnswer) -> None:
             )
         else:
             st.markdown("- No AI model was called: retrieval found no passages to answer from.")
+        if answer.search_queries:
+            st.markdown(
+                "- Searched with your question and, in the law's own words: "
+                + "; ".join(f"*{q}*" for q in answer.search_queries)
+            )
         st.markdown(
             "- Passages come from hybrid search (keyword + meaning) over the NDPA 2023 and "
-            "GAID 2025. Every citation is checked against the corpus and the retrieved passages."
+            "GAID 2025. Every citation is checked against the corpus and the retrieved passages, "
+            "and every figure against the law it cites."
         )
 
 

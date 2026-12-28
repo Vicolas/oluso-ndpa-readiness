@@ -59,7 +59,7 @@ def test_grounded_answer_with_verified_citation() -> None:
     assert answer.status is AskStatus.ANSWERED
     assert answer.citations == ["GAID Art. 10(14)"]
     assert [s.ref for s in answer.sources if s.cited] == ["GAID Art. 10"]
-    assert answer.provider == "fake" and answer.prompt_version.startswith("1")
+    assert answer.provider == "fake" and answer.prompt_version.startswith("2")
 
 
 def test_model_says_not_answerable() -> None:
@@ -124,3 +124,95 @@ def test_follow_up_uses_recent_history_for_search_and_context() -> None:
     sent = [m.content for m in provider.calls[0]]
     assert "<question>Q3</question>" in sent and "<question>Q4</question>" in sent
     assert "<question>Q2</question>" not in sent
+
+
+# --------------------------------------------------------------------------- #
+# Search rewriting, figures and cautions (fixes from the M03 live check)
+# --------------------------------------------------------------------------- #
+
+
+class ByQuery:
+    """Different results per query; unknown queries get ``default``."""
+
+    def __init__(self, table: dict[str, list[str]], default: list[str]) -> None:
+        self.table, self.default = table, default
+        self.queries: list[str] = []
+
+    def retrieve(self, query, k=5, filters=None):
+        self.queries.append(query)
+        return [chunks_by_id()[c] for c in self.table.get(query, self.default)][:k]
+
+
+def scripted(search_reply, answer_reply):
+    """A provider that answers the search prompt and the answer prompt differently."""
+
+    def reply(messages):
+        if "Do not answer the question" in messages[0].content:
+            if isinstance(search_reply, Exception):
+                raise search_reply
+            return search_reply
+        return answer_reply
+
+    return FakeProvider(reply)
+
+
+def rewriting_engine(retriever, provider) -> AskTheLaw:
+    return engine(retriever, provider, k=3, search_prompt=load_prompt("search_queries"))
+
+
+def test_rewritten_queries_find_the_law_a_plain_question_misses() -> None:
+    # U05 in miniature: the owner's words find a schedule; the law's words find s.40.
+    question = "Someone hacked our email list. Who do we tell?"
+    retriever = ByQuery(
+        {"personal data breach notification": ["ndpa-s-40-01", "gaid-art-33-01"]},
+        default=["gaid-sch-9-01"],
+    )
+    search = json.dumps({"queries": ["personal data breach notification"]})
+    answer = rewriting_engine(retriever, scripted(search, reply(False))).ask(question)
+    assert retriever.queries == [question, "personal data breach notification"]
+    assert answer.search_queries == ["personal data breach notification"]
+    assert {s.ref for s in answer.sources} == {"NDPA s.40", "GAID Art. 33", "GAID Sch. 9"}
+
+
+def test_search_step_failure_falls_back_to_the_question() -> None:
+    from oluso.core.llm.errors import ProviderUnavailableError
+
+    retriever = ByQuery({}, default=["ndpa-s-24-01"])
+    provider = scripted(ProviderUnavailableError("down"), reply(False))
+    answer = rewriting_engine(retriever, provider).ask("What is fair processing?")
+    assert retriever.queries == ["What is fair processing?"]
+    assert answer.search_queries == []
+
+
+def test_named_provision_stays_first_after_fusion() -> None:
+    question = "What does section 40 require?"
+    retriever = ByQuery(
+        {question: ["ndpa-s-40-01", "ndpa-s-24-01"]}, default=["ndpa-s-24-01", "gaid-art-33-01"]
+    )
+    search = json.dumps({"queries": ["breach a", "breach b"]})
+    answer = rewriting_engine(retriever, scripted(search, reply(False))).ask(question)
+    assert answer.sources[0].ref == "NDPA s.40"
+    assert len({s.ref for s in answer.sources}) == len(answer.sources)  # one per provision
+
+
+def test_unsupported_figure_is_removed_and_the_rest_kept() -> None:
+    text = "Tell the Commission within 72 hours [GAID Sch. 9]. Record the breach [NDPA s.40]."
+    retriever = FixedRetriever("gaid-sch-9-01", "ndpa-s-40-01")
+    answer = engine(retriever, FakeProvider([reply(True, text)])).ask("Breach?")
+    assert answer.status is AskStatus.ANSWERED
+    assert "72 hours" not in answer.answer
+    assert answer.removed_statements == ["Tell the Commission within 72 hours [GAID Sch. 9]."]
+    assert answer.citations == ["NDPA s.40"]
+
+
+def test_answer_whose_only_cited_sentence_fails_the_figures_check_is_withheld() -> None:
+    text = "Tell the Commission within 72 hours [GAID Sch. 9]."
+    answer = engine(FixedRetriever("gaid-sch-9-01"), FakeProvider([reply(True, text)])).ask("x")
+    assert answer.status is AskStatus.UNVERIFIED
+
+
+def test_claim_that_the_law_is_silent_carries_a_caution() -> None:
+    text = "The amounts will be set later by the Commission [NDPA s.48]."
+    answer = engine(FixedRetriever("ndpa-s-48-01"), FakeProvider([reply(True, text)])).ask("Fines?")
+    assert answer.status is AskStatus.ANSWERED
+    assert answer.caution is not None and "another provision may cover it" in answer.caution

@@ -1,0 +1,50 @@
+"""Figures in an answer must appear in the law it cites (the M03 live-check failure)."""
+
+from __future__ import annotations
+
+from functools import lru_cache
+
+from oluso.adapters.corpus_files import load_chunks
+from oluso.config import load_sources
+from oluso.core.citations.support import check_figures, figures
+
+
+@lru_cache
+def chunks() -> dict:
+    return {c.chunk_id: c for c in load_chunks(load_sources().processed_path())}
+
+
+def passages(*ids: str):
+    return [chunks()[i] for i in ids]
+
+
+def test_figures_ignore_citations_provision_numbers_and_years() -> None:
+    sentence = (
+        "Under section 40 of the NDPA 2023, Article 10(14) and Sch. 7 para. 3, notify within "
+        "72 hours and pay N10,000,000 or 2% [NDPA s.40(2)]."
+    )
+    assert figures(sentence) == {"72", "10000000", "2"}
+
+
+def test_figure_missing_from_the_cited_provision_is_removed() -> None:
+    # U05: the 72-hour rule cited to GAID Sch. 9, which never mentions 72 hours.
+    text = "Tell the Commission within 72 hours [GAID Sch. 9]. Keep a record [GAID Sch. 9]."
+    result = check_figures(text, passages("gaid-sch-9-01", "ndpa-s-40-01"))
+    assert result.removed == ("Tell the Commission within 72 hours [GAID Sch. 9].",)
+    assert result.text == "Keep a record [GAID Sch. 9]."
+
+
+def test_figure_in_the_cited_provision_is_kept() -> None:
+    text = "Tell the Commission within 72 hours [NDPA s.40]."
+    result = check_figures(text, passages("ndpa-s-40-01"))
+    assert result.removed == () and result.text == text
+
+
+def test_uncited_figure_must_appear_in_some_retrieved_passage() -> None:
+    result = check_figures("This takes 999 days. Fine [NDPA s.40].", passages("ndpa-s-40-01"))
+    assert result.removed == ("This takes 999 days.",)
+
+
+def test_paragraphs_are_kept() -> None:
+    text = "First point [NDPA s.40].\n\nSecond point [NDPA s.40]."
+    assert check_figures(text, passages("ndpa-s-40-01")).text == text

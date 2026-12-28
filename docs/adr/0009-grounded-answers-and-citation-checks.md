@@ -1,6 +1,6 @@
 # ADR 0009 — Grounded answers: the model judges scope, code checks citations
 
-- **Status:** Accepted (M3)
+- **Status:** Accepted (M3), amended after the first live run
 - **Date:** 2026-12-28
 
 ## Context
@@ -24,6 +24,21 @@ corpus answers a question.
     whose opening line is not in the passage the model was shown;
   - verified otherwise.
   Every change is listed under the answer, so the reader sees what was adjusted and why.
+- **Figures must appear in the cited law** (`core/citations/support.py`). The first live run
+  found a correct-looking answer ("notify within 72 hours") cited to a schedule that never
+  says 72 hours. Every number, amount, percentage and time limit in a sentence must appear in
+  a retrieved passage of a provision that sentence cites; otherwise the sentence is removed
+  and the reader is told. Numbers that only name provisions, and the instruments' years, are
+  ignored.
+- **Search in the law's own words.** One extra model call (`core/prompts/search_queries.md`)
+  rewrites the question into up to three short queries in the NDPA's and GAID's vocabulary.
+  The question and the queries are searched together and fused by rank, keeping one passage
+  per provision; a provision the question names stays first. If the call fails, Olùṣọ́
+  searches with the question alone.
+- **No claims of silence.** The prompt forbids saying the law "does not specify" something,
+  because the model sees only some passages. Answers that still say so carry a caution.
+- **Grouped citations** (`[NDPA s.31(2)-(3)]`, `[NDPA s.40(2), (5)]`) are expanded into
+  single references before checking, and the prompt asks for one provision per reference.
 - **No checked citation, no answer.** If nothing verified is left, the draft answer is withheld
   and the retrieved passages are shown instead.
 - **User text is data.** The question is redacted for identifiers first
@@ -33,8 +48,10 @@ corpus answers a question.
   follow-up question is searched together with the previous question.
 
 ## Consequences
-- An answer can still overstate what a correctly cited provision says. The deterministic
-  check cannot see that; the Milestone 9 groundedness evaluation samples for it.
+- An answer can still overstate what a correctly cited provision says in words. The figures
+  check catches wrong numbers only; the Milestone 9 groundedness evaluation samples for the rest.
+- Each question costs two model calls instead of one. The demo's limit stays at 15 questions
+  per session.
 - Scope judgement depends on the model following instructions. `make eval-ask` measures it on
   the golden set's out-of-scope probes with the real providers.
 - Because retrieval keeps one passage per provision, the model may not see all of a long

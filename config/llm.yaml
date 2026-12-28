@@ -10,6 +10,9 @@ generation:
   timeout_seconds: 30
   # Local models on a laptop are slower than hosted ones.
   ollama_timeout_seconds: 120
+  # Ollama's context window. Its default (4,096 tokens) can silently drop text: one
+  # question with its passages used about 3,000, so follow-ups could overflow.
+  ollama_context_tokens: 8192
 
 retries:
   # A rate-limited call is retried this many times, waiting backoff_seconds, then
@@ -19,8 +22,11 @@ retries:
   max_wait_seconds: 10
 
 ask_the_law:
-  # Passages shown to the model for each question.
-  retrieval_k: 5
+  # First ask the model for search queries in the law's own words, then search with
+  # the question and those queries together. Costs one extra model call per question.
+  rewrite_queries: true
+  # Passages shown to the model for each question (one per provision).
+  retrieval_k: 6
   # Earlier exchanges kept in session memory for follow-up questions.
   history_turns: 3
   # Longer questions are refused before anything is sent.

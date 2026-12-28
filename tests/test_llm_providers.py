@@ -87,8 +87,9 @@ def ollama(handler, host="http://localhost:11434") -> OllamaProvider:
 
 def test_ollama_reply_and_metadata() -> None:
     def handler(request: httpx.Request) -> httpx.Response:
-        body = request.read().decode()
-        assert '"format":"json"' in body.replace(" ", "")
+        body = request.read().decode().replace(" ", "")
+        assert '"format":"json"' in body
+        assert '"num_ctx":8192' in body
         return httpx.Response(
             200, json={"message": {"content": "{}"}, "prompt_eval_count": 7, "eval_count": 3}
         )

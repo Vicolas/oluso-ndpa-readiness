@@ -4,14 +4,23 @@ Brief Module C and Section 4.3. The steps, in order:
 
 1. **Redact** the question (``core/privacy/redaction.py``), so identifiers never
    reach the provider, the retriever or the conversation memory.
-2. **Retrieve** the best passages. A follow-up question is searched together
-   with the previous one, so "and for processors?" still finds the right law.
-3. **Ask the model** for JSON: ``answerable`` and ``answer``. The model is
+2. **Rewrite for search** (optional, on by default): the model turns the question
+   into up to three short queries in the law's own words. Business owners ask
+   "someone hacked our email list"; the NDPA says "personal data breach".
+3. **Retrieve** with the question and those queries, fused by rank, one passage
+   per provision. A provision the question names ("section 40") goes first. A
+   follow-up question is searched together with the previous one.
+4. **Ask the model** for JSON: ``answerable`` and ``answer``. The model is
    shown only the passages, and judges whether they answer the question. This
    is the out-of-scope check: retrieval scores alone cannot make it, because
    in-scope and out-of-scope questions get overlapping scores (docs/evaluation.md).
-4. **Validate citations** (``core/citations/validator.py``). An answer with no
-   verified citation left is withheld: Olùṣọ́ never shows an uncited answer.
+5. **Check citations** (``core/citations/validator.py``) and **figures**
+   (``core/citations/support.py``): a sentence whose numbers are not in the law it
+   cites is removed. An answer with no verified citation left is withheld:
+   Olùṣọ́ never shows an uncited answer.
+6. **Flag claims of silence.** "The law does not specify..." from a model that saw
+   only some passages is the other way an answer misleads, so such answers carry
+   a caution.
 
 Everything here is pure: the retriever and the router arrive as arguments, so
 tests run with fakes and no network.
@@ -19,18 +28,23 @@ tests run with fakes and no network.
 
 from __future__ import annotations
 
+import re
 from collections.abc import Sequence
 from enum import StrEnum
 
 from pydantic import BaseModel, ConfigDict, Field
 
 from oluso.core.citations.resolve import CorpusIndex
-from oluso.core.citations.validator import CitationCheck, validate_citations
+from oluso.core.citations.support import check_figures
+from oluso.core.citations.validator import CitationCheck, refs_in_brackets, validate_citations
 from oluso.core.interfaces import Retriever
+from oluso.core.llm.errors import ProviderError
 from oluso.core.llm.router import ProviderRouter
 from oluso.core.models import Chunk, Message
 from oluso.core.privacy.redaction import Redaction, redact
+from oluso.core.retrieval.fusion import reciprocal_rank_fusion
 from oluso.core.retrieval.models import unit_label
+from oluso.core.retrieval.query_refs import refs_in_query
 
 NOT_IN_CORPUS = (
     "Not found in the NDPA/GAID corpus. Olùṣọ́ answers only from the Nigeria Data "
@@ -41,12 +55,30 @@ UNVERIFIED = (
     "Olùṣọ́ drafted an answer but could not verify its citations against the passages "
     "it retrieved, so the answer is not shown. The passages it found are below."
 )
+CAUTION_SILENCE = (
+    "Olùṣọ́ answered from part of the law only. Where it says something is not set out, "
+    "or will be set later, check the full NDPA and GAID: another provision may cover it."
+)
+_SILENCE = re.compile(
+    r"(?i)\b(?:(?:is|are) not (?:specified|stated|set out|defined|covered|mentioned|provided)|"
+    r"(?:does|do) not (?:specify|state|say|set out|define|mention|provide)|"
+    r"(?:will|would) be (?:set|prescribed|specified|determined)|"
+    r"to be (?:prescribed|determined|specified)|(?:is|are) silent)\b"
+)
+_MAX_QUERIES = 3
+_MAX_QUERY_CHARS = 150
 
 
 class AskStatus(StrEnum):
     ANSWERED = "answered"
     NOT_IN_CORPUS = "not_in_corpus"
     UNVERIFIED = "unverified"
+
+
+class SearchQueries(BaseModel):
+    """The JSON the model must return (prompt ``search_queries``)."""
+
+    queries: list[str] = Field(description="one to three short queries in the law's own words")
 
 
 class DraftAnswer(BaseModel):
@@ -88,6 +120,9 @@ class AskAnswer(BaseModel):
     flagged: list[CitationCheck]
     sources: list[Source]
     redaction: Redaction
+    search_queries: list[str] = Field(default_factory=list)  # from the rewrite step
+    removed_statements: list[str] = Field(default_factory=list)  # failed the figures check
+    caution: str | None = None
     # "How this was produced" (brief Section 4.3). None when no model was called.
     provider: str | None = None
     model: str | None = None
@@ -104,6 +139,7 @@ class AskTheLaw:
         *,
         prompt: str,
         prompt_version: str,
+        search_prompt: str | None = None,
         k: int = 5,
         history_turns: int = 3,
     ) -> None:
@@ -112,6 +148,7 @@ class AskTheLaw:
         self.corpus = corpus
         self.prompt = prompt
         self.prompt_version = prompt_version
+        self.search_prompt = search_prompt  # None: search with the question only
         self.k = k
         self.history_turns = history_turns
 
@@ -119,10 +156,14 @@ class AskTheLaw:
         redaction = redact(question.strip())
         asked = redaction.text
         recent = list(history)[-self.history_turns :] if self.history_turns else []
-        query = f"{recent[-1].question} {asked}" if recent else asked
-        chunks = self.retriever.retrieve(query, k=self.k)
+        previous = recent[-1].question if recent else None
+        queries = self._search_queries(asked, previous)
+        chunks = self._retrieve(f"{previous} {asked}" if previous else asked, queries, asked)
+        found = {"search_queries": queries}
         if not chunks:
-            return self._reply(asked, AskStatus.NOT_IN_CORPUS, NOT_IN_CORPUS, redaction, chunks)
+            return self._reply(
+                asked, AskStatus.NOT_IN_CORPUS, NOT_IN_CORPUS, redaction, chunks, **found
+            )
 
         messages = [Message(role="system", content=self.prompt)]
         for turn in recent:
@@ -135,32 +176,77 @@ class AskTheLaw:
             "provider": result.provider,
             "model": result.model,
             "data_left_machine": result.data_leaves_machine,
+            **found,
         }
         if not draft.answerable or not draft.answer.strip():
             return self._reply(
                 asked, AskStatus.NOT_IN_CORPUS, NOT_IN_CORPUS, redaction, chunks, **produced
             )
         checked = validate_citations(draft.answer, chunks, self.corpus)
-        if not checked.cited:
+        figures = check_figures(checked.text, chunks)
+        remaining = list(dict.fromkeys(refs_in_brackets(figures.text)))
+        notes = {"flagged": list(checked.flagged), "removed_statements": list(figures.removed)}
+        if not remaining:
             return self._reply(
-                asked,
-                AskStatus.UNVERIFIED,
-                UNVERIFIED,
-                redaction,
-                chunks,
-                flagged=list(checked.flagged),
-                **produced,
+                asked, AskStatus.UNVERIFIED, UNVERIFIED, redaction, chunks, **notes, **produced
             )
         return self._reply(
             asked,
             AskStatus.ANSWERED,
-            checked.text,
+            figures.text,
             redaction,
             chunks,
-            citations=[str(r) for r in checked.cited],
-            flagged=list(checked.flagged),
+            citations=remaining,
+            caution=CAUTION_SILENCE if _SILENCE.search(figures.text) else None,
+            **notes,
             **produced,
         )
+
+    def _search_queries(self, question: str, previous: str | None) -> list[str]:
+        """Queries in the law's own words, or none if the step is off or fails.
+
+        A failure here never stops the answer: searching with the question alone is
+        what Olùṣọ́ did before this step existed.
+        """
+        if self.search_prompt is None:
+            return []
+        context = f"<previous_question>{previous}</previous_question>\n" if previous else ""
+        messages = [
+            Message(role="system", content=self.search_prompt),
+            Message(role="user", content=f"{context}<question>{question}</question>"),
+        ]
+        try:
+            found, _ = self.router.generate_structured(messages, SearchQueries)
+        except ProviderError:
+            return []
+        queries: list[str] = []
+        for query in found.queries:
+            cleaned = " ".join(query.split())[:_MAX_QUERY_CHARS]
+            if cleaned and cleaned.lower() not in {q.lower() for q in queries}:
+                queries.append(cleaned)
+        return queries[:_MAX_QUERIES]
+
+    def _retrieve(self, query: str, extra: Sequence[str], question: str) -> list[Chunk]:
+        """Search with the question and the extra queries, fused by rank, one chunk per provision.
+
+        Each search already ranks its own named provisions first; after fusion, a
+        provision the question itself names is moved back to the front.
+        """
+        lists = [self.retriever.retrieve(q, k=self.k) for q in (query, *extra)]
+        by_id = {c.chunk_id: c for ranked in lists for c in ranked}
+        fused = reciprocal_rank_fusion([[c.chunk_id for c in ranked] for ranked in lists])
+        named = [str(ref) for ref in refs_in_query(question)]
+        ordered = sorted(
+            (by_id[cid] for cid, _ in fused),
+            key=lambda c: named.index(unit_label(c)) if unit_label(c) in named else len(named),
+        )
+        chosen: list[Chunk] = []
+        units: set[str] = set()
+        for chunk in ordered:
+            if unit_label(chunk) not in units:
+                units.add(unit_label(chunk))
+                chosen.append(chunk)
+        return chosen[: self.k]
 
     def _reply(
         self,
@@ -172,6 +258,8 @@ class AskTheLaw:
         *,
         citations: list[str] | None = None,
         flagged: list[CitationCheck] | None = None,
+        removed_statements: list[str] | None = None,
+        caution: str | None = None,
         **produced,
     ) -> AskAnswer:
         cited_units = {c.split("(", 1)[0] for c in citations or []}
@@ -195,6 +283,8 @@ class AskTheLaw:
             sources=sources,
             redaction=redaction,
             prompt_version=self.prompt_version,
+            removed_statements=removed_statements or [],
+            caution=caution,
             **produced,
         )
 
