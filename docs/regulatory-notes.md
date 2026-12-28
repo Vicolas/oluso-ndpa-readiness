@@ -205,12 +205,22 @@ Implemented in `src/oluso/core/classification/rules.py` (ADR 0010) and tested in
   professional confirmation" (see "Where the corpus differs from the build brief").
 - **A para. 1 trigger and a para. 4 exception both fit** (for example a small e-commerce
   trader with routine contact files, the U09 case): "needs professional confirmation", citing
-  both. Where para. 4 does not fit, the para. 1 trigger stands. Para. 4(a) and 4(c) are treated
-  the same way as 4(b).
-- **A listed type and the volume band point to different classes** (for example a small
-  fintech, listed UHL but OHL by volume): "needs professional confirmation". The volume
-  sub-paragraphs apply "apart from" the listed types, but cite sub-paragraphs 3(1)(e) and
-  3(1)(g) where 3(1)(c) and 3(1)(e) appear to be meant, so the text does not settle it.
+  both. Where para. 4 does not fit, the para. 1 trigger stands. Para. 4 lists (a), (b) and (c)
+  with the same standing, so all three are treated alike. No NDPC clarification of how para. 4
+  interacts with para. 1 was found (searched 28 December 2026); para. 4 is new in the GAID and
+  was not in the 2024 Guidance Notice.
+- **An unanswered para. 4 fact is not "no".** If it is not known whether the organisation is
+  a trader or artisan, or a trader's staff count, routine-files answer or data-sharing answer
+  is missing, a para. 1 trigger gives "needs professional confirmation".
+- **A listed type is classed by its list, whatever its size** (for example a fintech with 300
+  data subjects is UHL; a microfinance bank with 8,000, or with exactly 1,000 or 5,000, is EHL).
+  Para. 3 names the listed types without a size limit, and each volume band adds organisations
+  "also" in the class, "apart from those mentioned" in the list. The GAID's cross-references in
+  para. 3(1)(d) and (f) read "3(1)(e)" and "3(1)(g)"; the NDPC's 2024 Guidance Notice
+  (NDPC/HQ/GN/VOL.02/24, 14 February 2024), which Schedule 7 replaces, has the same structure
+  with "3(1)(c)" and "3(1)(e)", so the GAID's are copying slips and each band excludes its own
+  list. Where the volume band would point elsewhere, the result says so as a note. This departs
+  from the build brief, which asked for "needs professional confirmation" here.
 - **Faith-based and the other para. 6 classes:** exempt from registration only. The result
   says the NDPA still applies (s.2), and that religious beliefs are sensitive personal data
   (s.30, defined in s.65). Whether exempt classes still file a CAR is not stated, and is

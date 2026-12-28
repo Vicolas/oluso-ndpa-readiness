@@ -312,6 +312,18 @@ def classify(
                 p4.small_traders_ref,
             )
         )
+    # Unknown is not no (ADR 0010): a trader or artisan whose remaining para. 4 facts are
+    # unanswered may still fit an exception, and so may an organisation whose trader or
+    # artisan status itself is unanswered.
+    unknown_exception = (
+        (facts.is_trader is None and facts.is_artisan is None)
+        or (trader_or_artisan and facts.transmits_data_as_trade_object is None)
+        or (
+            (facts.is_artisan or (facts.is_trader and facts.staff_count is None))
+            and facts.routine_contact_files_only is None
+        )
+        or (facts.is_trader and facts.staff_count is None and not facts.is_artisan)
+    )
     if facts.social_media_community:
         exceptions.append(
             (
@@ -339,6 +351,17 @@ def classify(
                 f"importance as {wording}. The two point different ways, so Olùṣọ́ does not "
                 "pick one.",
                 (*trigger_refs, *(ref for _, ref in exceptions)),
+                confirm=True,
+            )
+            major = _NC
+        elif unknown_exception:
+            notes.add(
+                "exception-unknown",
+                "Para. 4 says some traders and artisans are not of major importance. Whether it "
+                "applies here cannot be checked: whether the organisation is a trader or an "
+                "artisan, its staff count, whether it keeps only routine contact files, or "
+                "whether it passes personal data on, is not known.",
+                (p4.traders_no_transmission_ref, p4.small_traders_ref),
                 confirm=True,
             )
             major = _NC
@@ -411,15 +434,6 @@ def classify(
             tuple(tiers.of(t).listed_ref for t in listed_tiers),
             confirm=True,
         )
-    elif listed_tiers and volume_tier and listed_tiers[0] != volume_tier:
-        listed = listed_tiers[0]
-        notes.add(
-            "listed-vs-volume",
-            f"Its listed type puts it in {listed.value}, but its {count:,} data subjects in six "
-            f"months put it in {volume_tier.value}.",
-            (tiers.of(listed).listed_ref, tiers.of(volume_tier).volume.ref),
-            confirm=True,
-        )
     elif listed_tiers:
         tier = listed_tiers[0]
         basis.append(Basis.LISTED_TYPE)
@@ -430,6 +444,18 @@ def classify(
             refs.append(tiers.of(tier).volume.ref)
         if not notes.add("tier-listed", f"{tier.value}: listed type ({names}).", refs):
             tier = None
+        elif volume_tier is not None and volume_tier != tier:
+            # Para. 3 names the listed types without a size limit, and its volume bands add
+            # organisations "also" in a class, "apart from" those named. The 2024 Guidance
+            # Notice (NDPC/HQ/GN/VOL.02/24) cross-refers each band to its own list; the GAID's
+            # 3(1)(e) and 3(1)(g) are copying slips. So the list decides.
+            notes.add(
+                "listed-over-volume",
+                f"Its {count:,} data subjects in six months would put an unlisted organisation "
+                f"in {volume_tier.value}. Listed types are classed by the list whatever their "
+                "size: the volume bands cover organisations the lists do not name.",
+                (tiers.of(tier).listed_ref, tiers.of(volume_tier).volume.ref),
+            )
     elif boundary:
         bands = (
             '"over 200 but less than 1,000" and "over 1,000 but less than 5,000"'

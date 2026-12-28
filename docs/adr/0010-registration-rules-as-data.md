@@ -24,22 +24,29 @@ the NDPC issues new notices, and a white-label version must be able to update th
   the findings and register entries behind it.
 - **Never pick one.** Where two provisions point different ways, the answer is "needs
   professional confirmation" citing both: a para. 1 trigger against any para. 4 exception
-  (the U09 rule, applied only where para. 4 fits); a listed type against a volume band; listed
-  types in two classes; fewer than four factors where no list or band decides.
+  (the U09 rule, applied only where para. 4 fits; (a), (b) and (c) alike, as the law lists them
+  with the same standing); listed types in two classes; fewer than four factors where no list
+  or band decides.
+- **The list decides a listed type's class.** Para. 3's volume bands add organisations
+  "apart from those mentioned" in the lists; the 2024 Guidance Notice shows the GAID's
+  cross-references in 3(1)(d) and (f) are copying slips. A volume band pointing elsewhere is
+  shown as a note, not a conflict (docs/regulatory-notes.md).
 - **No band, no answer.** Exactly 1,000 or 5,000 data subjects get no class. The EHL CAR fee
   band printed "5,000-2,500" is read as 2,500-9,999 and always shown with its doubt.
 - **Only confirmed sources decide.** A decision resting on a register entry that is not
   human-reviewed becomes "needs professional confirmation"; an obligation with an unreviewed
   source is listed as awaiting review and not assessed.
 - **Unknown is not no.** An unanswered fact leaves a decision open or an obligation "may
-  apply"; it never removes a duty.
+  apply"; it never removes a duty. This includes the para. 4 facts (trader or artisan, staff
+  count, routine files, data sharing) and the founding date behind the CAR date, which is
+  stated as an assumption when missing.
 - **Exemptions are narrow.** The para. 6 classes are exempt from registration only; the
   result reminds them that the NDPA still applies, and a faith-based organisation that
   religious beliefs are sensitive personal data.
 
 ## Consequences
 - A new NDPC notice is a data change plus register entries and tests, not a code change.
-- Until the owner reviews the 32 entries added in this milestone, rules resting on them (the
+- Until the owner reviews the 30 entries added in this milestone, rules resting on them (the
   para. 4 exceptions, the para. 6 exemptions, most obligations) return "needs professional
   confirmation" or wait for review. That is deliberate: no rule runs on an unchecked source.
 - The classifier is deterministic and fully unit-tested, so the classification evaluation

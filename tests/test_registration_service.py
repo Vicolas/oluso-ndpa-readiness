@@ -11,13 +11,24 @@ EHL = {
     "keeps_filing_system": True,
     "commercial_ict_services": False,
     "data_subjects_6_months": 2000,
+    "is_trader": False,
+    "is_artisan": False,
 }
 
 
 def test_established_before_june_2023_uses_the_configured_deadline() -> None:
     outcome = assess_registration(RegistrationFacts(**EHL), established_on=date(2015, 1, 1))
+    assert outcome.classification.files_car.value == "yes"
     assert outcome.car_date.due == date(2027, 3, 31)
-    assert outcome.car_date.confirmed
+    assert outcome.car_date.confirmed and outcome.car_date.assumption is None
+
+
+def test_unknown_founding_date_is_stated_as_an_assumption() -> None:
+    # Found on the Mac: with no founding date the 31 March rule was used without saying so.
+    outcome = assess_registration(RegistrationFacts(**EHL))
+    assert outcome.car_date.due == date(2027, 3, 31)
+    assert "founding date was not given" in outcome.car_date.assumption
+    assert "15 months" in outcome.car_date.assumption
 
 
 def test_established_after_june_2023_gets_fifteen_months() -> None:

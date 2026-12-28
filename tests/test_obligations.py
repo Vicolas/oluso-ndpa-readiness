@@ -65,7 +65,12 @@ def test_wording_avoids_audit_language() -> None:
 
 
 def classification(**values):
-    base = {"keeps_filing_system": True, "commercial_ict_services": False}
+    base = {
+        "keeps_filing_system": True,
+        "commercial_ict_services": False,
+        "is_trader": False,
+        "is_artisan": False,
+    }
     return classify(RegistrationFacts(**{**base, **values}), register=all_reviewed())
 
 

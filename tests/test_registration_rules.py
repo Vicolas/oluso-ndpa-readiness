@@ -33,7 +33,13 @@ def all_reviewed() -> ReferenceRegister:
 
 
 def facts(**values) -> RegistrationFacts:
-    base = {"keeps_filing_system": True, "commercial_ict_services": False}
+    # Neither a trader nor an artisan unless a test says so, so para. 4 is answered.
+    base = {
+        "keeps_filing_system": True,
+        "commercial_ict_services": False,
+        "is_trader": False,
+        "is_artisan": False,
+    }
     return RegistrationFacts(**{**base, **values})
 
 
@@ -127,6 +133,7 @@ def test_u09_where_para_4b_does_not_fit_the_sector_rule_stands() -> None:
         is_trader=True,
         staff_count=40,
         routine_contact_files_only=False,
+        transmits_data_as_trade_object=True,
     )
     assert result.major_importance is Decision.YES
     assert result.registration is Decision.YES
@@ -139,8 +146,42 @@ def test_para_4b_needs_fewer_than_15_staff() -> None:
         is_trader=True,
         staff_count=15,
         routine_contact_files_only=True,
+        transmits_data_as_trade_object=True,
     )
     assert result.major_importance is Decision.YES
+
+
+def test_para_4a_counts_like_4b() -> None:
+    # The law gives para. 4(a), (b) and (c) the same standing, so a trader that does not
+    # pass personal data on, in a listed sector, needs confirmation too.
+    result = ok(
+        data_subjects_6_months=150,
+        sectors={"e_commerce"},
+        is_trader=True,
+        staff_count=40,
+        routine_contact_files_only=False,
+        transmits_data_as_trade_object=False,
+    )
+    assert result.major_importance is NC
+    conflict = next(f for f in result.findings if f.code == "trigger-vs-exception")
+    assert "REF-NOT-MAJOR-TRADERS-NO-TRANSMISSION" in conflict.refs
+
+
+def test_unknown_staff_count_is_not_treated_as_no() -> None:
+    # Found on the Mac: an unknown staff count gave a small trader a firm "must register".
+    result = ok(
+        data_subjects_6_months=150,
+        sectors={"e_commerce"},
+        is_trader=True,
+        transmits_data_as_trade_object=True,
+    )
+    assert result.major_importance is NC
+    assert any(f.code == "exception-unknown" for f in result.needs_confirmation)
+
+
+def test_unknown_trader_status_is_not_treated_as_no() -> None:
+    result = ok(data_subjects_6_months=3000, is_trader=None, is_artisan=None)
+    assert result.major_importance is NC
 
 
 def test_para_4_agrees_when_no_trigger_applies() -> None:
@@ -179,11 +220,13 @@ def test_listed_type_and_volume_agreeing_are_both_recorded() -> None:
     assert result.tier_basis == (Basis.LISTED_TYPE, Basis.VOLUME)
 
 
-def test_small_fintech_listed_uhl_but_ohl_by_volume_needs_confirmation() -> None:
-    # Para. 3(1)(f) applies "apart from" listed types, but its cross-reference is to a
-    # sub-paragraph that does not exist, so Olùṣọ́ does not decide between them.
+def test_small_fintech_is_classed_by_its_list() -> None:
+    # The volume bands add organisations "apart from" the listed ones (cross-references
+    # confirmed in the 2024 Guidance Notice), so a fintech with 300 data subjects is UHL.
     result = ok(data_subjects_6_months=300, listed_types={"fintech"}, sectors={"financial"})
-    assert result.tier is None
+    assert result.tier is Tier.UHL and result.tier_basis == (Basis.LISTED_TYPE,)
+    note = next(f for f in result.findings if f.code == "listed-over-volume")
+    assert "OHL" in note.text and not note.needs_confirmation
 
 
 @pytest.mark.parametrize(
@@ -209,11 +252,17 @@ def test_exact_band_edges_need_confirmation(count: int) -> None:
     assert any(f.code == "volume-boundary" for f in result.needs_confirmation)
 
 
-def test_listed_type_and_volume_in_different_classes_need_confirmation() -> None:
-    # A microfinance bank (EHL) with over 5,000 data subjects (UHL by volume).
+def test_large_microfinance_bank_is_classed_by_its_list() -> None:
+    # A microfinance bank (EHL by list) with over 5,000 data subjects stays EHL.
     result = ok(data_subjects_6_months=8000, listed_types={"microfinance_bank"})
-    assert result.tier is None
-    assert any(f.code == "listed-vs-volume" for f in result.needs_confirmation)
+    assert result.tier is Tier.EHL
+    assert any(f.code == "listed-over-volume" for f in result.findings)
+
+
+@pytest.mark.parametrize("count", [1000, 5000])
+def test_listed_type_settles_the_class_at_band_edges(count: int) -> None:
+    result = ok(data_subjects_6_months=count, listed_types={"microfinance_bank"})
+    assert result.tier is Tier.EHL
 
 
 def test_listed_types_in_two_classes_need_confirmation() -> None:

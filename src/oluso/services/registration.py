@@ -30,6 +30,7 @@ class CarDate:
     refs: tuple[str, ...]
     confirmed: bool  # False if any source is not yet human-reviewed
     extended_by_notice: str | None = None
+    assumption: str | None = None  # what was assumed because a fact was missing
 
 
 @dataclass(frozen=True)
@@ -73,5 +74,12 @@ def assess_registration(
             refs=refs,
             confirmed=all(register.get(r).usable for r in refs),
             extended_by_notice=deadline.extended_by_notice,
+            assumption=None
+            if established_on is not None
+            else (
+                "The founding date was not given, so this assumes the organisation was set up "
+                "before 12 June 2023. One set up after that date files its first CAR within "
+                "15 months of being set up."
+            ),
         )
     return RegistrationOutcome(classification, car)
