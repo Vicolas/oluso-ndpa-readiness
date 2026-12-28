@@ -7,7 +7,7 @@ PY := $(VENV)/bin/python
 PIP := $(VENV)/bin/pip
 
 .DEFAULT_GOAL := help
-.PHONY: help setup run run-pilot test lint format build-corpus inspect-corpus download-model build-index eval check-providers
+.PHONY: help setup run run-pilot test lint format build-corpus inspect-corpus download-model build-index eval
 
 help: ## List available commands
 	@grep -E '^[a-zA-Z_-]+:.*?## ' $(MAKEFILE_LIST) | awk 'BEGIN {FS = ":.*?## "}; {printf "  %-15s %s\n", $$1, $$2}'
@@ -38,6 +38,10 @@ format: ## Auto-fix lint issues and format code
 	$(VENV)/bin/ruff check --fix .
 	$(VENV)/bin/ruff format .
 
+.PHONY: check-providers
+check-providers: ## Send one test question to Gemini and Groq (needs the keys in .env)
+	$(PY) scripts/check_providers.py
+
 build-corpus: ## Parse the official PDFs in corpus/raw/ into corpus/processed/
 	$(PY) scripts/build_corpus.py
 
@@ -52,6 +56,3 @@ build-index: ## Embed the corpus chunks into corpus/index/ (run after build-corp
 
 eval: ## Score retrieval against the golden set; writes evals/results/ and docs/evaluation.md
 	$(PY) scripts/eval_retrieval.py
-
-check-providers: ## Send one test question to Gemini and Groq (needs the keys in .env)
-	$(PY) scripts/check_providers.py
