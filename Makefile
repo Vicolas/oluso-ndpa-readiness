@@ -24,7 +24,8 @@ run: ## Run the Streamlit app in public-demo mode
 	OLUSO_MODE=demo $(VENV)/bin/streamlit run app/Home.py
 
 run-pilot: ## Run the Streamlit app in Private Pilot Mode (local only)
-	OLUSO_MODE=pilot $(VENV)/bin/streamlit run app/Home.py
+	# 127.0.0.1: by default Streamlit also accepts visitors from the local network.
+	OLUSO_MODE=pilot $(VENV)/bin/streamlit run app/Home.py --server.address 127.0.0.1
 
 test: ## Run the test suite
 	$(PY) -m pytest
