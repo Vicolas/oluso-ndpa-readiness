@@ -36,6 +36,9 @@ GOLDEN = ROOT / "evals" / "retrieval" / "golden.yaml"
 GOLDEN_HASH = ROOT / "evals" / "retrieval" / "golden.sha256"
 RESULTS = ROOT / "evals" / "results" / "ask_latest.json"
 DOC = ROOT / "docs" / "evaluation.md"
+# The owner wrote these after the Milestone 3 fixes, before seeing any scores, so they are
+# the fair test of those fixes (golden set draft-2). Reported separately as well.
+WRITTEN_AFTER_FIXES = {f"U{n}" for n in range(11, 20)} | {"X11"}
 BEGIN = "<!-- BEGIN GENERATED: ask (make eval-ask) -->"
 END = "<!-- END GENERATED: ask -->"
 
@@ -95,6 +98,20 @@ def main() -> None:
         "answers_with_a_caution": share(answered, lambda r: r["caution"]),
         "errors": sum(1 for r in out_of_scope + in_scope if r["status"] == "error"),
     }
+    fresh_out = [r for r in out_of_scope if r["id"] in WRITTEN_AFTER_FIXES]
+    fresh_in = [r for r in in_scope if r["id"] in WRITTEN_AFTER_FIXES]
+    fresh_answered = [r for r in fresh_in if r["status"] == AskStatus.ANSWERED.value]
+    fresh = {
+        "questions": len(fresh_out) + len(fresh_in),
+        "out_of_scope_refused": share(
+            fresh_out, lambda r: r["status"] in ("not_in_corpus", "unverified")
+        ),
+        "in_scope_answered": share(fresh_in, lambda r: r["status"] == "answered"),
+        "in_scope_listed_provision_retrieved": share(fresh_in, lambda r: r["relevant_retrieved"]),
+        "answered_citing_a_relevant_provision": share(
+            fresh_answered, lambda r: r["cites_relevant"]
+        ),
+    }
     used = {f"{r['provider']} {r['model']}" for r in out_of_scope + in_scope if r.get("provider")}
     providers = sorted(used)
     results = {
@@ -106,6 +123,7 @@ def main() -> None:
         "golden_sha256": golden_sha,
         "answer_key_status": golden.answer_key_status,
         "summary": summary,
+        "summary_written_after_the_fixes": fresh,
         "out_of_scope": out_of_scope,
         "in_scope": in_scope,
     }
@@ -137,6 +155,17 @@ def main() -> None:
             f"| Answers carrying the part-of-the-law caution | "
             f"{pct(summary['answers_with_a_caution'])} |",
             f"| Provider errors | {summary['errors']} |",
+            "",
+            f"**Questions the owner wrote after the Milestone 3 fixes** ({fresh['questions']}: "
+            "U11 to U19 and X11), the fairest test of those fixes:",
+            "",
+            "| Check | Result |",
+            "|---|---|",
+            f"| Out-of-scope question declined | {pct(fresh['out_of_scope_refused'])} |",
+            f"| In-scope questions answered | {pct(fresh['in_scope_answered'])} |",
+            f"| Listed provision retrieved | {pct(fresh['in_scope_listed_provision_retrieved'])} |",
+            f"| Answers citing a provision the answer key lists | "
+            f"{pct(fresh['answered_citing_a_relevant_provision'])} |",
             "",
             "Per-question results: `evals/results/ask_latest.json`.",
             "",

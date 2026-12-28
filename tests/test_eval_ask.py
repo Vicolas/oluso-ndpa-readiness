@@ -62,12 +62,13 @@ def test_eval_ask_writes_results_and_docs(tmp_path, monkeypatch) -> None:
     results = json.loads((tmp_path / "ask_latest.json").read_text(encoding="utf-8"))
     assert results["answer_key_status"] == "provisional: answer key not yet human-reviewed"
     assert results["providers"] == ["fake fake-model"]
-    assert len(results["out_of_scope"]) == 10
-    assert len(results["in_scope"]) == 38  # 28 held-out test + 10 owner's questions
+    assert len(results["out_of_scope"]) == 11
+    assert len(results["in_scope"]) == 47  # 28 held-out test + 19 owner's questions
+    assert results["summary_written_after_the_fixes"]["questions"] == 10
     assert 0 <= results["summary"]["out_of_scope_refused"] <= 1
     text = doc.read_text(encoding="utf-8")
     assert text.startswith("intro\n") and text.endswith("outro\n") and "old" not in text
-    assert "| Out-of-scope questions declined (10) |" in text
+    assert "| Out-of-scope questions declined (11) |" in text
 
 
 def test_docs_have_the_ask_block() -> None:
@@ -97,4 +98,4 @@ def test_provider_errors_are_not_counted_as_declined(tmp_path, monkeypatch) -> N
     script.main()
     summary = json.loads((tmp_path / "ask_latest.json").read_text(encoding="utf-8"))["summary"]
     assert summary["out_of_scope_refused"] == 0
-    assert summary["errors"] == 48
+    assert summary["errors"] == 58

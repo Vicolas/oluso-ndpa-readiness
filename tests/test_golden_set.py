@@ -35,13 +35,14 @@ def test_golden_set_is_frozen() -> None:
     )
 
 
-def test_shape_of_draft_1() -> None:
-    assert SET.version == "draft-1"
+def test_shape_of_draft_2() -> None:
+    # draft-2 (2026-12-28) adds the owner's U11-U19 and X11 (her U20); nothing else changed.
+    assert SET.version == "draft-2"
     assert len(SET.questions) == 57
-    assert len(SET.user_written) == 10
-    assert len(SET.out_of_scope) == 10
+    assert len(SET.user_written) == 19
+    assert len(SET.out_of_scope) == 11
     groups = SET.groups()
-    assert (len(groups["dev"]), len(groups["test"]), len(groups["user_written"])) == (29, 28, 10)
+    assert (len(groups["dev"]), len(groups["test"]), len(groups["user_written"])) == (29, 28, 19)
 
 
 def test_every_label_resolves_in_the_corpus() -> None:
