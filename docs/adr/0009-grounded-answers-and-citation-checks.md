@@ -31,7 +31,10 @@ corpus answers a question.
   and the reader is told. Numbers that only name provisions, sub-provision markers such as
   "(6)" and the instruments' years are ignored on both sides. Both sides are normalised the
   same way: number words become digits ("seventy-two" -> 72, except a lone "one"), and scale
-  words are applied ("N10 million" -> 10000000, as the law writes "N10,000,000").
+  words are applied ("N10 million" -> 10000000, as the law writes "N10,000,000"). Before any
+  check, typographic characters models like to write (non-breaking hyphens, en dashes in
+  ranges, narrow spaces between digit groups) are turned into plain ones
+  (`core/citations/typography.py`).
 - **Search in the law's own words.** One extra model call (`core/prompts/search_queries.md`)
   rewrites the question into up to three short queries in the NDPA's and GAID's vocabulary.
   The prompt's list of terms is the instruments' defined terms (NDPA s.65, GAID Art. 52) and

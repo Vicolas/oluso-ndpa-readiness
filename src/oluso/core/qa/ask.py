@@ -36,6 +36,7 @@ from pydantic import BaseModel, ConfigDict, Field
 
 from oluso.core.citations.resolve import CorpusIndex
 from oluso.core.citations.support import check_figures
+from oluso.core.citations.typography import plain
 from oluso.core.citations.validator import CitationCheck, refs_in_brackets, validate_citations
 from oluso.core.interfaces import Retriever
 from oluso.core.llm.errors import ProviderError
@@ -182,7 +183,7 @@ class AskTheLaw:
             return self._reply(
                 asked, AskStatus.NOT_IN_CORPUS, NOT_IN_CORPUS, redaction, chunks, **produced
             )
-        checked = validate_citations(draft.answer, chunks, self.corpus)
+        checked = validate_citations(plain(draft.answer), chunks, self.corpus)
         figures = check_figures(checked.text, chunks)
         remaining = list(dict.fromkeys(refs_in_brackets(figures.text)))
         notes = {"flagged": list(checked.flagged), "removed_statements": list(figures.removed)}

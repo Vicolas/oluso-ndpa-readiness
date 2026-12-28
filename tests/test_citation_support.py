@@ -74,3 +74,17 @@ def test_sub_provision_markers_in_the_law_are_not_figures() -> None:
 
 def test_a_lone_one_is_not_a_figure() -> None:
     assert figures("No one may process data without one of these bases.") == set()
+
+
+def test_typographic_hyphens_and_spaces_are_read() -> None:
+    # Second live run: correct sentences removed because models write U+2011 and U+202F.
+    from oluso.core.citations.typography import plain
+
+    assert plain("seventy\u2011two (72) hours") == "seventy-two (72) hours"
+    assert plain("N100\u202f000 and N1\u00a0000\u00a0000") == "N100000 and N1000000"
+    assert plain("[NDPA s.31(2)\u2013(3)]") == "[NDPA s.31(2)-(3)]"
+    assert plain("a pause \u2014 here") == "a pause \u2014 here"
+    text = plain("Tell the Commission within seventy\u2011two (72) hours [NDPA s.40].")
+    assert check_figures(text, passages("ndpa-s-40-01")).removed == ()
+    fee = plain("The fee is N100\u202f000 [GAID Sch. 7 para. 3].")
+    assert check_figures(fee, passages("gaid-sch-7-para-3-01")).removed == ()

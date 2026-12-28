@@ -216,3 +216,11 @@ def test_claim_that_the_law_is_silent_carries_a_caution() -> None:
     answer = engine(FixedRetriever("ndpa-s-48-01"), FakeProvider([reply(True, text)])).ask("Fines?")
     assert answer.status is AskStatus.ANSWERED
     assert answer.caution is not None and "another provision may cover it" in answer.caution
+
+
+def test_answer_with_typographic_characters_keeps_correct_sentences() -> None:
+    text = "Tell the Commission within seventy\u2011two (72) hours [NDPA s.40]."
+    answer = engine(FixedRetriever("ndpa-s-40-01"), FakeProvider([reply(True, text)])).ask("x")
+    assert answer.status is AskStatus.ANSWERED
+    assert answer.removed_statements == []
+    assert "seventy-two" in answer.answer
