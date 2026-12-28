@@ -1,0 +1,30 @@
+# Settings shared by every LLM provider (brief Section 6.2).
+# Model IDs are deliberately not here: they come from the GEMINI_MODEL, GROQ_MODEL
+# and OLLAMA_MODEL environment variables, because free-tier model names change.
+
+generation:
+  # Low temperature: answers should stay close to the law's wording.
+  temperature: 0.2
+  # Room for reasoning models, which spend part of this budget before answering.
+  max_output_tokens: 2048
+  timeout_seconds: 30
+  # Local models on a laptop are slower than hosted ones.
+  ollama_timeout_seconds: 120
+
+retries:
+  # A rate-limited call is retried this many times, waiting backoff_seconds, then
+  # twice that, and so on (never more than max_wait_seconds), before the next provider.
+  max_retries: 2
+  backoff_seconds: 2
+  max_wait_seconds: 10
+
+ask_the_law:
+  # Passages shown to the model for each question.
+  retrieval_k: 5
+  # Earlier exchanges kept in session memory for follow-up questions.
+  history_turns: 3
+  # Longer questions are refused before anything is sent.
+  max_question_chars: 1000
+
+# Development and evaluation cache (only when OLUSO_LLM_CACHE=true). Git-ignored.
+cache_dir: .cache/llm

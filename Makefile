@@ -7,7 +7,7 @@ PY := $(VENV)/bin/python
 PIP := $(VENV)/bin/pip
 
 .DEFAULT_GOAL := help
-.PHONY: help setup run run-pilot test lint format build-corpus inspect-corpus download-model build-index eval
+.PHONY: help setup run run-pilot test lint format build-corpus inspect-corpus download-model build-index eval eval-ask
 
 help: ## List available commands
 	@grep -E '^[a-zA-Z_-]+:.*?## ' $(MAKEFILE_LIST) | awk 'BEGIN {FS = ":.*?## "}; {printf "  %-15s %s\n", $$1, $$2}'
@@ -52,3 +52,6 @@ build-index: ## Embed the corpus chunks into corpus/index/ (run after build-corp
 
 eval: ## Score retrieval against the golden set; writes evals/results/ and docs/evaluation.md
 	$(PY) scripts/eval_retrieval.py
+
+eval-ask: ## Ask the Law with real providers: refusals and citations (needs keys; spends quota)
+	OLUSO_LLM_CACHE=true $(PY) scripts/eval_ask.py

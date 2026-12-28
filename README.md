@@ -6,8 +6,10 @@ Olùṣọ́ (Yoruba: "watchman, guardian") is a readiness self-assessment agent
 **Nigeria Data Protection Act 2023 (NDPA)** and the NDPC's **General Application and
 Implementation Directive 2025 (GAID)**.
 
-> **Status:** under construction (Milestone 0: scaffold). The full README, with the
-> free-tier NB box, architecture, evaluation results and demo link, arrives in Milestone 11.
+> **Status:** under construction. Working so far: the NDPA and GAID as tested, citable text;
+> hybrid retrieval with a measured answer key; and *Ask the Law*, grounded questions and
+> answers with checked citations. The full README, with the free-tier NB box, architecture,
+> evaluation results and demo link, arrives in Milestone 11.
 
 > **Disclaimer.** Olùṣọ́ is a portfolio project. It is not legal advice and not a licensed
 > Data Protection Compliance Organisation (DPCO). Outputs are drafts for review by a qualified
@@ -32,7 +34,12 @@ make download-model  # once, online: cache the embedding model (then works offli
 make test            # run the tests
 make lint            # ruff + secrets scan
 make run             # open the app at http://localhost:8501
+make eval-ask        # Ask the Law with real providers (needs keys in .env; spends quota)
 ```
+
+*Ask the Law* needs at least one AI provider: copy `.env.example` to `.env` and add a free
+Gemini or Groq key and model name. Without one, the page still runs and says no provider is
+available. Private Pilot Mode (`make run-pilot`) uses a local Ollama model instead.
 
 The official NDPA and GAID PDFs are not included in this repository. See
 `config/sources.yaml` for the NDPC download links and the local paths the code expects.

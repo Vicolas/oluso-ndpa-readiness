@@ -30,10 +30,13 @@ st.markdown(
 )
 
 st.subheader("Start here")
+st.page_link(
+    "pages/4_Ask_the_Law.py", label="Ask the Law: questions answered from the NDPA and GAID"
+)
 st.page_link("pages/8_Privacy_and_AI_Notice.py", label="Read the Privacy & AI Notice")
 st.markdown(
     "Coming in later milestones: sample assessments, a live readiness check, "
-    "*Ask the Law*, the Learning Hub and Library, and a partner preview."
+    "the Learning Hub and Library, and a partner preview."
 )
 
 st.subheader("Before you try the demo")

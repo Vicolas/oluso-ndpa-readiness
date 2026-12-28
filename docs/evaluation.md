@@ -186,3 +186,46 @@ count over all questions, so those groups are not perfectly blind to the idea.
   best dense similarity and the best BM25 score overlap, so a score threshold alone cannot say
   "not in the corpus". Milestone 3 needs another signal (for example, the model judging the
   retrieved text, with citation validation).
+
+## Ask the Law (Milestone 3)
+
+**Question:** does Olùṣọ́ decline questions the NDPA and GAID do not answer, and do its
+answers cite provisions that really answer the question?
+
+### Method
+
+- **Same frozen answer key** as retrieval. The 10 out-of-scope probes (X01-X10) should be
+  declined; the 28 held-out test questions and the owner's 10 questions should be answered,
+  citing at least one provision the answer key lists.
+- **Declining is the model's judgement on the retrieved text, not a score threshold.** The
+  retrieval results above show in-scope and out-of-scope questions get overlapping scores, so
+  no threshold separates them. The model is shown only the retrieved passages and returns
+  `answerable: false` when they do not answer the question ([ADR 0009](adr/0009-grounded-answers-and-citation-checks.md)).
+- **Every citation is checked deterministically** against the corpus and against the passages
+  retrieved for that question. Citations that cannot be checked are cut back to the whole
+  provision or removed, and an answer left with no checked citation is withheld.
+- **Runs with real providers, outside CI,** because it spends free-tier quota:
+  `make eval-ask` on a machine with API keys. Replies are cached on disk for that run, so
+  repeating it costs nothing for questions already asked. The deterministic parts (router,
+  redaction, citation checks, refusal paths) are tested in CI with a fake provider.
+
+### Results
+
+<!-- BEGIN GENERATED: ask (make eval-ask) -->
+
+Not yet run: this needs real API keys, so it runs on the owner's machine with
+`make eval-ask`. The table appears here after the first run.
+
+<!-- END GENERATED: ask -->
+
+### Known weaknesses
+
+- **The model decides what is out of scope.** A model that answers from its general knowledge
+  despite the instructions is caught only if its citations fail the check. Answers that cite a
+  retrieved provision but overstate what it says are not caught by the deterministic check;
+  the groundedness evaluation in Milestone 9 samples for this.
+- **Only the best passage of each provision is shown to the model** (retrieval keeps one chunk
+  per provision), so a long provision may be answered from part of its text. A sub-provision
+  the model did not see is never cited as checked: it is cut back to the whole provision.
+- **Free-tier models change.** Model IDs come from environment variables, and results always
+  record the provider, model and prompt version that produced them.

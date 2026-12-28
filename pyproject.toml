@@ -30,6 +30,8 @@ where = ["src"]
 [tool.setuptools.package-data]
 # Versioned regulatory data ships with the code that reads it.
 "oluso.core.knowledge" = ["*.yaml"]
+# Versioned prompts ship with the code that sends them.
+"oluso.core.prompts" = ["*.md"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]

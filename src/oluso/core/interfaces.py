@@ -25,11 +25,25 @@ class LLMProvider(Protocol):
     """A language model. Adapters (M3): Gemini, Groq, Ollama, Fake."""
 
     name: str
+    model: str
     data_leaves_machine: bool
 
     def generate(self, messages: list[Message], schema: type[BaseModel] | None = None) -> LLMResult:
         """Return a completion. If ``schema`` is given, the text must be JSON for it."""
         ...
+
+
+@runtime_checkable
+class ResponseCache(Protocol):
+    """Stored LLM replies keyed by a hash of provider, model, prompt and schema. Adapter (M3): disk.
+
+    For development and evaluation runs only, to spare free-tier quotas. It is off in the
+    public demo and in Pilot Mode, because a cached prompt can contain what a visitor typed.
+    """
+
+    def get(self, key: str) -> LLMResult | None: ...
+
+    def put(self, key: str, result: LLMResult) -> None: ...
 
 
 @runtime_checkable
