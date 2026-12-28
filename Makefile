@@ -38,6 +38,10 @@ format: ## Auto-fix lint issues and format code
 	$(VENV)/bin/ruff check --fix .
 	$(VENV)/bin/ruff format .
 
+.PHONY: check-providers
+check-providers: ## Send one test question to Gemini and Groq (needs the keys in .env)
+	$(PY) scripts/check_providers.py
+
 build-corpus: ## Parse the official PDFs in corpus/raw/ into corpus/processed/
 	$(PY) scripts/build_corpus.py
 
