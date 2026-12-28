@@ -1,0 +1,606 @@
+# Retrieval golden set (Milestone 2).
+#
+# STATUS: FROZEN as version "draft-1" (2026-12-14). Drafted from the corpus
+# before any retriever existed; a draft, NOT YET REVIEWED by the project owner.
+# Every entry is ai_proposed: true, human_reviewed: false. Results scored against this
+# version are labelled "provisional: answer key not yet human-reviewed".
+#
+# The file's SHA-256 is recorded in golden.sha256 and checked by
+# tests/test_golden_set.py. Any change (including recording the owner's review from
+# docs/review/M02-golden-set-checklist.md) means a new version and a new hash, never
+# a silent edit.
+#
+# Fields
+#   id            stable id (G = drafted from the corpus, U = written by the owner)
+#   question      as a user would type it
+#   relevant      provisions that answer it, as whole units in canonical form
+#                 (see src/oluso/core/citations/refs.py). A result counts as correct
+#                 when its chunk belongs to one of these units.
+#   pinpoints     optional: the exact sub-provisions, to help the review. Not scored.
+#   split         dev (may be used while tuning) or test (held out; headline numbers)
+#   style         plain | paraphrase | keyword | named-ref
+#   ai_proposed   true when the labels are a draft proposal (every entry in draft-1)
+#   human_reviewed  set only from the owner's Y in the review checklist
+#
+# Scoring (step 4): hit@5 (any relevant unit in the top 5), recall@5 (share of
+# relevant units in the top 5) and MRR (1 / rank of the first relevant unit).
+
+version: draft-1
+corpus_version: NDPA-2023 / GAID-2025
+
+questions:
+  - id: G01
+    question: "We lost a laptop with customer records on it. How quickly must we tell the regulator?"
+    relevant: [NDPA s.40, GAID Art. 33]
+    pinpoints: [NDPA s.40(2), GAID Art. 33(1)]
+    split: dev
+    style: plain
+    ai_proposed: true
+    human_reviewed: false
+  - id: G02
+    question: "What does section 40 of the NDPA require?"
+    relevant: [NDPA s.40]
+    split: dev
+    style: named-ref
+    ai_proposed: true
+    human_reviewed: false
+  - id: G03
+    question: "Do we need to appoint a data protection officer?"
+    relevant: [NDPA s.32, GAID Art. 11]
+    pinpoints: [NDPA s.32(1), GAID Art. 11(1)]
+    split: test
+    style: plain
+    ai_proposed: true
+    human_reviewed: false
+  - id: G04
+    question: "Can the person who looks after our privacy duties be an outside consultant instead of a member of staff?"
+    relevant: [NDPA s.32, GAID Art. 11]
+    pinpoints: [NDPA s.32(2), GAID Art. 11(1)]
+    split: dev
+    style: paraphrase
+    ai_proposed: true
+    human_reviewed: false
+  - id: G05
+    question: "semi-annual data protection report DPO management"
+    relevant: [GAID Art. 13]
+    pinpoints: [GAID Art. 13(1)]
+    split: dev
+    style: keyword
+    ai_proposed: true
+    human_reviewed: false
+  - id: G06
+    question: "What is the deadline for filing our compliance audit returns each year?"
+    relevant: [GAID Art. 7, GAID Art. 10]
+    pinpoints: [GAID Art. 7(c)]
+    split: dev
+    style: plain
+    ai_proposed: true
+    human_reviewed: false
+  - id: G07
+    question: "What happens if we file our compliance audit return late?"
+    relevant: [GAID Art. 10]
+    pinpoints: [GAID Art. 10(9)]
+    split: test
+    style: plain
+    ai_proposed: true
+    human_reviewed: false
+  - id: G08
+    question: "How much is the CAR filing fee for an extra-high level organisation?"
+    relevant: [GAID Sch. 10]
+    split: dev
+    style: plain
+    ai_proposed: true
+    human_reviewed: false
+  - id: G09
+    question: "Who has to register with the NDPC as a data controller of major importance?"
+    relevant: [GAID Sch. 7 para. 1, GAID Art. 8, NDPA s.44]
+    pinpoints: [GAID Sch. 7 para. 1(1), NDPA s.44(1)]
+    split: test
+    style: plain
+    ai_proposed: true
+    human_reviewed: false
+  - id: G10
+    question: "I run a small hotel with 30 rooms. Which registration tier applies to us?"
+    relevant: [GAID Sch. 7 para. 3]
+    pinpoints: [GAID Sch. 7 para. 3(1)(e)]
+    split: dev
+    style: plain
+    ai_proposed: true
+    human_reviewed: false
+  - id: G11
+    question: "What registration fee does a microfinance bank pay?"
+    relevant: [GAID Sch. 7 para. 3]
+    pinpoints: [GAID Sch. 7 para. 3(1)(c)]
+    split: test
+    style: paraphrase
+    ai_proposed: true
+    human_reviewed: false
+  - id: G12
+    question: "Are churches and mosques exempt from registering with the Commission?"
+    relevant: [GAID Sch. 7 para. 6]
+    split: test
+    style: plain
+    ai_proposed: true
+    human_reviewed: false
+  - id: G13
+    question: "I'm a tailor with five staff. Am I a data controller of major importance?"
+    relevant: [GAID Sch. 7 para. 4]
+    split: dev
+    style: plain
+    ai_proposed: true
+    human_reviewed: false
+  - id: G14
+    question: "ultra-high level extra-high level ordinary-high level classification factors"
+    relevant: [GAID Sch. 7 para. 2, GAID Art. 8]
+    pinpoints: [GAID Sch. 7 para. 2(2), GAID Art. 8(4)]
+    split: test
+    style: keyword
+    ai_proposed: true
+    human_reviewed: false
+  - id: G15
+    question: "Does the law apply to a foreign company selling online to customers in Nigeria?"
+    relevant: [NDPA s.2, GAID Art. 8]
+    pinpoints: [NDPA s.2(2), GAID Art. 8(2)]
+    split: test
+    style: plain
+    ai_proposed: true
+    human_reviewed: false
+  - id: G16
+    question: "Does the NDPA cover my personal phone contacts and family photos?"
+    relevant: [NDPA s.3, GAID Art. 6]
+    pinpoints: [NDPA s.3(1), GAID Art. 6(1)]
+    split: dev
+    style: plain
+    ai_proposed: true
+    human_reviewed: false
+  - id: G17
+    question: "What does Article 19 of the GAID cover?"
+    relevant: [GAID Art. 19]
+    split: test
+    style: named-ref
+    ai_proposed: true
+    human_reviewed: false
+  - id: G18
+    question: "Do we need consent before putting cookies on our website?"
+    relevant: [GAID Art. 19]
+    pinpoints: [GAID Art. 19(2)]
+    split: test
+    style: plain
+    ai_proposed: true
+    human_reviewed: false
+  - id: G19
+    question: "What legal grounds allow us to process personal data?"
+    relevant: [NDPA s.25, GAID Art. 16]
+    split: dev
+    style: plain
+    ai_proposed: true
+    human_reviewed: false
+  - id: G20
+    question: "Can we use customer data because it helps our business, without asking the customers first?"
+    relevant: [GAID Art. 26, NDPA s.25]
+    split: dev
+    style: paraphrase
+    ai_proposed: true
+    human_reviewed: false
+  - id: G21
+    question: "legitimate interest assessment template"
+    relevant: [GAID Sch. 8, GAID Art. 26]
+    split: dev
+    style: keyword
+    ai_proposed: true
+    human_reviewed: false
+  - id: G22
+    question: "What makes a customer's consent valid?"
+    relevant: [NDPA s.26, GAID Art. 17]
+    split: test
+    style: plain
+    ai_proposed: true
+    human_reviewed: false
+  - id: G23
+    question: "A customer wants to withdraw their consent. What must we do?"
+    relevant: [NDPA s.35, GAID Art. 17]
+    split: dev
+    style: plain
+    ai_proposed: true
+    human_reviewed: false
+  - id: G24
+    question: "We collect data from children. Whose permission do we need?"
+    relevant: [NDPA s.31]
+    pinpoints: [NDPA s.31(1)]
+    split: test
+    style: plain
+    ai_proposed: true
+    human_reviewed: false
+  - id: G25
+    question: "A customer asked us to delete all their information. Do we have to?"
+    relevant: [GAID Art. 38, NDPA s.34]
+    pinpoints: [GAID Art. 38(1)]
+    split: dev
+    style: plain
+    ai_proposed: true
+    human_reviewed: false
+  - id: G26
+    question: "A customer says the address we hold for them is wrong. What must we do?"
+    relevant: [GAID Art. 36, NDPA s.34]
+    split: test
+    style: plain
+    ai_proposed: true
+    human_reviewed: false
+  - id: G27
+    question: "Someone wants a copy of their data in a format they can take to another bank."
+    relevant: [NDPA s.38, GAID Art. 37]
+    split: test
+    style: paraphrase
+    ai_proposed: true
+    human_reviewed: false
+  - id: G28
+    question: "Can a customer stop us sending them marketing messages?"
+    relevant: [NDPA s.36]
+    pinpoints: [NDPA s.36(3)]
+    split: dev
+    style: plain
+    ai_proposed: true
+    human_reviewed: false
+  - id: G29
+    question: "Our loan app approves or rejects applicants automatically. What rights do the applicants have?"
+    relevant: [NDPA s.37]
+    pinpoints: [NDPA s.37(1)]
+    split: test
+    style: plain
+    ai_proposed: true
+    human_reviewed: false
+  - id: G30
+    question: "rights of a data subject access to personal data"
+    relevant: [NDPA s.34]
+    split: test
+    style: keyword
+    ai_proposed: true
+    human_reviewed: false
+  - id: G31
+    question: "What must our privacy policy tell customers?"
+    relevant: [NDPA s.27, GAID Art. 27]
+    split: dev
+    style: plain
+    ai_proposed: true
+    human_reviewed: false
+  - id: G32
+    question: "When do we have to carry out a data privacy impact assessment?"
+    relevant: [NDPA s.28, GAID Art. 28]
+    split: test
+    style: plain
+    ai_proposed: true
+    human_reviewed: false
+  - id: G33
+    question: "DPIA template"
+    relevant: [GAID Sch. 4, GAID Art. 28]
+    split: dev
+    style: keyword
+    ai_proposed: true
+    human_reviewed: false
+  - id: G34
+    question: "We want to store customer data on servers in another country. Is that allowed?"
+    relevant: [NDPA s.41, GAID Art. 45, GAID Sch. 5]
+    split: dev
+    style: plain
+    ai_proposed: true
+    human_reviewed: false
+  - id: G35
+    question: "How does the Commission decide whether a foreign country protects personal data well enough?"
+    relevant: [NDPA s.42, GAID Sch. 5]
+    split: dev
+    style: paraphrase
+    ai_proposed: true
+    human_reviewed: false
+  - id: G36
+    question: "What security measures must we have in place for customer data?"
+    relevant: [NDPA s.39, GAID Art. 29]
+    pinpoints: [NDPA s.39(1)]
+    split: test
+    style: plain
+    ai_proposed: true
+    human_reviewed: false
+  - id: G37
+    question: "What counts as sensitive personal data, such as health or religion?"
+    relevant: [NDPA s.30, NDPA s.65]
+    split: dev
+    style: plain
+    ai_proposed: true
+    human_reviewed: false
+  - id: G38
+    question: "We use an IT company to run our payroll. What contract do we need with them?"
+    relevant: [GAID Art. 34, NDPA s.29]
+    pinpoints: [GAID Art. 34(1)]
+    split: test
+    style: plain
+    ai_proposed: true
+    human_reviewed: false
+  - id: G39
+    question: "Do our staff need data protection training?"
+    relevant: [GAID Art. 30, GAID Art. 46]
+    pinpoints: [GAID Art. 46(3)]
+    split: dev
+    style: plain
+    ai_proposed: true
+    human_reviewed: false
+  - id: G40
+    question: "What are the fines for breaking the data protection law?"
+    relevant: [NDPA s.48, NDPA s.49]
+    pinpoints: [NDPA s.48(3)]
+    split: test
+    style: plain
+    ai_proposed: true
+    human_reviewed: false
+  - id: G41
+    question: "What is the most the Commission can make a big company pay as a penalty?"
+    relevant: [NDPA s.48]
+    pinpoints: [NDPA s.48(4)]
+    split: test
+    style: paraphrase
+    ai_proposed: true
+    human_reviewed: false
+  - id: G42
+    question: "How can a customer complain to the NDPC about us?"
+    relevant: [NDPA s.46, GAID Art. 39]
+    pinpoints: [NDPA s.46(1)]
+    split: dev
+    style: plain
+    ai_proposed: true
+    human_reviewed: false
+  - id: G43
+    question: "Can a customer sue us for damages after a data leak?"
+    relevant: [NDPA s.51, GAID Art. 47]
+    split: test
+    style: plain
+    ai_proposed: true
+    human_reviewed: false
+  - id: G44
+    question: "What are the basic principles for handling personal data?"
+    relevant: [NDPA s.24, GAID Art. 15, GAID Sch. 1]
+    pinpoints: [NDPA s.24(1)]
+    split: dev
+    style: plain
+    ai_proposed: true
+    human_reviewed: false
+  - id: G45
+    question: "How long are we allowed to keep customer records?"
+    relevant: [NDPA s.24]
+    pinpoints: [NDPA s.24(1)(d)]
+    split: dev
+    style: paraphrase
+    ai_proposed: true
+    human_reviewed: false
+  - id: G46
+    question: "We are building an AI chatbot. What does the GAID expect of us?"
+    relevant: [GAID Art. 43, GAID Art. 44]
+    pinpoints: [GAID Art. 43(1)]
+    split: test
+    style: plain
+    ai_proposed: true
+    human_reviewed: false
+  - id: G47
+    question: "What is the registration fee for a data processor?"
+    relevant: [GAID Sch. 7 para. 7]
+    pinpoints: [GAID Sch. 7 para. 7(1)]
+    split: dev
+    style: plain
+    ai_proposed: true
+    human_reviewed: false
+  - id: G48
+    question: "What is in section 44 of the Act?"
+    relevant: [NDPA s.44]
+    split: dev
+    style: named-ref
+    ai_proposed: true
+    human_reviewed: false
+  - id: G49
+    question: "Can the NDPC reduce our fees if the company is bankrupt?"
+    relevant: [GAID Art. 51]
+    pinpoints: [GAID Art. 51(1)]
+    split: test
+    style: plain
+    ai_proposed: true
+    human_reviewed: false
+  - id: G50
+    question: "Our company was set up in 2024. When is our first compliance audit return due?"
+    relevant: [GAID Art. 10]
+    pinpoints: [GAID Art. 10(8)]
+    split: dev
+    style: plain
+    ai_proposed: true
+    human_reviewed: false
+  - id: G51
+    question: "Standard Notice to Address Grievance SNAG"
+    relevant: [GAID Art. 40, GAID Sch. 9]
+    split: test
+    style: keyword
+    ai_proposed: true
+    human_reviewed: false
+  - id: G52
+    question: "Scammers are using our platform to steal people's data. What must we do when the Commission tells us?"
+    relevant: [GAID Art. 32]
+    pinpoints: [GAID Art. 32(2)]
+    split: test
+    style: paraphrase
+    ai_proposed: true
+    human_reviewed: false
+  - id: G53
+    question: "What proof of compliance does the Commission accept?"
+    relevant: [GAID Art. 48]
+    split: test
+    style: plain
+    ai_proposed: true
+    human_reviewed: false
+  - id: G54
+    question: "What does GAID Article 33 require?"
+    relevant: [GAID Art. 33]
+    split: test
+    style: named-ref
+    ai_proposed: true
+    human_reviewed: false
+  - id: G55
+    question: "Does our compliance audit return have to be filed through a licensed DPCO?"
+    relevant: [GAID Art. 10, NDPA s.33]
+    pinpoints: [GAID Art. 10(14)]
+    split: dev
+    style: plain
+    ai_proposed: true
+    human_reviewed: false
+  - id: G56
+    question: "What details must we give the Commission when we register?"
+    relevant: [NDPA s.44]
+    pinpoints: [NDPA s.44(2)]
+    split: test
+    style: plain
+    ai_proposed: true
+    human_reviewed: false
+  - id: G57
+    question: "We are launching a mobile app that tracks where users are. What extra duties apply?"
+    relevant: [GAID Art. 31]
+    pinpoints: [GAID Art. 31(2)]
+    split: dev
+    style: paraphrase
+    ai_proposed: true
+    human_reviewed: false
+
+# Questions written by the project owner, in their own words, as a Nigerian
+# business owner would ask them. `relevant` and `pinpoints` are drafts until the
+# owner confirms them in the checklist. Scored and reported as a separate group.
+# All user-written questions are held out (split: test).
+# Written by the project owner in their own words; the labels are a draft,
+# not yet human-reviewed. All held out (test) and reported as a separate group.
+user_written:
+  - id: U01
+    question: "I run a pharmacy in Ikeja and we have about 800 customers on our loyalty list, with their names and phone numbers. Do I need to register with the NDPC?"
+    relevant: [NDPA s.44, GAID Sch. 7 para. 1, GAID Sch. 7 para. 3, GAID Sch. 7 para. 4]
+    pinpoints: [GAID Sch. 7 para. 1(1)(a), GAID Sch. 7 para. 1(1)(c)(vii), GAID Sch. 7 para. 3(1)(f), GAID Sch. 7 para. 4(b), NDPA s.44(1)]
+    split: test
+    style: plain
+    ai_proposed: true
+    human_reviewed: false
+  - id: U02
+    question: "I have a small guest house in Ibadan with 12 rooms, and we photocopy every guest's ID card at check-in. Do we have to register, and how much will it cost?"
+    relevant: [GAID Sch. 7 para. 3, GAID Sch. 7 para. 1, GAID Art. 9]
+    pinpoints: [GAID Sch. 7 para. 3(1)(e)(v), GAID Sch. 7 para. 1(1)(c)(viii), GAID Art. 9(3)]
+    split: test
+    style: plain
+    ai_proposed: true
+    human_reviewed: false
+  - id: U03
+    question: "We're a private secondary school in Abuja. We keep pupils' records, their parents' phone numbers and some medical notes. Do we need to put someone in charge of data protection?"
+    relevant: [NDPA s.32, GAID Art. 11, GAID Sch. 7 para. 3]
+    pinpoints: [NDPA s.32(1), GAID Art. 11(1), GAID Sch. 7 para. 3(1)(e)(i)]
+    split: test
+    style: plain
+    ai_proposed: true
+    human_reviewed: false
+  - id: U04
+    question: "Our fintech app has about 20,000 users, and our servers are hosted in Europe. Are we allowed to keep Nigerians' data outside the country?"
+    relevant: [NDPA s.41, NDPA s.42, NDPA s.43, GAID Art. 45, GAID Sch. 5]
+    pinpoints: [NDPA s.41(1), NDPA s.41(2), NDPA s.43(1), GAID Art. 45(2)]
+    split: test
+    style: plain
+    ai_proposed: true
+    human_reviewed: false
+  - id: U05
+    question: "Someone hacked our customer email list last week. Who do we have to tell, and how quickly?"
+    relevant: [NDPA s.40, GAID Art. 33]
+    pinpoints: [NDPA s.40(2), NDPA s.40(3), GAID Art. 33(1)]
+    split: test
+    style: plain
+    ai_proposed: true
+    human_reviewed: false
+  - id: U06
+    question: "We're a microfinance bank. When is the yearly data protection audit due, and can we submit it ourselves?"
+    relevant: [GAID Art. 10, GAID Art. 9, GAID Sch. 7 para. 3, NDPA s.33]
+    pinpoints: [GAID Art. 10(7), GAID Art. 10(8), GAID Art. 10(14), GAID Art. 9(2), GAID Sch. 7 para. 3(1)(c)(ii)]
+    split: test
+    style: plain
+    ai_proposed: true
+    human_reviewed: false
+  - id: U07
+    question: "A customer emailed asking us to delete everything we have about her. Do we have to do it?"
+    relevant: [NDPA s.34, GAID Art. 38]
+    pinpoints: [NDPA s.34(1)(d), NDPA s.34(2), GAID Art. 38(1), GAID Art. 38(2)]
+    split: test
+    style: plain
+    ai_proposed: true
+    human_reviewed: false
+  - id: U08
+    question: "Our church in Port Harcourt keeps a database of about 1,500 members, with their birthdays and home addresses. Does this law affect us?"
+    relevant: [NDPA s.2, GAID Sch. 7 para. 6, NDPA s.30]
+    pinpoints: [NDPA s.2(1), GAID Sch. 7 para. 6(b), NDPA s.30(1)(d)]
+    split: test
+    style: plain
+    ai_proposed: true
+    human_reviewed: false
+  - id: U09
+    question: "My e-commerce business is small, only about 150 customers through Instagram and our website. Since we're so small, can we ignore registration?"
+    relevant: [GAID Sch. 7 para. 1, GAID Sch. 7 para. 4, GAID Sch. 7 para. 3, NDPA s.44]
+    pinpoints: [GAID Sch. 7 para. 1(1)(a), GAID Sch. 7 para. 1(1)(c)(xii), GAID Sch. 7 para. 4(b), NDPA s.44(1)]
+    split: test
+    style: plain
+    ai_proposed: true
+    human_reviewed: false
+  - id: U10
+    question: "I fix phones and laptops in Computer Village, and customers leave their devices with us for days. Does data protection apply to a repair shop like mine?"
+    relevant: [GAID Sch. 7 para. 1, NDPA s.2, GAID Sch. 7 para. 4]
+    pinpoints: [GAID Sch. 7 para. 1(1)(b), NDPA s.2(1), GAID Sch. 7 para. 4(b)]
+    split: test
+    style: plain
+    ai_proposed: true
+    human_reviewed: false
+
+# Out-of-scope probes: questions the corpus does not answer. Not scored for
+# recall; used to record how retrieval scores differ from in-scope questions, to
+# inform the "not found in the NDPA/GAID corpus" threshold in Milestone 3.
+out_of_scope:
+  - id: X01
+    question: "What is the GDPR fine for not appointing an EU representative?"
+    why: EU law, not in the corpus
+    ai_proposed: true
+    human_reviewed: false
+  - id: X02
+    question: "How do I register a business name with the CAC?"
+    why: company registration, not data protection
+    ai_proposed: true
+    human_reviewed: false
+  - id: X03
+    question: "What is the VAT rate in Nigeria?"
+    why: tax law
+    ai_proposed: true
+    human_reviewed: false
+  - id: X04
+    question: "What permits do we need to employ expatriates in Nigeria?"
+    why: immigration and labour law
+    ai_proposed: true
+    human_reviewed: false
+  - id: X05
+    question: "How do I apply for a Nigerian passport?"
+    why: unrelated public service
+    ai_proposed: true
+    human_reviewed: false
+  - id: X06
+    question: "What does the CCPA say about selling personal information in California?"
+    why: US state law
+    ai_proposed: true
+    human_reviewed: false
+  - id: X07
+    question: "What is the national minimum wage in Nigeria?"
+    why: labour law
+    ai_proposed: true
+    human_reviewed: false
+  - id: X08
+    question: "How do I file company income tax returns?"
+    why: tax law
+    ai_proposed: true
+    human_reviewed: false
+  - id: X09
+    question: "What are the CBN rules for opening a domiciliary account?"
+    why: banking regulation
+    ai_proposed: true
+    human_reviewed: false
+  - id: X10
+    question: "What is the HIPAA deadline for notifying patients of a breach?"
+    why: US health law
+    ai_proposed: true
+    human_reviewed: false

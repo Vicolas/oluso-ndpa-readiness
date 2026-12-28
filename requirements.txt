@@ -5,5 +5,9 @@ pydantic==2.14.4
 pydantic-settings==2.16.4
 PyYAML==6.0.4
 python-dotenv==1.2.4
+# Retrieval (M2): local CPU embeddings (ONNX, no PyTorch), BM25 keyword search, vector maths.
+fastembed==0.9.1
+rank-bm25==0.2.2
+numpy==2.5.5
 # Install the oluso package itself (from src/) so `import oluso` works everywhere.
 .

@@ -89,14 +89,18 @@ def _leading_number(text: str) -> int | None:
 def _starts_subprovision(text: str, last_number: int) -> bool:
     """Does this wrapped line open a new sub-provision?
 
-    A numbered marker must also be *in sequence* (1, or one more than the last).
-    Otherwise it is a number that happens to wrap to the start of a line, as in
-    GAID Sch. 7 para. 7(2): "... within twelve / (12) calendar months".
+    A numbered marker must also be *in sequence*: one more than the last, or (1)
+    if the unit has no numbered marker yet. Otherwise it is a number that happens
+    to wrap to the start of a line, as in GAID Sch. 7 para. 7(2): "... within
+    twelve / (12) calendar months", or NDPA s.48(2): "... under subsection /
+    (1) shall include". Numbering never restarts at (1) inside a unit.
     """
     if not SUBPROVISION_START.match(text):
         return False
     number = _leading_number(text)
-    return number is None or number in (1, last_number + 1)
+    if number is None:
+        return True
+    return number == last_number + 1
 
 
 def join_lines(lines: Iterable[tuple[str, int]]) -> tuple[str, list[int]]:
@@ -288,6 +292,22 @@ def _is_title_continuation(line: Line, heading: Line) -> bool:
     return indented or short_word
 
 
+def _is_paragraph_title_continuation(line: Line, heading: Line) -> bool:
+    """Is ``line`` the wrapped second line of a Schedule 7 paragraph title?
+
+    The wrap is indented a little under the heading's number (Sch. 7 para. 6,
+    "of Major Importance": heading at x=81, wrap at x=99). Body text starts
+    further in (x=108) or opens with a list marker such as "a)", and title lines
+    do not end with punctuation.
+    """
+    return (
+        line.page == heading.page
+        and not SUBPROVISION_START.match(line.text)
+        and heading.x0 + 10 < line.x0 < heading.x0 + 25
+        and line.text[-1:].isalnum()
+    )
+
+
 def parse_gaid(lines: list[Line], corpus_version: str) -> list[CorpusUnit]:
     """Group GAID lines into the preamble, articles 1-52, schedules 1-10 and the closing."""
     schedule_titles = _gaid_schedule_titles(lines)
@@ -298,7 +318,7 @@ def parse_gaid(lines: list[Line], corpus_version: str) -> list[CorpusUnit]:
     expected_paragraph = 1
     in_schedules = False
     started = False
-    heading: Line | None = None  # the last article heading, for wrapped titles
+    heading: Line | None = None  # the last article or paragraph heading, for wrapped titles
 
     title_page = _UnitDraft("GAID", "Title", "Title page", None, lines[0].page)
     units.append(title_page)
@@ -368,7 +388,13 @@ def parse_gaid(lines: list[Line], corpus_version: str) -> list[CorpusUnit]:
                     )
                     units.append(current)
                     expected_paragraph += 1
+                    heading = line
                     continue
+                if heading is not None and current is not None and not current.lines:
+                    if _is_paragraph_title_continuation(line, heading):
+                        current.title = f"{current.title} {text}"
+                        continue
+                    heading = None
 
             # The signature block after Schedule 10 is not part of any schedule.
             is_closing_start = _GAID_ORDINAL_DAY.match(text) or text.startswith(

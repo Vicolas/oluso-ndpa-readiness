@@ -14,15 +14,24 @@ Implementation Directive 2025 (GAID)**.
 > professional or a licensed DPCO. Regulatory content is based on the NDPA 2023 and GAID 2025
 > as at 8 December 2026; verify against current NDPC publications.
 
+## Measured so far
+
+| Evaluation | Result | Status |
+|---|---|---|
+| Retrieval (hybrid BM25 + embeddings, 28 held-out questions) | hit@5 75%, MRR@10 0.66 | **Provisional: answer key not yet human-reviewed** |
+
+Method, all configurations and known weaknesses: [docs/evaluation.md](docs/evaluation.md).
+
 ## Quickstart (local)
 
 Requires Python 3.12 and `make`.
 
 ```bash
-make setup   # create .venv, install dependencies and git hooks
-make test    # run the tests
-make lint    # ruff + secrets scan
-make run     # open the app at http://localhost:8501
+make setup           # create .venv, install dependencies and git hooks
+make download-model  # once, online: cache the embedding model (then works offline)
+make test            # run the tests
+make lint            # ruff + secrets scan
+make run             # open the app at http://localhost:8501
 ```
 
 The official NDPA and GAID PDFs are not included in this repository. See

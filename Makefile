@@ -7,10 +7,10 @@ PY := $(VENV)/bin/python
 PIP := $(VENV)/bin/pip
 
 .DEFAULT_GOAL := help
-.PHONY: help setup run run-pilot test lint format build-corpus inspect-corpus build-index eval
+.PHONY: help setup run run-pilot test lint format build-corpus inspect-corpus download-model build-index eval
 
 help: ## List available commands
-	@grep -E '^[a-zA-Z_-]+:.*?## ' $(MAKEFILE_LIST) | awk 'BEGIN {FS = ":.*?## "}; {printf "  %-12s %s\n", $$1, $$2}'
+	@grep -E '^[a-zA-Z_-]+:.*?## ' $(MAKEFILE_LIST) | awk 'BEGIN {FS = ":.*?## "}; {printf "  %-15s %s\n", $$1, $$2}'
 
 setup: ## Create .venv with Python 3.12, install dependencies and git hooks
 	$(PYTHON_BOOTSTRAP) -m venv $(VENV)
@@ -44,8 +44,11 @@ build-corpus: ## Parse the official PDFs in corpus/raw/ into corpus/processed/
 inspect-corpus: ## Refresh test_passed in the register, REVIEW.md and the regulatory-notes table
 	$(PY) scripts/inspect_corpus.py
 
-build-index: ## Build the retrieval index (available from M2)
-	@echo "build-index arrives in Milestone 2."
+download-model: ## Cache the embedding model locally (once, needs internet; then works offline)
+	$(PY) scripts/download_model.py
 
-eval: ## Run the evaluation suites (available from M2, completed in M9)
-	@echo "eval arrives in Milestone 2."
+build-index: ## Embed the corpus chunks into corpus/index/ (run after build-corpus)
+	$(PY) scripts/build_index.py
+
+eval: ## Score retrieval against the golden set; writes evals/results/ and docs/evaluation.md
+	$(PY) scripts/eval_retrieval.py

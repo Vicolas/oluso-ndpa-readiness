@@ -38,9 +38,5 @@ htmlcov/
 # --- Local-only project brief (read from disk, never committed) --------------
 docs/BUILD_BRIEF.md
 
-# --- Local-only Claude Code context and settings ------------------------------
-CLAUDE.md
-.claude/
-
 # --- Local-only learning notes (personal; never committed) --------------------
 docs/learning/

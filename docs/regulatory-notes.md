@@ -120,6 +120,10 @@ These are faithful to the PDFs. None changes a rule, except where noted.
 - **GAID Art. 10(12)** refers to the filing "prescribed in Sub-Article 8"; annual filing is
   set out in Art. 10(6)–(8).
 - **GAID Art. 10(6)** ends with a stray "., ".
+- **NDPA s.43(1)** prints "In the absence of adequacy of protection under section **ż42** of
+  this Act": a stray "ż" before the number, in the gazette's own font (seen when building the
+  M2 golden set). It does not change the meaning: the reference is to s.42. The corpus keeps
+  it as printed, as the project owner decided.
 - **GAID Schedule 10, EHL band B** is printed as "B – **5,000-2,500** data subjects: 200,000"
   (confirmed against the printed PDF in the M1 review). The range is reversed, and with
   band A at "10,000 data subjects and above" and band C "below 2,500", the range
@@ -138,6 +142,17 @@ These are faithful to the PDFs. None changes a rule, except where noted.
   terms quote these runs, so a fee that moved to another band would fail its test. The UHL
   pairing (A 50,000 and above: ₦1,000,000; B 25,000–49,999: ₦750,000; C below 25,000:
   ₦500,000) was confirmed against the printed PDF.
+
+- **Fixed in the parser (version 1.2.0, M2).** None of these changed the wording of any
+  register entry; a before-and-after comparison of all 51 entries found no difference.
+  - **NDPA s.48(2)** ends "under subsection (1) shall include —", and "(1)" wrapped to the start
+    of a line, so the parser took it for a new subsection and merged s.48(3)–(6) into earlier
+    lines. Numbering now never restarts at (1) inside a unit, and a test checks that every
+    unit's subsections run 1, 2, 3… in order.
+  - **GAID Sch. 7 para. 6**: the title wraps onto a second line, "of Major Importance", which
+    had leaked into the start of the text. It is now part of the title.
+  - **GAID Schedule 8** bullet points use the Symbol font, whose bullet extracts as the
+    private-use character U+F0B7. It is stored as "•", as printed.
 
 ## Human review status
 

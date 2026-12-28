@@ -1,0 +1,28 @@
+# Retrieval settings (Milestone 2). See docs/adr/0006-hybrid-retrieval-without-a-vector-db.md.
+
+# Embedding model, run locally on CPU through fastembed (ONNX). MIT licence, 384 dimensions,
+# about 67 MB. Downloaded once by `make download-model` into model_cache_dir (git-ignored),
+# after which Pilot Mode needs no network to embed questions.
+embedding_model: BAAI/bge-small-en-v1.5
+model_cache_dir: .cache/fastembed
+# BGE's instruction for short queries against passages. fastembed 0.9.1 does not add it
+# (checked in its source), so the adapter adds it to queries only, never to documents.
+query_prefix: "Represent this sentence for searching relevant passages: "
+
+# Committed index: embeddings of corpus/processed/chunks.jsonl plus a manifest.
+index_dir: corpus/index
+
+# Each search lists this many candidates before fusion; RRF constant k (Cormack et al., 2009).
+candidates: 50
+rrf_k: 60
+# Move the best chunk of a provision named in the question ("section 40") to the top.
+# Kept or dropped on the evidence of `make eval` (docs/evaluation.md).
+reference_boost: true
+
+# At most this many chunks of one provision in the results (null: no limit).
+max_per_provision: 1
+# Blank forms and templates whose everyday words match almost any question. Their fused
+# score is multiplied by template_weight (1.0: no change). Naming one in a question
+# ("Schedule 4") still puts it first. Chosen on the dev questions only (docs/evaluation.md).
+template_units: [GAID Sch. 2, GAID Sch. 4, GAID Sch. 8, GAID Sch. 9]
+template_weight: 0.8

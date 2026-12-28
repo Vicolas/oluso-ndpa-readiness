@@ -1,0 +1,16 @@
+{
+  "chunks": 206,
+  "chunks_sha256": "cf51db8ae195a148145e6d9a886b3c7dff3a572887632c504efc137a8b323389",
+  "corpus_version": "NDPA-2023 / GAID-2025",
+  "dimensions": 384,
+  "fastembed_version": "0.9.1",
+  "model_id": "BAAI/bge-small-en-v1.5",
+  "normalised": true,
+  "rows": 212,
+  "split_chunks": {
+    "gaid-sch-2-12": 2,
+    "gaid-sch-7-para-2-01": 2,
+    "gaid-sch-7-para-3-01": 2,
+    "gaid-sch-9-01": 4
+  }
+}

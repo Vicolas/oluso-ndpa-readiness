@@ -25,7 +25,7 @@ from oluso.corpus.structure import parse_gaid, parse_ndpa
 
 # Bump when a parser or chunker change alters the output, so the manifest
 # records which code produced the committed files.
-PARSER_VERSION = "1.1.0"
+PARSER_VERSION = "1.2.0"
 
 
 ATTRIBUTION = (

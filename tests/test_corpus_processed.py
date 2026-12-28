@@ -11,6 +11,8 @@ import pytest
 
 from oluso.adapters.corpus_files import load_chunks, load_manifest, load_units
 from oluso.config import load_sources
+from oluso.core.citations.refs import parse_ref
+from oluso.core.citations.resolve import CorpusIndex
 from oluso.corpus.chunking import MAX_WORDS, body_word_count
 
 SOURCES = load_sources()
@@ -65,6 +67,55 @@ def test_no_page_furniture_leaks_into_text(leak: str) -> None:
     pattern = re.compile(leak)
     offenders = [u.unit_id for u in UNITS if pattern.search(u.text)]
     assert not offenders, f"{leak!r} found in {offenders}"
+
+
+def test_numbered_subprovisions_run_in_order_in_every_unit() -> None:
+    # A wrapped "(1)" taken as a new subsection would break the run (NDPA s.48 once did).
+    for unit in UNITS:
+        lines = unit.text.split("\n")
+        numbers = [int(m.group(1)) for line in lines if (m := re.match(r"^\((\d+)\)\s", line))]
+        assert numbers == list(range(1, len(numbers) + 1)), unit.unit_id
+        merged = re.search(r"[.;:] \(\d+\) [A-Z]", unit.text)
+        assert merged is None, f"{unit.unit_id}: {merged.group(0) if merged else ''}"
+
+
+@pytest.mark.parametrize(
+    ("ref", "opening"),
+    [
+        ("NDPA s.48(3)", "(3) A penalty or remedial fee under subsection (2)(d)"),
+        ("NDPA s.48(4)", "(4) The “higher maximum amount” shall be the greater of"),
+        ("NDPA s.48(5)", "(5) The “standard maximum amount” shall be the greater of"),
+        ("NDPA s.48(6)", "(6) The Commission shall, in determining the sanctions"),
+    ],
+)
+def test_ndpa_s48_subsections_resolve(ref: str, opening: str) -> None:
+    resolved = CorpusIndex(UNITS).resolve(parse_ref(ref))
+    assert resolved is not None
+    assert resolved.text.startswith(opening)
+    assert resolved.page == 32
+
+
+def test_wrapped_schedule_7_paragraph_title_is_joined() -> None:
+    para6 = next(u for u in UNITS if u.unit_id == "gaid-sch-7-para-6")
+    assert para6.title is not None
+    assert para6.title.endswith("Data Processors of Major Importance")
+    assert para6.text.startswith("In line with section 44(6) of the NDP Act")
+
+
+def test_no_private_use_characters() -> None:
+    # Word's Symbol-font bullet (U+F0B7) is stored as "•", as printed.
+    def private_use(text: str) -> bool:
+        return any(0xE000 <= ord(c) <= 0xF8FF for c in text)
+
+    offenders = [u.unit_id for u in UNITS if private_use(u.text + (u.title or ""))]
+    assert not offenders
+
+
+def test_ndpa_s43_keeps_the_printed_stray_character() -> None:
+    # The gazette itself prints "section ż42" (checked against the PDF), so the corpus
+    # keeps it, as it keeps "Apa rt" in GAID Sch. 7 para. 4. See docs/regulatory-notes.md.
+    s43 = next(u for u in UNITS if u.unit_id == "ndpa-s-43")
+    assert "under section ż42 of this Act" in s43.text
 
 
 def test_ndpa_titles_come_from_arrangement_of_sections() -> None:

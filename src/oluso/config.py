@@ -157,6 +157,25 @@ class DeadlinesConfig(_Strict):
     car_deadline: Deadline
 
 
+class RetrievalConfig(_Strict):
+    embedding_model: str
+    model_cache_dir: str
+    query_prefix: str
+    index_dir: str
+    candidates: int = Field(ge=5)
+    rrf_k: int = Field(ge=1)
+    reference_boost: bool
+    max_per_provision: int | None = Field(ge=1)
+    template_units: tuple[str, ...]
+    template_weight: float = Field(gt=0, le=1)
+
+    def model_cache_path(self) -> Path:
+        return project_root() / self.model_cache_dir
+
+    def index_path(self) -> Path:
+        return project_root() / self.index_dir
+
+
 def _read_yaml(name: str) -> dict:
     path = config_dir() / name
     with path.open(encoding="utf-8") as f:
@@ -179,6 +198,11 @@ def load_limits() -> LimitsConfig:
 @lru_cache
 def load_deadlines() -> DeadlinesConfig:
     return DeadlinesConfig.model_validate(_read_yaml("deadlines.yaml"))
+
+
+@lru_cache
+def load_retrieval() -> RetrievalConfig:
+    return RetrievalConfig.model_validate(_read_yaml("retrieval.yaml"))
 
 
 @lru_cache

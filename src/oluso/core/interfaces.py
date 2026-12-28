@@ -10,12 +10,14 @@ Each port names the adapters that implement it, or will in a later milestone.
 
 from __future__ import annotations
 
+from collections.abc import Sequence
 from datetime import date, datetime
 from typing import Any, Protocol, runtime_checkable
 
 from pydantic import BaseModel
 
 from oluso.core.models import Chunk, LLMResult, Message
+from oluso.core.retrieval.models import RetrievalFilters
 
 
 @runtime_checkable
@@ -35,8 +37,25 @@ class Retriever(Protocol):
     """Search over the NDPA/GAID corpus. Adapter (M2): numpy embeddings + BM25 hybrid."""
 
     def retrieve(
-        self, query: str, k: int = 5, filters: dict[str, Any] | None = None
+        self, query: str, k: int = 5, filters: RetrievalFilters | None = None
     ) -> list[Chunk]: ...
+
+
+@runtime_checkable
+class Embedder(Protocol):
+    """Turns text into vectors for dense search. Adapters (M2): fastembed, Fake.
+
+    Documents and queries have separate methods because some models (BGE)
+    expect an instruction prefix on queries only. Vectors are L2-normalised,
+    so a dot product is the cosine similarity.
+    """
+
+    model_id: str
+    dim: int
+
+    def embed_documents(self, texts: Sequence[str]) -> Sequence[Sequence[float]]: ...
+
+    def embed_query(self, text: str) -> Sequence[float]: ...
 
 
 @runtime_checkable

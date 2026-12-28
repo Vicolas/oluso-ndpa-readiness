@@ -102,8 +102,12 @@ def _lines_from(page: pdfplumber.page.Page, page_number: int) -> list[Line]:
 
 _SPACED_MARKER = re.compile(r"\(([a-z]) \)")  # gazette typesetting prints "(f )" for "(f)"
 
+# Word's bullet lists use the Symbol font, whose bullet glyph is stored as the
+# private-use code point U+F0B7. It prints as "•" (GAID Sch. 8), so store that.
+_PRIVATE_USE = str.maketrans({"\uf0b7": "\u2022"})
+
 
 def normalise_whitespace(text: str) -> str:
-    """Collapse runs of whitespace and repair the gazette's "(f )" spacing."""
-    text = re.sub(r"\s+", " ", text).strip()
+    """Collapse whitespace, repair the gazette's "(f )" spacing and map Symbol bullets."""
+    text = re.sub(r"\s+", " ", text.translate(_PRIVATE_USE)).strip()
     return _SPACED_MARKER.sub(r"(\1)", text)

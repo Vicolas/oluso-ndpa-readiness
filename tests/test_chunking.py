@@ -93,3 +93,23 @@ def test_join_lines_ignores_out_of_sequence_numbers() -> None:
         [("(2) no fee for the new processor within twelve", 1), ("(12) calendar months.", 1)]
     )
     assert text == "(2) no fee for the new processor within twelve (12) calendar months."
+
+
+def test_join_lines_does_not_restart_numbering_at_one() -> None:
+    # NDPA s.48(2): "... under subsection" / "(1) shall include —" is a cross-reference
+    # that wrapped, not a new subsection; the real (3) must still start a line.
+    text, _ = join_lines(
+        [
+            ("(1) The Commission may act.", 1),
+            ("(2) An order made under subsection", 1),
+            ("(1) shall include —", 1),
+            ("(a) a remedy.", 1),
+            ("(3) A penalty may be imposed.", 1),
+        ]
+    )
+    assert text.split("\n") == [
+        "(1) The Commission may act.",
+        "(2) An order made under subsection (1) shall include —",
+        "(a) a remedy.",
+        "(3) A penalty may be imposed.",
+    ]

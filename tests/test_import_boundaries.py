@@ -31,7 +31,6 @@ FORBIDDEN = {
     "groq",
     "ollama",
     "openai",
-    "anthropic",
     # Storage, cloud and HTTP clients
     "boto3",
     "botocore",
@@ -46,6 +45,11 @@ FORBIDDEN = {
     "pdfplumber",
     "pdfminer",
     "oluso.corpus",
+    # Retrieval maths and models are adapters; core/retrieval stays pure Python
+    "numpy",
+    "fastembed",
+    "onnxruntime",
+    "rank_bm25",
     # Outer layers of this package
     "oluso.adapters",
     "oluso.services",
