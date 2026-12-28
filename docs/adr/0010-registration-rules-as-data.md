@@ -31,7 +31,8 @@ the NDPC issues new notices, and a white-label version must be able to update th
   never move a named type down (shown as a note). Numbers pointing to a higher class give
   "needs professional confirmation", because read literally para. 3(1)(b) and (d) cover every
   organisation not on their own class's list (docs/regulatory-notes.md).
-- **No band, no answer.** Exactly 1,000 or 5,000 data subjects get no class. The EHL CAR fee
+- **No band, no answer.** Exactly 1,000 or 5,000 data subjects get no class from numbers; a
+  listed type keeps its list's class only if the band just above is not a higher class. The EHL CAR fee
   band printed "5,000-2,500" is read as 2,500-9,999 and always shown with its doubt.
 - **Only confirmed sources decide.** A decision resting on a register entry that is not
   human-reviewed becomes "needs professional confirmation"; an obligation with an unreviewed

@@ -276,10 +276,29 @@ def test_half_answered_trader_questions_are_not_no() -> None:
     assert result.major_importance is NC
 
 
-@pytest.mark.parametrize("count", [1000, 5000])
-def test_listed_type_settles_the_class_at_band_edges(count: int) -> None:
-    result = ok(data_subjects_6_months=count, listed_types={"microfinance_bank"})
+def test_listed_type_settles_the_class_at_a_band_edge_that_points_no_higher() -> None:
+    # Exactly 1,000 sits between OHL and EHL bands; neither is above an EHL listing.
+    result = ok(data_subjects_6_months=1000, listed_types={"microfinance_bank"})
     assert result.tier is Tier.EHL
+
+
+@pytest.mark.parametrize(
+    ("count", "listed", "sectors"),
+    [
+        (5000, {"school_primary_secondary"}, {"education"}),  # OHL list; UHL band just above
+        (1000, {"school_primary_secondary"}, {"education"}),  # OHL list; EHL band just above
+        (5000, {"microfinance_bank"}, set()),  # EHL list; UHL band just above
+    ],
+)
+def test_band_edge_that_could_mean_a_higher_class_needs_confirmation(
+    count: int, listed: set[str], sectors: set[str]
+) -> None:
+    # Found on the Mac: a primary school with exactly 5,000 pupils was shown OHL (N10,000)
+    # as certain. Exactly 1,000 or 5,000 falls in no band, so where the band just above is
+    # a higher class than the list, the class needs confirmation and no fee is shown.
+    result = ok(data_subjects_6_months=count, listed_types=listed, sectors=sectors)
+    assert result.tier is None and result.registration_fee is None
+    assert any(f.code == "boundary-above-list" for f in result.needs_confirmation)
 
 
 def test_listed_types_in_two_classes_need_confirmation() -> None:

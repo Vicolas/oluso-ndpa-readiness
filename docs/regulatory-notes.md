@@ -228,7 +228,10 @@ Implemented in `src/oluso/core/classification/rules.py` (ADR 0010) and tested in
   - **numbers pointing to a higher class:** "needs professional confirmation" (a primary
     school with 6,000 pupils is OHL by its list and UHL by para. 3(1)(b); a microfinance bank
     with 8,000 is EHL by its list and UHL by its numbers);
-  - **exactly 1,000 or 5,000:** no band applies, so the list decides.
+  - **exactly 1,000 or 5,000:** no band applies. If the band just above is a higher class
+    than the list (an OHL-listed school with exactly 5,000 or 1,000 pupils; an EHL-listed
+    bank with exactly 5,000), "needs professional confirmation", as for numbers pointing
+    higher; otherwise the list decides (an EHL-listed bank with exactly 1,000).
   The first point departs from the build brief, which asked for "needs professional
   confirmation" whenever the two differ.
 - **Faith-based and the other para. 6 classes:** exempt from registration only. The result

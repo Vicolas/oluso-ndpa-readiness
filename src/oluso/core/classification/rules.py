@@ -453,6 +453,25 @@ def classify(
             (tiers.of(listed).listed_ref, tiers.of(volume_tier).volume.ref),
             confirm=True,
         )
+    elif (
+        listed_tiers
+        and boundary
+        and TIER_ORDER.index(Tier.UHL if count == 5000 else Tier.EHL)
+        < TIER_ORDER.index(listed_tiers[0])
+    ):
+        # Exactly 1,000 or 5,000 falls in no band, but one of the two nearest bands is
+        # higher than the listed class (a listed OHL school with exactly 5,000 pupils could
+        # be UHL by numbers). Like "volume-above-list", the text may point both ways.
+        listed = listed_tiers[0]
+        upper = Tier.UHL if count == 5000 else Tier.EHL
+        notes.add(
+            "boundary-above-list",
+            f"Its listed type puts it in {listed.value}, but exactly {count:,} data subjects "
+            f"falls in no band of para. 3, and the band just above it is {upper.value}, a "
+            "higher class: the class needs confirmation.",
+            (tiers.of(listed).listed_ref, tiers.of(upper).volume.ref),
+            confirm=True,
+        )
     elif listed_tiers:
         tier = listed_tiers[0]
         basis.append(Basis.LISTED_TYPE)
