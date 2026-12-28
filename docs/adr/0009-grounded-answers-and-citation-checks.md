@@ -28,10 +28,15 @@ corpus answers a question.
   found a correct-looking answer ("notify within 72 hours") cited to a schedule that never
   says 72 hours. Every number, amount, percentage and time limit in a sentence must appear in
   a retrieved passage of a provision that sentence cites; otherwise the sentence is removed
-  and the reader is told. Numbers that only name provisions, and the instruments' years, are
-  ignored.
+  and the reader is told. Numbers that only name provisions, sub-provision markers such as
+  "(6)" and the instruments' years are ignored on both sides. Both sides are normalised the
+  same way: number words become digits ("seventy-two" -> 72, except a lone "one"), and scale
+  words are applied ("N10 million" -> 10000000, as the law writes "N10,000,000").
 - **Search in the law's own words.** One extra model call (`core/prompts/search_queries.md`)
   rewrites the question into up to three short queries in the NDPA's and GAID's vocabulary.
+  The prompt's list of terms is the instruments' defined terms (NDPA s.65, GAID Art. 52) and
+  the GAID's abbreviations, not terms picked from the questions that failed, so the evaluation
+  is not flattered on those questions.
   The question and the queries are searched together and fused by rank, keeping one passage
   per provision; a provision the question names stays first. If the call fails, Olùṣọ́
   searches with the question alone.

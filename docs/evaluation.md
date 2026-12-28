@@ -254,7 +254,14 @@ that proved a citation was real but not that it supported the sentence. The chan
 version 2) respond to these. Searching the eight problem questions in hand-written legal
 wording put a listed provision in the top five for seven of them (not G11, the microfinance
 fee, which needs GAID Sch. 7 para. 3). That was a spot check, not a measurement: the rerun
-table above measures the effect with the real rewriting step. Most of the 28% adjusted citations were valid grouped citations
+table above measures the effect with the real rewriting step.
+
+**A bias to keep in mind when reading the rerun.** These fixes were designed after reading the
+failed answers, and the golden set's questions are the ones that exposed the failures. Gains
+on those questions overstate how well the fixes generalise. Two steps limit this: the search
+prompt's term list is the instruments' own defined terms rather than terms chosen from the
+failures, and a fresh set of questions written after these fixes (not yet drawn up) is the
+honest test. Most of the 28% adjusted citations were valid grouped citations
 the checker could not read, now expanded.
 
 ### Known weaknesses

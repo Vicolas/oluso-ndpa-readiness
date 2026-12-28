@@ -48,3 +48,29 @@ def test_uncited_figure_must_appear_in_some_retrieved_passage() -> None:
 def test_paragraphs_are_kept() -> None:
     text = "First point [NDPA s.40].\n\nSecond point [NDPA s.40]."
     assert check_figures(text, passages("ndpa-s-40-01")).text == text
+
+
+def test_number_words_are_checked_like_digits() -> None:
+    # Gap found on the Mac: "seventy-two hours" slipped past the digit-only check.
+    text = "Tell the Commission within seventy-two hours [GAID Sch. 9]."
+    assert check_figures(text, passages("gaid-sch-9-01")).removed == (text,)
+    kept = "Tell the Commission within seventy-two hours [NDPA s.40]."
+    assert check_figures(kept, passages("ndpa-s-40-01")).removed == ()
+
+
+def test_scaled_amounts_match_the_law_written_in_full() -> None:
+    # The law writes N10,000,000; an answer may write N10 million.
+    text = "The higher maximum is N10 million or 2% of annual gross revenue [NDPA s.48]."
+    assert check_figures(text, passages("ndpa-s-48-01")).removed == ()
+
+
+def test_sub_provision_markers_in_the_law_are_not_figures() -> None:
+    # "(3)" in a passage must not let an invented "3 weeks" through.
+    passage = chunks()["ndpa-s-40-01"]
+    assert "(3)" in passage.text
+    text = "Act within 3 weeks [NDPA s.40]."
+    assert check_figures(text, [passage]).removed == (text,)
+
+
+def test_a_lone_one_is_not_a_figure() -> None:
+    assert figures("No one may process data without one of these bases.") == set()
