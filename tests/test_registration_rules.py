@@ -220,13 +220,13 @@ def test_listed_type_and_volume_agreeing_are_both_recorded() -> None:
     assert result.tier_basis == (Basis.LISTED_TYPE, Basis.VOLUME)
 
 
-def test_small_fintech_is_classed_by_its_list() -> None:
-    # The volume bands add organisations "apart from" the listed ones (cross-references
-    # confirmed in the 2024 Guidance Notice), so a fintech with 300 data subjects is UHL.
+def test_numbers_below_the_listed_class_need_confirmation() -> None:
+    # A fintech (UHL list) with 300 users is also OHL by para. 3(1)(f); the GAID does not say
+    # which applies, so Olùṣọ́ does not pick (owner's decision, 2026-12-29).
     result = ok(data_subjects_6_months=300, listed_types={"fintech"}, sectors={"financial"})
-    assert result.tier is Tier.UHL and result.tier_basis == (Basis.LISTED_TYPE,)
-    note = next(f for f in result.findings if f.code == "listed-over-volume")
-    assert "OHL" in note.text and not note.needs_confirmation
+    assert result.tier is None and result.registration_fee is None
+    note = next(f for f in result.needs_confirmation if f.code == "volume-differs-from-list")
+    assert "lower class OHL" in note.text
 
 
 @pytest.mark.parametrize(
@@ -256,8 +256,9 @@ def test_numbers_above_the_listed_class_need_confirmation() -> None:
     # Read literally, para. 3(1)(b) puts any organisation not on the UHL list with over
     # 5,000 data subjects in UHL: a microfinance bank (EHL list) with 8,000 is both.
     result = ok(data_subjects_6_months=8000, listed_types={"microfinance_bank"})
-    assert result.tier is None
-    assert any(f.code == "volume-above-list" for f in result.needs_confirmation)
+    assert result.tier is None and result.registration_fee is None
+    note = next(f for f in result.needs_confirmation if f.code == "volume-differs-from-list")
+    assert "higher class UHL" in note.text
 
 
 def test_large_primary_school_needs_confirmation_not_ohl() -> None:
@@ -276,29 +277,29 @@ def test_half_answered_trader_questions_are_not_no() -> None:
     assert result.major_importance is NC
 
 
-def test_listed_type_settles_the_class_at_a_band_edge_that_points_no_higher() -> None:
-    # Exactly 1,000 sits between OHL and EHL bands; neither is above an EHL listing.
-    result = ok(data_subjects_6_months=1000, listed_types={"microfinance_bank"})
-    assert result.tier is Tier.EHL
-
-
 @pytest.mark.parametrize(
     ("count", "listed", "sectors"),
     [
-        (5000, {"school_primary_secondary"}, {"education"}),  # OHL list; UHL band just above
-        (1000, {"school_primary_secondary"}, {"education"}),  # OHL list; EHL band just above
-        (5000, {"microfinance_bank"}, set()),  # EHL list; UHL band just above
+        (5000, {"school_primary_secondary"}, {"education"}),  # found on the Mac
+        (1000, {"school_primary_secondary"}, {"education"}),
+        (5000, {"microfinance_bank"}, set()),
+        (1000, {"microfinance_bank"}, set()),
+        (5000, {"fintech"}, {"financial"}),
     ],
 )
-def test_band_edge_that_could_mean_a_higher_class_needs_confirmation(
+def test_exact_band_edge_with_a_listed_type_needs_confirmation(
     count: int, listed: set[str], sectors: set[str]
 ) -> None:
-    # Found on the Mac: a primary school with exactly 5,000 pupils was shown OHL (N10,000)
-    # as certain. Exactly 1,000 or 5,000 falls in no band, so where the band just above is
-    # a higher class than the list, the class needs confirmation and no fee is shown.
+    # Exactly 1,000 or 5,000 falls in no band: a gap Olùṣọ́ does not fill, listed or not.
     result = ok(data_subjects_6_months=count, listed_types=listed, sectors=sectors)
     assert result.tier is None and result.registration_fee is None
-    assert any(f.code == "boundary-above-list" for f in result.needs_confirmation)
+    assert any(f.code == "boundary-with-list" for f in result.needs_confirmation)
+
+
+def test_listed_type_with_numbers_in_the_same_class_is_firm() -> None:
+    result = ok(data_subjects_6_months=3000, listed_types={"microfinance_bank"})
+    assert result.tier is Tier.EHL and result.tier_basis == (Basis.LISTED_TYPE, Basis.VOLUME)
+    assert result.registration_fee.naira == 100_000
 
 
 def test_listed_types_in_two_classes_need_confirmation() -> None:

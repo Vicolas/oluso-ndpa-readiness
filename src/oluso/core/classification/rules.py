@@ -435,41 +435,38 @@ def classify(
             tuple(tiers.of(t).listed_ref for t in listed_tiers),
             confirm=True,
         )
-    elif (
-        listed_tiers
-        and volume_tier is not None
-        and TIER_ORDER.index(volume_tier) < TIER_ORDER.index(listed_tiers[0])
-    ):
-        # Read literally, para. 3(1)(b) puts every organisation not on the UHL list with
-        # over 5,000 data subjects in UHL, and 3(1)(d) does the same for EHL. So a listed
-        # OHL school with 6,000 pupils is OHL by its list and UHL by its numbers: the text
-        # points both ways, and Olùṣọ́ does not pick one.
+    elif listed_tiers and volume_tier is not None and volume_tier != listed_tiers[0]:
+        # Para. 3 names types for each class and then says organisations over a number "are
+        # also in" a class. It never says which wins when the two differ, in either
+        # direction: a listed OHL school with 6,000 pupils is also UHL by 3(1)(b), and a
+        # listed UHL fintech with 300 users is also OHL by 3(1)(f). Olùṣọ́ follows the text
+        # and does not pick one (owner's decision, 2026-12-29).
         listed = listed_tiers[0]
+        direction = (
+            "higher" if TIER_ORDER.index(volume_tier) < TIER_ORDER.index(listed) else "lower"
+        )
         notes.add(
-            "volume-above-list",
+            "volume-differs-from-list",
             f"Its listed type puts it in {listed.value}, but its {count:,} data subjects in six "
-            f"months put it in the higher class {volume_tier.value}: read literally, the volume "
-            "band covers every organisation not on that class's own list.",
+            f"months put it in the {direction} class {volume_tier.value}. The GAID places it in "
+            "both and does not say which applies.",
             (tiers.of(listed).listed_ref, tiers.of(volume_tier).volume.ref),
             confirm=True,
         )
-    elif (
-        listed_tiers
-        and boundary
-        and TIER_ORDER.index(Tier.UHL if count == 5000 else Tier.EHL)
-        < TIER_ORDER.index(listed_tiers[0])
-    ):
-        # Exactly 1,000 or 5,000 falls in no band, but one of the two nearest bands is
-        # higher than the listed class (a listed OHL school with exactly 5,000 pupils could
-        # be UHL by numbers). Like "volume-above-list", the text may point both ways.
+    elif listed_tiers and boundary:
+        # Exactly 1,000 or 5,000 falls in no band: a gap in the text, which Olùṣọ́ does not fill.
         listed = listed_tiers[0]
-        upper = Tier.UHL if count == 5000 else Tier.EHL
         notes.add(
-            "boundary-above-list",
+            "boundary-with-list",
             f"Its listed type puts it in {listed.value}, but exactly {count:,} data subjects "
-            f"falls in no band of para. 3, and the band just above it is {upper.value}, a "
-            "higher class: the class needs confirmation.",
-            (tiers.of(listed).listed_ref, tiers.of(upper).volume.ref),
+            "falls in no band of para. 3, so whether its numbers agree cannot be read from "
+            "the text: the class needs confirmation.",
+            (
+                tiers.of(listed).listed_ref,
+                tiers.EHL.volume.ref,
+                tiers.UHL.volume.ref,
+                tiers.OHL.volume.ref,
+            ),
             confirm=True,
         )
     elif listed_tiers:
@@ -482,18 +479,6 @@ def classify(
             refs.append(tiers.of(tier).volume.ref)
         if not notes.add("tier-listed", f"{tier.value}: listed type ({names}).", refs):
             tier = None
-        elif volume_tier is not None and volume_tier != tier:
-            # Only lower here (higher is handled above). A type the law names in a higher
-            # list is not moved down by small numbers: the lower bands add organisations
-            # "also" in a class, and the GAID's cross-references in 3(1)(d) and (f) are
-            # copying slips (the Feb 2024 notice reads 3(1)(c) and 3(1)(e)).
-            notes.add(
-                "listed-over-volume",
-                f"Its {count:,} data subjects in six months would put an unlisted organisation "
-                f"in {volume_tier.value}. A type the law names in a higher class is classed by "
-                "that list: the lower volume bands add organisations the lists do not name.",
-                (tiers.of(tier).listed_ref, tiers.of(volume_tier).volume.ref),
-            )
     elif boundary:
         bands = (
             '"over 200 but less than 1,000" and "over 1,000 but less than 5,000"'

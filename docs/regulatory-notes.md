@@ -222,18 +222,17 @@ Implemented in `src/oluso/core/classification/rules.py` (ADR 0010) and tested in
   class, "apart from those mentioned" in a list; its cross-references in para. 3(1)(d) and (f)
   read "3(1)(e)" and "3(1)(g)", where the earlier notice NDPC/HQ/GN/VOL.02/24 (14 February
   2024) read "3(1)(c)" and "3(1)(e)", so the GAID's appear to be copying slips. Read literally,
-  each band still covers every organisation not on its own class's list. So:
-  - **numbers pointing to a lower class:** the list decides (a fintech with 300 data subjects
-    is UHL), with a note naming the band the numbers suggest;
-  - **numbers pointing to a higher class:** "needs professional confirmation" (a primary
-    school with 6,000 pupils is OHL by its list and UHL by para. 3(1)(b); a microfinance bank
-    with 8,000 is EHL by its list and UHL by its numbers);
-  - **exactly 1,000 or 5,000:** no band applies. If the band just above is a higher class
-    than the list (an OHL-listed school with exactly 5,000 or 1,000 pupils; an EHL-listed
-    bank with exactly 5,000), "needs professional confirmation", as for numbers pointing
-    higher; otherwise the list decides (an EHL-listed bank with exactly 1,000).
-  The first point departs from the build brief, which asked for "needs professional
-  confirmation" whenever the two differ.
+  each band still covers every organisation not on its own class's list, and the text never
+  says which applies when a type's list and its numbers give different classes. The NDPA sets
+  no classes itself (s.65 leaves them to the Commission). So Olùṣọ́ follows the text and does
+  not pick (owner's decision, 29 December 2026):
+  - **list and numbers agree, or only one applies:** that class, firmly;
+  - **list and numbers differ, in either direction:** "needs professional confirmation",
+    citing both (a primary school with 6,000 pupils is OHL by its list and UHL by
+    para. 3(1)(b); a fintech with 300 users is UHL by its list and OHL by para. 3(1)(f));
+  - **exactly 1,000 or 5,000, listed or not:** no band applies, a gap in the text, so "needs
+    professional confirmation".
+  This is what the build brief asked for.
 - **Faith-based and the other para. 6 classes:** exempt from registration only. The result
   says the NDPA still applies (s.2), and that religious beliefs are sensitive personal data
   (s.30, defined in s.65). Whether exempt classes still file a CAR is not stated, and is
