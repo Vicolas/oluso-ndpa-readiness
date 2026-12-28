@@ -296,6 +296,23 @@ def test_exact_band_edge_with_a_listed_type_needs_confirmation(
     assert any(f.code == "boundary-with-list" for f in result.needs_confirmation)
 
 
+@pytest.mark.parametrize(
+    ("listed", "sectors"),
+    [
+        ({"school_primary_secondary"}, {"education"}),
+        ({"microfinance_bank"}, set()),
+        ({"fintech"}, {"financial"}),
+    ],
+)
+def test_listed_type_with_unknown_numbers_needs_confirmation(
+    listed: set[str], sectors: set[str]
+) -> None:
+    # Found on the Mac: a blank number of data subjects still gave a firm class and fee.
+    result = ok(data_subjects_6_months=None, listed_types=listed, sectors=sectors)
+    assert result.tier is None and result.registration_fee is None
+    assert any(f.code == "count-unknown-with-list" for f in result.needs_confirmation)
+
+
 def test_listed_type_with_numbers_in_the_same_class_is_firm() -> None:
     result = ok(data_subjects_6_months=3000, listed_types={"microfinance_bank"})
     assert result.tier is Tier.EHL and result.tier_basis == (Basis.LISTED_TYPE, Basis.VOLUME)

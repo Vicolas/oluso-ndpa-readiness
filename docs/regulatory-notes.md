@@ -231,7 +231,9 @@ Implemented in `src/oluso/core/classification/rules.py` (ADR 0010) and tested in
     citing both (a primary school with 6,000 pupils is OHL by its list and UHL by
     para. 3(1)(b); a fintech with 300 users is UHL by its list and OHL by para. 3(1)(f));
   - **exactly 1,000 or 5,000, listed or not:** no band applies, a gap in the text, so "needs
-    professional confirmation".
+    professional confirmation";
+  - **number of data subjects not known, listed or not:** whether the numbers agree cannot be
+    checked, so "needs professional confirmation".
   This is what the build brief asked for.
 - **Faith-based and the other para. 6 classes:** exempt from registration only. The result
   says the NDPA still applies (s.2), and that religious beliefs are sensitive personal data

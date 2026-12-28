@@ -453,6 +453,23 @@ def classify(
             (tiers.of(listed).listed_ref, tiers.of(volume_tier).volume.ref),
             confirm=True,
         )
+    elif listed_tiers and count is None:
+        # Without the number of data subjects, whether para. 3's bands agree with the list
+        # cannot be known, and the law gives no rule for when they differ: do not pick.
+        listed = listed_tiers[0]
+        notes.add(
+            "count-unknown-with-list",
+            f"Its listed type puts it in {listed.value}, but the number of data subjects in six "
+            "months is not known, so whether its numbers place it in another class cannot be "
+            "checked: the class needs confirmation.",
+            (
+                tiers.of(listed).listed_ref,
+                tiers.EHL.volume.ref,
+                tiers.UHL.volume.ref,
+                tiers.OHL.volume.ref,
+            ),
+            confirm=True,
+        )
     elif listed_tiers and boundary:
         # Exactly 1,000 or 5,000 falls in no band: a gap in the text, which Olùṣọ́ does not fill.
         listed = listed_tiers[0]
