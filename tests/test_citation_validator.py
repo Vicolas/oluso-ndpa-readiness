@@ -105,3 +105,22 @@ def test_grouped_citations_are_expanded_not_removed() -> None:
 def test_range_expands_into_single_references() -> None:
     result = check("Rules [NDPA s.24(1)(a)-(c)].", S24)
     assert result.text == "Rules [NDPA s.24(1)(a); NDPA s.24(1)(b); NDPA s.24(1)(c)]."
+
+
+def test_reference_that_skips_a_level_is_not_verified_as_the_first_match() -> None:
+    # Found on the Mac: "[NDPA s.34(b)]" was shown as verified. The Act has s.34(1)(b) and
+    # s.34(2)(b) but no s.34(b); with two matches, the whole section is cited.
+    result = check("A copy of your data [NDPA s.34(b)].", "ndpa-s-34-01", "ndpa-s-34-02")
+    assert result.text == "A copy of your data [NDPA s.34]."
+    assert result.checks[0].status == "narrowed"
+    assert "more than one" in result.checks[0].reason
+
+
+def test_reference_that_skips_a_level_with_one_match_is_cited_in_full() -> None:
+    # An exact path is left alone; "s.31(a)" has one possible full form, s.31(4)(a).
+    result = check("Filing with the Commission [GAID Art. 10(14)].", ART10_LATE)
+    assert result.checks[0].status == "verified"  # exact path: unchanged
+    nested = check("Parental consent [NDPA s.31(a)].", "ndpa-s-31-01")
+    assert nested.text == "Parental consent [NDPA s.31(4)(a)]."
+    assert nested.checks[0].status == "narrowed"
+    assert "cited in full as NDPA s.31(4)(a)" in nested.checks[0].reason

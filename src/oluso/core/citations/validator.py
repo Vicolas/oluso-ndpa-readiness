@@ -30,7 +30,7 @@ from typing import Literal
 from pydantic import BaseModel, ConfigDict
 
 from oluso.core.citations.refs import InvalidReferenceError, LegalRef, parse_ref
-from oluso.core.citations.resolve import CorpusIndex
+from oluso.core.citations.resolve import CorpusIndex, full_paths
 from oluso.core.models import Chunk
 
 _BRACKET = re.compile(r"\s?\[((?:NDPA|GAID)\b[^\[\]]{0,80})\]", re.IGNORECASE)
@@ -86,7 +86,21 @@ def _check(ref: LegalRef, retrieved: Sequence[Chunk], corpus: CorpusIndex, writt
     whole = LegalRef(instrument=ref.instrument, unit=ref.unit)
     if not ref.path:
         return CitationCheck(written=written, status="verified", ref=ref)
-    found = corpus.resolve(ref)
+    # Level by level: "s.34(b)" must not pass as whichever "(b)" comes first in s.34.
+    paths = full_paths(corpus.unit(ref), ref.path)
+    completed = None
+    if len(paths) == 1 and paths[0] != ref.path:
+        completed = ref.model_copy(update={"path": paths[0]})
+        ref = completed
+    elif len(paths) > 1:
+        return CitationCheck(
+            written=written,
+            status="narrowed",
+            ref=whole,
+            reason="a level is missing and more than one sub-provision fits; cited the whole "
+            "provision",
+        )
+    found = corpus.resolve(ref) if paths else None
     if found is None:
         return CitationCheck(
             written=written,
@@ -102,6 +116,13 @@ def _check(ref: LegalRef, retrieved: Sequence[Chunk], corpus: CorpusIndex, writt
             status="narrowed",
             ref=whole,
             reason="that sub-provision was not in the passage retrieved; cited the whole provision",
+        )
+    if completed is not None:
+        return CitationCheck(
+            written=written,
+            status="narrowed",
+            ref=completed,
+            reason=f"a level was missing from the reference; cited in full as {completed}",
         )
     return CitationCheck(written=written, status="verified", ref=ref)
 

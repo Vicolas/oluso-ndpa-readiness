@@ -88,3 +88,23 @@ def test_typographic_hyphens_and_spaces_are_read() -> None:
     assert check_figures(text, passages("ndpa-s-40-01")).removed == ()
     fee = plain("The fee is N100\u202f000 [GAID Sch. 7 para. 3].")
     assert check_figures(fee, passages("gaid-sch-7-para-3-01")).removed == ()
+
+
+def test_figure_is_checked_against_the_cited_sub_provision() -> None:
+    # Found on the Mac (local model): "72 hours [NDPA s.40(1)]" passed because 72 is in
+    # s.40(2); "under 13 [NDPA s.31(1)]" passed because 13 is in s.31(5).
+    from oluso.adapters.corpus_files import load_units
+    from oluso.core.citations.resolve import CorpusIndex
+
+    corpus = CorpusIndex(load_units(load_sources().processed_path()))
+    text = (
+        "The processor must notify within 72 hours [NDPA s.40(1)]. "
+        "Parents consent for children under 13 [NDPA s.31(1)]. "
+        "The Commission must be told within 72 hours [NDPA s.40(2)]. "
+        "Rules for children of 13 and above are left to regulations [NDPA s.31(5)]."
+    )
+    result = check_figures(text, passages("ndpa-s-40-01", "ndpa-s-31-01"), corpus)
+    assert result.removed == (
+        "The processor must notify within 72 hours [NDPA s.40(1)].",
+        "Parents consent for children under 13 [NDPA s.31(1)].",
+    )
