@@ -7,7 +7,9 @@ schedule that never mentions 72 hours.
 
 Figures are where a wrong answer does the most harm (deadlines, fines,
 thresholds, fees), and they can be checked exactly. So every number in a
-sentence must appear in a retrieved passage of a provision the sentence cites.
+sentence must appear in a retrieved passage of a provision the sentence cites, and
+where a sub-provision is cited, in that sub-provision (or the opening line of a
+level above it).
 A sentence that fails is removed, and the answer says so. A sentence with a
 figure and no citation must find that figure in some retrieved passage.
 
@@ -27,6 +29,8 @@ from collections.abc import Sequence
 
 from pydantic import BaseModel, ConfigDict
 
+from oluso.core.citations.refs import InvalidReferenceError, parse_ref
+from oluso.core.citations.resolve import CorpusIndex, resolve_lines
 from oluso.core.citations.validator import refs_in_brackets
 from oluso.core.models import Chunk
 from oluso.core.retrieval.models import unit_label
@@ -139,7 +143,34 @@ def figures(text: str) -> set[str]:
     return _numbers(_normalise(text)) - _INSTRUMENT_YEARS
 
 
-def check_figures(text: str, retrieved: Sequence[Chunk]) -> FigureCheck:
+def _figures_of_sub_provision(label: str, corpus: CorpusIndex) -> set[str] | None:
+    """Figures in a cited sub-provision and in the opening line of each level above it.
+
+    "72 hours [NDPA s.40(1)]" must fail even though s.40(2) says 72 hours. The opening
+    lines of the levels above are included because a list item often relies on them
+    ("(1) ... within six months: (a) ...").
+    """
+    try:
+        ref = parse_ref(label)
+    except InvalidReferenceError:
+        return None
+    unit = corpus.unit(ref)
+    if unit is None or not ref.path:
+        return None
+    lines = resolve_lines(unit, ref.path)
+    if lines is None:
+        return None
+    text = "\n".join(lines)
+    for depth in range(1, len(ref.path)):
+        above = resolve_lines(unit, ref.path[:depth])
+        if above:
+            text += "\n" + above[0]
+    return figures(text)
+
+
+def check_figures(
+    text: str, retrieved: Sequence[Chunk], corpus: CorpusIndex | None = None
+) -> FigureCheck:
     by_unit: dict[str, set[str]] = {}
     for chunk in retrieved:
         by_unit.setdefault(unit_label(chunk), set()).update(figures(chunk.text))
@@ -152,9 +183,15 @@ def check_figures(text: str, retrieved: Sequence[Chunk]) -> FigureCheck:
         for sentence in _SENTENCE_END.split(line):
             stated = figures(sentence)
             if stated:
-                cited_units = {ref.split("(", 1)[0] for ref in refs_in_brackets(sentence)}
-                if cited_units:
-                    available = set().union(*(by_unit.get(u, set()) for u in cited_units))
+                cited = refs_in_brackets(sentence)
+                if cited:
+                    available: set[str] = set()
+                    for label in cited:
+                        narrow = _figures_of_sub_provision(label, corpus) if corpus else None
+                        whole = by_unit.get(label.split("(", 1)[0], set())
+                        # A sub-provision is checked against its own words (the validator
+                        # has already confirmed it was in a retrieved passage).
+                        available |= (narrow & whole) if narrow is not None else whole
                 else:
                     available = everywhere
                 if not stated <= available:

@@ -22,12 +22,17 @@ corpus answers a question.
     retrieved for this question;
   - cut back to the whole provision if it names a sub-provision that does not exist, or one
     whose opening line is not in the passage the model was shown;
+  - read level by level: a reference that leaves out a level ("s.34(b)", where the Act has
+    s.34(1)(b) and s.34(2)(b)) is written out in full when only one sub-provision fits, and
+    cut back to the whole provision when more than one does;
   - verified otherwise.
   Every change is listed under the answer, so the reader sees what was adjusted and why.
 - **Figures must appear in the cited law** (`core/citations/support.py`). The first live run
   found a correct-looking answer ("notify within 72 hours") cited to a schedule that never
   says 72 hours. Every number, amount, percentage and time limit in a sentence must appear in
-  a retrieved passage of a provision that sentence cites; otherwise the sentence is removed
+  a retrieved passage of a provision that sentence cites, and where a sub-provision is
+  cited, in that sub-provision or the opening line of a level above it ("72 hours [NDPA
+  s.40(1)]" fails, because the 72 hours are in s.40(2)); otherwise the sentence is removed
   and the reader is told. Numbers that only name provisions, sub-provision markers such as
   "(6)" and the instruments' years are ignored on both sides. Both sides are normalised the
   same way: number words become digits ("seventy-two" -> 72, except a lone "one"), and scale

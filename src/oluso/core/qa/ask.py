@@ -184,7 +184,7 @@ class AskTheLaw:
                 asked, AskStatus.NOT_IN_CORPUS, NOT_IN_CORPUS, redaction, chunks, **produced
             )
         checked = validate_citations(plain(draft.answer), chunks, self.corpus)
-        figures = check_figures(checked.text, chunks)
+        figures = check_figures(checked.text, chunks, self.corpus)
         remaining = list(dict.fromkeys(refs_in_brackets(figures.text)))
         notes = {"flagged": list(checked.flagged), "removed_statements": list(figures.removed)}
         if not remaining:
