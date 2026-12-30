@@ -287,6 +287,19 @@ the checker could not read, now expanded.
   the model did not see is never cited as checked: it is cut back to the whole provision.
 - **Free-tier models change.** Model IDs come from environment variables, and results always
   record the provider, model and prompt version that produced them.
+- **Wrong reasoning from correctly cited law (first full live run, 30 December 2026).** U12
+  offered legitimate interest for marketing after quoting the consent rule; U13 used the
+  general grounds for health data without saying it is sensitive; U14 said no retention
+  period is set and treated the company's own managers as third parties. No deterministic
+  check catches these. They need a prompt change and a new live run, measured on fresh
+  questions.
+- **Search still misses some everyday questions.** U16 (outsourced payroll) never retrieved
+  NDPA s.29 or GAID Art. 34; U17 (sharing a guest list) missed s.24 and s.25. A topic map
+  in everyday words, or a re-ranking step, is the planned fix.
+- **The claims check is strict.** A sentence saying the law does not require something is
+  removed unless a cited passage says so itself, so a true sentence ("no fixed number of
+  days is set" for access requests) can be removed. That is the safer error in a compliance
+  tool.
 
 ## Registration and tier classification (Milestone 5)
 

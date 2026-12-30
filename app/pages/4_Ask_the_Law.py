@@ -77,6 +77,12 @@ def show_answer(answer: AskAnswer) -> None:
             f"Figures check: {count} statement{'s were' if count > 1 else ' was'} removed because "
             "its figures were not in the law it cited."
         )
+    if answer.removed_claims:
+        count = len(answer.removed_claims)
+        st.caption(
+            f"Claims check: {count} statement{'s were' if count > 1 else ' was'} removed because "
+            "it said the law does not require something, and the passages it cited do not say so."
+        )
     if answer.redaction.changed:
         st.caption(answer.redaction.summary())
     if answer.flagged:
