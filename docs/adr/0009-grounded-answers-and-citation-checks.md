@@ -69,3 +69,31 @@ corpus answers a question.
   the golden set's out-of-scope probes with the real providers.
 - Because retrieval keeps one passage per provision, the model may not see all of a long
   provision. The validator never presents an unseen sub-provision as checked.
+
+## Update (30 December 2026): fixes from the first full live run
+
+The first complete live run (58 questions) found three failures the checks above let
+through or caused:
+
+- **Citations in other forms.** Eight of ten withheld answers cited in round brackets or
+  in the sentence ("(NDPA s.34)", "GAID Art.27 lists"), which the check did not read, so
+  good answers were withheld and plain-text references were shown unchecked. Both forms
+  are now put in square brackets first (`core/citations/forms.py`) and checked like any
+  other. A plain-text reference that fails the check is replaced by "a provision Olùṣọ́
+  could not check", so the sentence still reads.
+- **Claims that the law does not require something.** U06 told a microfinance bank the
+  law does not require a licensed DPCO to file its audit return; GAID Art. 10(14) does.
+  The model had seen only part of Art. 10. A passage can show what the law requires, not
+  that nothing else does, so such a sentence is now kept only if a passage it cites says
+  so itself ("need not", "exempt", "does not apply"); otherwise it is removed and listed
+  under the answer (`core/citations/negatives.py`). Uncited ones are always removed. This
+  can remove a true sentence; that is the safer error.
+- **Provisions the law leaves unclear.** An answer citing GAID Sch. 7 para. 4 (small
+  traders and artisans, which para. 1 can contradict) or GAID Sch. 10 (the reversed EHL
+  fee band) now carries that provision's caution (`core/knowledge/ask_cautions.yaml`),
+  sending the reader to the NDPC or a DPCO, as the registration rules already do.
+
+None of these changes the prompts or the search, so the saved live replies are checked
+again without new model calls. Wrong reasoning that no deterministic check can catch
+(U12, U13, U14) and search misses (U16, U17) need a prompt and search change and a new
+live run; they are recorded in docs/evaluation.md as known weaknesses.

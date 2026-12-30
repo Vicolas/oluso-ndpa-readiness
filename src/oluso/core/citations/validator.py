@@ -29,11 +29,12 @@ from typing import Literal
 
 from pydantic import BaseModel, ConfigDict
 
+from oluso.core.citations.forms import INLINE_MARK, UNCHECKED
 from oluso.core.citations.refs import InvalidReferenceError, LegalRef, parse_ref
 from oluso.core.citations.resolve import CorpusIndex, full_paths
 from oluso.core.models import Chunk
 
-_BRACKET = re.compile(r"\s?\[((?:NDPA|GAID)\b[^\[\]]{0,80})\]", re.IGNORECASE)
+_BRACKET = re.compile(r"\s?\[(\u2063?(?:NDPA|GAID)\b[^\[\]]{0,80})\]", re.IGNORECASE)
 
 
 class CitationCheck(BaseModel):
@@ -191,7 +192,9 @@ def validate_citations(
 
     def rewrite(match: re.Match[str]) -> str:
         kept: list[str] = []
-        for written in _pieces(match.group(1)):
+        group = match.group(1)
+        inline = group.startswith(INLINE_MARK)  # named in the sentence, not cited
+        for written in _pieces(group.lstrip(INLINE_MARK)):
             try:
                 ref = parse_ref(written)
             except InvalidReferenceError:
@@ -207,7 +210,10 @@ def validate_citations(
             checks.append(check)
             if check.ref is not None and str(check.ref) not in kept:
                 kept.append(str(check.ref))
-        return f" [{'; '.join(kept)}]" if kept else ""
+        if kept:
+            return f" [{'; '.join(kept)}]"
+        # A provision named in the sentence leaves words behind, so the sentence reads.
+        return f" {UNCHECKED}" if inline else ""
 
     cleaned = _BRACKET.sub(rewrite, text)
     # Tidy the gap a removed citation leaves before punctuation: "data , and" -> "data, and".

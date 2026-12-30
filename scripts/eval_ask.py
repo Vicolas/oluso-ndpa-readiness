@@ -56,6 +56,7 @@ def run(service: AskService, qid: str, question: str) -> dict:
         "citations": answer.citations,
         "flagged": [c.model_dump() for c in answer.flagged],
         "removed_statements": answer.removed_statements,
+        "removed_claims": answer.removed_claims,
         "caution": answer.caution is not None,
         "search_queries": answer.search_queries,
         "retrieved": [s.ref for s in answer.sources],
@@ -94,6 +95,9 @@ def main() -> None:
         "answers_with_a_citation_adjusted_or_removed": share(answered, lambda r: r["flagged"]),
         "answers_with_a_statement_removed_by_the_figures_check": share(
             answered, lambda r: r["removed_statements"]
+        ),
+        "answers_with_a_claim_removed_by_the_claims_check": share(
+            answered, lambda r: r.get("removed_claims")
         ),
         "answers_with_a_caution": share(answered, lambda r: r["caution"]),
         "errors": sum(1 for r in out_of_scope + in_scope if r["status"] == "error"),
@@ -152,8 +156,9 @@ def main() -> None:
             f"{pct(summary['answers_with_a_citation_adjusted_or_removed'])} |",
             f"| Answers where the figures check removed a statement | "
             f"{pct(summary['answers_with_a_statement_removed_by_the_figures_check'])} |",
-            f"| Answers carrying the part-of-the-law caution | "
-            f"{pct(summary['answers_with_a_caution'])} |",
+            f"| Answers where the claims check removed a statement | "
+            f"{pct(summary['answers_with_a_claim_removed_by_the_claims_check'])} |",
+            f"| Answers carrying a caution | {pct(summary['answers_with_a_caution'])} |",
             f"| Provider errors | {summary['errors']} |",
             "",
             f"**Questions the owner wrote after the Milestone 3 fixes** ({fresh['questions']}: "
