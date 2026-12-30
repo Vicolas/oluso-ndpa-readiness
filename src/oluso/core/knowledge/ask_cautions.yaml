@@ -1,0 +1,22 @@
+# Cautions Ask the Law adds when an answer cites a provision whose text is unclear or
+# points two ways (docs/regulatory-notes.md, "How M4 handles unclear text"). Olùṣọ́ does
+# not resolve these: it says so and sends the reader to the NDPC or a licensed DPCO.
+#
+# `provision` is a whole-provision reference; an answer citing it or any of its
+# sub-provisions gets the caution. `why` names the section of docs/regulatory-notes.md
+# that records the problem.
+cautions:
+  - provision: GAID Sch. 7 para. 4
+    why: Owner's rule on para. 4 against para. 1 (the U09 rule)
+    text: >-
+      GAID Sch. 7 para. 4 says some traders and artisans are not of major importance, but
+      para. 1 can designate the same business (more than 200 data subjects in six months,
+      commercial ICT services, or a listed sector such as e-commerce or health), and the
+      GAID does not say which applies. Whether such a business must register needs
+      professional confirmation: ask the NDPC or a licensed DPCO.
+  - provision: GAID Sch. 10
+    why: REF-CAR-FEE-EHL-B, the reversed EHL band
+    text: >-
+      In GAID Sch. 10 the EHL filing-fee band for 2,500 to 9,999 data subjects is printed
+      reversed ("5,000-2,500") in the official text, so that fee is unclear. Confirm it with
+      the NDPC or your DPCO before you pay.

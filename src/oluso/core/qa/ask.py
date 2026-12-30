@@ -18,9 +18,14 @@ Brief Module C and Section 4.3. The steps, in order:
    (``core/citations/support.py``): a sentence whose numbers are not in the law it
    cites is removed. An answer with no verified citation left is withheld:
    Olùṣọ́ never shows an uncited answer.
-6. **Flag claims of silence.** "The law does not specify..." from a model that saw
+   Citations written in round brackets or named in the sentence are put in square
+   brackets first (``core/citations/forms.py``), so they are checked too.
+6. **Remove unsupported "you don't need to" claims** (``core/citations/negatives.py``):
+   a passage can show what the law requires, not that nothing else does.
+7. **Flag claims of silence.** "The law does not specify..." from a model that saw
    only some passages is the other way an answer misleads, so such answers carry
-   a caution.
+   a caution. An answer citing a provision whose text is unclear (``ask_cautions.yaml``)
+   carries that provision's caution.
 
 Everything here is pure: the retriever and the router arrive as arguments, so
 tests run with fakes and no network.
@@ -34,6 +39,8 @@ from enum import StrEnum
 
 from pydantic import BaseModel, ConfigDict, Field
 
+from oluso.core.citations.forms import bracket_citations
+from oluso.core.citations.negatives import check_negative_claims
 from oluso.core.citations.resolve import CorpusIndex
 from oluso.core.citations.support import check_figures
 from oluso.core.citations.typography import plain
@@ -43,6 +50,7 @@ from oluso.core.llm.errors import ProviderError
 from oluso.core.llm.router import ProviderRouter
 from oluso.core.models import Chunk, Message
 from oluso.core.privacy.redaction import Redaction, redact
+from oluso.core.qa.cautions import cautions_for
 from oluso.core.retrieval.fusion import reciprocal_rank_fusion
 from oluso.core.retrieval.models import unit_label
 from oluso.core.retrieval.query_refs import refs_in_query
@@ -123,6 +131,7 @@ class AskAnswer(BaseModel):
     redaction: Redaction
     search_queries: list[str] = Field(default_factory=list)  # from the rewrite step
     removed_statements: list[str] = Field(default_factory=list)  # failed the figures check
+    removed_claims: list[str] = Field(default_factory=list)  # unsupported "need not" claims
     caution: str | None = None
     # "How this was produced" (brief Section 4.3). None when no model was called.
     provider: str | None = None
@@ -183,10 +192,15 @@ class AskTheLaw:
             return self._reply(
                 asked, AskStatus.NOT_IN_CORPUS, NOT_IN_CORPUS, redaction, chunks, **produced
             )
-        checked = validate_citations(plain(draft.answer), chunks, self.corpus)
+        checked = validate_citations(bracket_citations(plain(draft.answer)), chunks, self.corpus)
         figures = check_figures(checked.text, chunks, self.corpus)
-        remaining = list(dict.fromkeys(refs_in_brackets(figures.text)))
-        notes = {"flagged": list(checked.flagged), "removed_statements": list(figures.removed)}
+        negatives = check_negative_claims(figures.text, chunks)
+        remaining = list(dict.fromkeys(refs_in_brackets(negatives.text)))
+        notes = {
+            "flagged": list(checked.flagged),
+            "removed_statements": list(figures.removed),
+            "removed_claims": list(negatives.removed),
+        }
         if not remaining:
             return self._reply(
                 asked, AskStatus.UNVERIFIED, UNVERIFIED, redaction, chunks, **notes, **produced
@@ -194,11 +208,11 @@ class AskTheLaw:
         return self._reply(
             asked,
             AskStatus.ANSWERED,
-            figures.text,
+            negatives.text,
             redaction,
             chunks,
             citations=remaining,
-            caution=CAUTION_SILENCE if _SILENCE.search(figures.text) else None,
+            caution=_caution(negatives.text, remaining),
             **notes,
             **produced,
         )
@@ -260,6 +274,7 @@ class AskTheLaw:
         citations: list[str] | None = None,
         flagged: list[CitationCheck] | None = None,
         removed_statements: list[str] | None = None,
+        removed_claims: list[str] | None = None,
         caution: str | None = None,
         **produced,
     ) -> AskAnswer:
@@ -285,9 +300,15 @@ class AskTheLaw:
             redaction=redaction,
             prompt_version=self.prompt_version,
             removed_statements=removed_statements or [],
+            removed_claims=removed_claims or [],
             caution=caution,
             **produced,
         )
+
+
+def _caution(text: str, citations: list[str]) -> str | None:
+    found = ([CAUTION_SILENCE] if _SILENCE.search(text) else []) + cautions_for(citations)
+    return "\n\n".join(found) or None
 
 
 def _user_message(question: str, chunks: Sequence[Chunk]) -> str:
