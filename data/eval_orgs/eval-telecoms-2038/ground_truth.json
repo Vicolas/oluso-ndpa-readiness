@@ -1,0 +1,37 @@
+{
+  "organisation_id": "eval-telecoms-2038",
+  "disclaimer": "Fictional organisation for demonstration and evaluation. All names, places and data are invented; any resemblance to a real organisation is coincidental.",
+  "expected": {
+    "act_applies": "yes",
+    "major_importance": "yes",
+    "registration": "yes",
+    "tier": "UHL",
+    "registration_fee_naira": 250000,
+    "deciding_refs": [
+      "REF-UHL-LIST-AND-FEE",
+      "REF-UHL-VOLUME"
+    ],
+    "why": "Telecommunication companies are listed UHL (GAID Sch. 7 para. 3(1)(a)), with over 5,000 data subjects (para. 3(1)(b))."
+  },
+  "gaps": [
+    "OBL-CONSENT-001",
+    "OBL-LAWFUL-001",
+    "OBL-ROPA-001"
+  ],
+  "met": [
+    "OBL-BREACH-001",
+    "OBL-COOKIES-001",
+    "OBL-DPIA-001",
+    "OBL-NOTICE-001",
+    "OBL-POLICY-001",
+    "OBL-PRINCIPLES-001",
+    "OBL-PROCESSORS-001",
+    "OBL-RETENTION-001",
+    "OBL-RIGHTS-001",
+    "OBL-SECURITY-001",
+    "OBL-SECURITY-002",
+    "OBL-SOFTWARE-001",
+    "OBL-TRAINING-001",
+    "OBL-TRANSFER-001"
+  ]
+}

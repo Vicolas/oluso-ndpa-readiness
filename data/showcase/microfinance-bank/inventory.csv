@@ -1,0 +1,6 @@
+system,people,categories,sensitive,approx_people,stored_in,retention,shared_with
+Core banking system,customers,Identity details and BVN; Contact details; Account and transaction history,no,3200,Nigeria,Not defined,Core banking software hosting
+Mobile banking app,customers,Contact details; Account and transaction history,no,3200,Nigeria,Not defined,SMS alerts
+Loan origination spreadsheet,customers,Identity details and BVN; Loan applications and guarantor details,no,3200,Nigeria,Not defined,No one
+CCTV at branches,customers,CCTV footage,no,3200,Nigeria,Not defined,No one
+HR and payroll files,staff,"Staff records, bank details and payroll",no,62,Nigeria,Not defined,No one

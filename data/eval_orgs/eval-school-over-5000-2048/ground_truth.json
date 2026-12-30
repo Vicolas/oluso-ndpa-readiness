@@ -1,0 +1,36 @@
+{
+  "organisation_id": "eval-school-over-5000-2048",
+  "disclaimer": "Fictional organisation for demonstration and evaluation. All names, places and data are invented; any resemblance to a real organisation is coincidental.",
+  "expected": {
+    "act_applies": "yes",
+    "major_importance": "yes",
+    "registration": "yes",
+    "tier": null,
+    "registration_fee_naira": null,
+    "deciding_refs": [
+      "REF-OHL-LIST-AND-FEE",
+      "REF-UHL-VOLUME"
+    ],
+    "why": "Schools are listed OHL (GAID Sch. 7 para. 3(1)(e)), but over 5,000 data subjects puts any organisation not on the UHL list in UHL (para. 3(1)(b)). The GAID places it in both, so the class needs confirmation; it must register either way."
+  },
+  "gaps": [
+    "OBL-COOKIES-001",
+    "OBL-LAWFUL-001",
+    "OBL-NOTICE-001",
+    "OBL-PRINCIPLES-001",
+    "OBL-PROCESSORS-001",
+    "OBL-SENSITIVE-001"
+  ],
+  "met": [
+    "OBL-BREACH-001",
+    "OBL-CHILDREN-001",
+    "OBL-CONSENT-001",
+    "OBL-POLICY-001",
+    "OBL-RETENTION-001",
+    "OBL-RIGHTS-001",
+    "OBL-ROPA-001",
+    "OBL-SECURITY-001",
+    "OBL-SECURITY-002",
+    "OBL-TRAINING-001"
+  ]
+}

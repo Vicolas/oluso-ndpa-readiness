@@ -1,0 +1,31 @@
+{
+  "organisation_id": "eval-mortgage-bank-2030",
+  "disclaimer": "Fictional organisation for demonstration and evaluation. All names, places and data are invented; any resemblance to a real organisation is coincidental.",
+  "expected": {
+    "act_applies": "yes",
+    "major_importance": "yes",
+    "registration": "yes",
+    "tier": "EHL",
+    "registration_fee_naira": 100000,
+    "deciding_refs": [
+      "REF-EHL-LIST-AND-FEE",
+      "REF-EHL-VOLUME"
+    ],
+    "why": "Mortgage banks are listed EHL (GAID Sch. 7 para. 3(1)(c)), with numbers in the EHL band (para. 3(1)(d))."
+  },
+  "gaps": [
+    "OBL-SECURITY-001",
+    "OBL-SECURITY-002",
+    "OBL-TRAINING-001"
+  ],
+  "met": [
+    "OBL-BREACH-001",
+    "OBL-LAWFUL-001",
+    "OBL-NOTICE-001",
+    "OBL-POLICY-001",
+    "OBL-PRINCIPLES-001",
+    "OBL-RETENTION-001",
+    "OBL-RIGHTS-001",
+    "OBL-ROPA-001"
+  ]
+}

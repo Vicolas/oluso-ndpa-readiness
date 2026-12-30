@@ -1,0 +1,278 @@
+{
+  "id": "eval-insurer-2031",
+  "name": "Gbenoro Insurance",
+  "disclaimer": "Fictional organisation for demonstration and evaluation. All names, places and data are invented; any resemblance to a real organisation is coincidental.",
+  "city": "Enugu",
+  "state": "Enugu",
+  "description": "An insurer selling motor, health and life policies through agents and online.",
+  "sector_label": "Insurance",
+  "staff_count": 490,
+  "registration": {
+    "household_only": false,
+    "keeps_filing_system": true,
+    "data_subjects_6_months": 30519,
+    "commercial_ict_services": false,
+    "sectors": [
+      "insurance"
+    ],
+    "listed_types": [
+      "insurance_company"
+    ],
+    "factors": [],
+    "is_trader": false,
+    "is_artisan": false,
+    "staff_count": 490,
+    "routine_contact_files_only": null,
+    "transmits_data_as_trade_object": null,
+    "social_media_community": false,
+    "exempt_class": null,
+    "processors_engaged_12_months": null,
+    "tenant_id": null
+  },
+  "practices": {
+    "has_website": true,
+    "uses_cookies": true,
+    "relies_on_consent": true,
+    "collects_directly": true,
+    "high_risk_processing": true,
+    "deploys_tracking_software": false,
+    "uses_processors": true,
+    "transfers_abroad": false,
+    "processes_children_data": false,
+    "processes_sensitive_data": true
+  },
+  "systems": [
+    {
+      "name": "Policy administration system",
+      "people": "policyholders",
+      "holds": [
+        "Identity details",
+        "Policy details"
+      ],
+      "shared_with": []
+    },
+    {
+      "name": "Claims portal",
+      "people": "policyholders",
+      "holds": [
+        "Identity details",
+        "Claims and medical reports"
+      ],
+      "shared_with": []
+    },
+    {
+      "name": "HR and payroll files",
+      "people": "staff",
+      "holds": [
+        "Staff records, bank details and payroll"
+      ],
+      "shared_with": []
+    }
+  ],
+  "data_categories": [
+    {
+      "name": "Identity details",
+      "sensitive": false
+    },
+    {
+      "name": "Policy details",
+      "sensitive": false
+    },
+    {
+      "name": "Claims and medical reports",
+      "sensitive": true
+    },
+    {
+      "name": "Staff records, bank details and payroll",
+      "sensitive": false
+    }
+  ],
+  "vendors": [
+    {
+      "service": "Claims assessment",
+      "country": "Nigeria",
+      "system": "Claims portal",
+      "has_agreement": false
+    }
+  ],
+  "transfers": [],
+  "evidence": {
+    "OBL-LAWFUL-001": [
+      {
+        "question": "Has the organisation recorded which lawful basis it relies on for each purpose?",
+        "answer": "yes",
+        "note": ""
+      },
+      {
+        "question": "Can it explain why that basis fits each purpose?",
+        "answer": "yes",
+        "note": ""
+      }
+    ],
+    "OBL-PRINCIPLES-001": [
+      {
+        "question": "Is personal data collected for stated purposes and limited to what those purposes need?",
+        "answer": "yes",
+        "note": ""
+      },
+      {
+        "question": "Is there a regular review of data that is no longer needed?",
+        "answer": "yes",
+        "note": ""
+      }
+    ],
+    "OBL-CONSENT-001": [
+      {
+        "question": "Are consents recorded with what was agreed and when?",
+        "answer": "yes",
+        "note": ""
+      },
+      {
+        "question": "Can people withdraw consent as easily as they gave it?",
+        "answer": "yes",
+        "note": ""
+      }
+    ],
+    "OBL-NOTICE-001": [
+      {
+        "question": "Are people given the information the NDPA lists before their data is collected?",
+        "answer": "yes",
+        "note": ""
+      },
+      {
+        "question": "Does the notice name the lawful basis and the purposes?",
+        "answer": "yes",
+        "note": ""
+      }
+    ],
+    "OBL-POLICY-001": [
+      {
+        "question": "Is a privacy policy published on the organisation's platforms?",
+        "answer": "yes",
+        "note": ""
+      },
+      {
+        "question": "Has it been reviewed against the NDPA?",
+        "answer": "yes",
+        "note": ""
+      }
+    ],
+    "OBL-COOKIES-001": [
+      {
+        "question": "Does the home page show a cookie notice with a real choice to accept or decline?",
+        "answer": "yes",
+        "note": ""
+      },
+      {
+        "question": "Are non-essential cookies set only after acceptance?",
+        "answer": "yes",
+        "note": ""
+      }
+    ],
+    "OBL-RIGHTS-001": [
+      {
+        "question": "Is there a way for people to ask what data the organisation holds about them?",
+        "answer": "yes",
+        "note": ""
+      },
+      {
+        "question": "Are requests logged and answered without unreasonable delay?",
+        "answer": "yes",
+        "note": ""
+      }
+    ],
+    "OBL-ROPA-001": [
+      {
+        "question": "Is there a record of what personal data is processed, why, where it is kept and who receives it?",
+        "answer": "no",
+        "note": "Not in place."
+      }
+    ],
+    "OBL-DPIA-001": [
+      {
+        "question": "Has a data privacy impact assessment been done for each high-risk activity?",
+        "answer": "no",
+        "note": "Not in place."
+      },
+      {
+        "question": "Were its actions completed before the processing started?",
+        "answer": "no",
+        "note": "Not in place."
+      }
+    ],
+    "OBL-SECURITY-001": [
+      {
+        "question": "Are access controls, backups and encryption in place for personal data?",
+        "answer": "yes",
+        "note": ""
+      },
+      {
+        "question": "Are staff duties around personal data defined?",
+        "answer": "no",
+        "note": "Not in place."
+      }
+    ],
+    "OBL-SECURITY-002": [
+      {
+        "question": "Is there a schedule for checking and maintaining security systems?",
+        "answer": "yes",
+        "note": ""
+      }
+    ],
+    "OBL-BREACH-001": [
+      {
+        "question": "Is there a written breach response plan naming who decides and who notifies?",
+        "answer": "yes",
+        "note": ""
+      },
+      {
+        "question": "Could the Commission be notified within 72 hours of becoming aware of a breach?",
+        "answer": "yes",
+        "note": ""
+      }
+    ],
+    "OBL-PROCESSORS-001": [
+      {
+        "question": "Is there a data processing agreement with each processor (for example payroll or cloud providers)?",
+        "answer": "yes",
+        "note": ""
+      },
+      {
+        "question": "Are processors checked for the protections the NDPA requires?",
+        "answer": "no",
+        "note": "Not in place."
+      }
+    ],
+    "OBL-RETENTION-001": [
+      {
+        "question": "Is there a retention schedule saying how long each kind of data is kept?",
+        "answer": "yes",
+        "note": ""
+      },
+      {
+        "question": "Is data deleted or anonymised when the period ends?",
+        "answer": "no",
+        "note": "Not in place."
+      }
+    ],
+    "OBL-TRAINING-001": [
+      {
+        "question": "Is there a training schedule on data privacy for staff?",
+        "answer": "yes",
+        "note": ""
+      },
+      {
+        "question": "Is attendance recorded?",
+        "answer": "yes",
+        "note": ""
+      }
+    ],
+    "OBL-SENSITIVE-001": [
+      {
+        "question": "Is a listed ground recorded for each kind of sensitive personal data (health, religion and so on)?",
+        "answer": "yes",
+        "note": ""
+      }
+    ]
+  }
+}

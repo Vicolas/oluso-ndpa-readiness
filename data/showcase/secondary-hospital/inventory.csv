@@ -1,0 +1,6 @@
+system,people,categories,sensitive,approx_people,stored_in,retention,shared_with
+Electronic medical records,patients,Identity and contact details; Medical records and test results; Next of kin,yes,3800,Nigeria,Not defined,Electronic medical records hosting
+Laboratory system,patients,Identity and contact details; Medical records and test results,yes,3800,Nigeria,Not defined,No one
+Billing and HMO claims,patients,Identity and contact details; HMO and billing details,no,3800,Nigeria,Not defined,HMO claims processing
+Appointment line on WhatsApp,patients,Identity and contact details; Medical records and test results,yes,3800,United States,Not defined,WhatsApp Business messaging
+HR and payroll files,staff,"Staff records, bank details and payroll",no,140,Nigeria,Not defined,No one

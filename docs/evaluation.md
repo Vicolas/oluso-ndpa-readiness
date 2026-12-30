@@ -287,3 +287,74 @@ the checker could not read, now expanded.
   the model did not see is never cited as checked: it is cut back to the whole provision.
 - **Free-tier models change.** Model IDs come from environment variables, and results always
   record the provider, model and prompt version that produced them.
+
+## Registration and tier classification (Milestone 5)
+
+**Question:** given an organisation's facts, does Olùṣọ́ reach the registration result
+the GAID gives, and does it cite the provisions that decide it?
+
+### Method
+
+- **Thirty-three fictional organisations** ([ADR 0011](adr/0011-synthetic-organisations.md)):
+  the four showcase organisations the brief names, and one evaluation organisation for each
+  of 29 archetypes. They cover every class by list and by numbers, the four-factor route,
+  each designation trigger in GAID Sch. 7 para. 1, organisations that are not of major
+  importance, the household exemption, the registration-exempt classes, and every case
+  where the text points two ways (a listed type whose numbers give another class, exactly
+  1,000 or 5,000, a listed type whose number is not known, a small trader or artisan under
+  para. 4(b)).
+- **Expected results come from the law.** Each archetype states its expected result with a
+  sentence citing the provisions, written from the text before Olùṣọ́ was run on it.
+  The generator only varies what cannot change the result (name, city, numbers inside one
+  band, which gaps are planted).
+- **Scored:** each decision (does the NDPA apply, major importance, must register, class,
+  fee where registration is certain), whether the deciding provisions were cited, and a
+  confusion matrix of classes. "Needs professional confirmation" counts as right only where
+  the expected result is the same.
+- Rules only: no model is involved, so the result is exact and runs in CI
+  (`tests/test_classification_eval.py`).
+
+### Results
+
+<!-- BEGIN GENERATED: classification (make eval-classification) -->
+
+- Run 2026-12-30; 33 fictional organisations (4 showcase, 29 evaluation), corpus `NDPA-2023 / GAID-2025`. No model is involved: the classifier is rules only.
+- Expected results are written from the GAID for each archetype (`src/oluso/synthetic/archetypes.yaml`), never copied from Olùṣọ́'s output.
+
+| Check | Result |
+|---|---|
+| Every decision right and deciding provisions cited | 100% |
+| Does the NDPA apply | 100% |
+| Of major importance | 100% |
+| Must register | 100% |
+| Class (UHL, EHL, OHL or none) | 100% |
+| Registration fee | 100% |
+| Deciding provisions cited | 100% |
+
+**Class** (rows: expected from the law; columns: Olùṣọ́)
+
+| Expected \ Olùṣọ́ | UHL | EHL | OHL | no class |
+|---|---|---|---|---|
+| UHL | 5 | 0 | 0 | 0 |
+| EHL | 0 | 7 | 0 | 0 |
+| OHL | 0 | 0 | 10 | 0 |
+| no class | 0 | 0 | 0 | 11 |
+
+**Must register** (rows: expected from the law; columns: Olùṣọ́)
+
+| Expected \ Olùṣọ́ | yes | no | needs professional confirmation |
+|---|---|---|---|
+| yes | 27 | 0 | 0 |
+| no | 0 | 4 | 0 |
+| needs professional confirmation | 0 | 0 | 2 |
+
+<!-- END GENERATED: classification -->
+
+### Known weaknesses
+
+- **The expected results and the rules were written by the same builder**, from the same
+  reading of the GAID. A shared misreading would pass. The owner's review of the register
+  entries, and the Mac checks of each rule, are the guard; a DPCO's review of the expected
+  results would be a stronger one.
+- **One organisation per archetype.** The set shows each rule works, not how often real
+  organisations fall into each case.

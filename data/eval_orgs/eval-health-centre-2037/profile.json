@@ -1,0 +1,235 @@
+{
+  "id": "eval-health-centre-2037",
+  "name": "Ubakiri Primary Health Centre",
+  "disclaimer": "Fictional organisation for demonstration and evaluation. All names, places and data are invented; any resemblance to a real organisation is coincidental.",
+  "city": "Ilorin",
+  "state": "Kwara",
+  "description": "A primary health centre running clinics, antenatal care and immunisation.",
+  "sector_label": "Primary health care",
+  "staff_count": 13,
+  "registration": {
+    "household_only": false,
+    "keeps_filing_system": true,
+    "data_subjects_6_months": 868,
+    "commercial_ict_services": false,
+    "sectors": [
+      "health"
+    ],
+    "listed_types": [
+      "primary_health_centre"
+    ],
+    "factors": [],
+    "is_trader": false,
+    "is_artisan": false,
+    "staff_count": 13,
+    "routine_contact_files_only": null,
+    "transmits_data_as_trade_object": null,
+    "social_media_community": false,
+    "exempt_class": null,
+    "processors_engaged_12_months": null,
+    "tenant_id": null
+  },
+  "practices": {
+    "has_website": false,
+    "uses_cookies": false,
+    "relies_on_consent": false,
+    "collects_directly": true,
+    "high_risk_processing": false,
+    "deploys_tracking_software": false,
+    "uses_processors": false,
+    "transfers_abroad": false,
+    "processes_children_data": true,
+    "processes_sensitive_data": true
+  },
+  "systems": [
+    {
+      "name": "Patient cards",
+      "people": "patients",
+      "holds": [
+        "Patient details",
+        "Treatment notes"
+      ],
+      "shared_with": []
+    },
+    {
+      "name": "Immunisation register",
+      "people": "patients",
+      "holds": [
+        "Patient details",
+        "Immunisation records"
+      ],
+      "shared_with": []
+    },
+    {
+      "name": "HR and payroll files",
+      "people": "staff",
+      "holds": [
+        "Staff records, bank details and payroll"
+      ],
+      "shared_with": []
+    }
+  ],
+  "data_categories": [
+    {
+      "name": "Patient details",
+      "sensitive": false
+    },
+    {
+      "name": "Treatment notes",
+      "sensitive": true
+    },
+    {
+      "name": "Immunisation records",
+      "sensitive": true
+    },
+    {
+      "name": "Staff records, bank details and payroll",
+      "sensitive": false
+    }
+  ],
+  "vendors": [],
+  "transfers": [],
+  "evidence": {
+    "OBL-LAWFUL-001": [
+      {
+        "question": "Has the organisation recorded which lawful basis it relies on for each purpose?",
+        "answer": "yes",
+        "note": ""
+      },
+      {
+        "question": "Can it explain why that basis fits each purpose?",
+        "answer": "yes",
+        "note": ""
+      }
+    ],
+    "OBL-PRINCIPLES-001": [
+      {
+        "question": "Is personal data collected for stated purposes and limited to what those purposes need?",
+        "answer": "yes",
+        "note": ""
+      },
+      {
+        "question": "Is there a regular review of data that is no longer needed?",
+        "answer": "yes",
+        "note": ""
+      }
+    ],
+    "OBL-NOTICE-001": [
+      {
+        "question": "Are people given the information the NDPA lists before their data is collected?",
+        "answer": "no",
+        "note": "Not in place."
+      },
+      {
+        "question": "Does the notice name the lawful basis and the purposes?",
+        "answer": "no",
+        "note": "Not in place."
+      }
+    ],
+    "OBL-POLICY-001": [
+      {
+        "question": "Is a privacy policy published on the organisation's platforms?",
+        "answer": "yes",
+        "note": ""
+      },
+      {
+        "question": "Has it been reviewed against the NDPA?",
+        "answer": "yes",
+        "note": ""
+      }
+    ],
+    "OBL-RIGHTS-001": [
+      {
+        "question": "Is there a way for people to ask what data the organisation holds about them?",
+        "answer": "yes",
+        "note": ""
+      },
+      {
+        "question": "Are requests logged and answered without unreasonable delay?",
+        "answer": "no",
+        "note": "Not in place."
+      }
+    ],
+    "OBL-ROPA-001": [
+      {
+        "question": "Is there a record of what personal data is processed, why, where it is kept and who receives it?",
+        "answer": "yes",
+        "note": ""
+      }
+    ],
+    "OBL-SECURITY-001": [
+      {
+        "question": "Are access controls, backups and encryption in place for personal data?",
+        "answer": "yes",
+        "note": ""
+      },
+      {
+        "question": "Are staff duties around personal data defined?",
+        "answer": "yes",
+        "note": ""
+      }
+    ],
+    "OBL-SECURITY-002": [
+      {
+        "question": "Is there a schedule for checking and maintaining security systems?",
+        "answer": "no",
+        "note": "Not in place."
+      }
+    ],
+    "OBL-BREACH-001": [
+      {
+        "question": "Is there a written breach response plan naming who decides and who notifies?",
+        "answer": "yes",
+        "note": ""
+      },
+      {
+        "question": "Could the Commission be notified within 72 hours of becoming aware of a breach?",
+        "answer": "yes",
+        "note": ""
+      }
+    ],
+    "OBL-RETENTION-001": [
+      {
+        "question": "Is there a retention schedule saying how long each kind of data is kept?",
+        "answer": "yes",
+        "note": ""
+      },
+      {
+        "question": "Is data deleted or anonymised when the period ends?",
+        "answer": "yes",
+        "note": ""
+      }
+    ],
+    "OBL-TRAINING-001": [
+      {
+        "question": "Is there a training schedule on data privacy for staff?",
+        "answer": "yes",
+        "note": ""
+      },
+      {
+        "question": "Is attendance recorded?",
+        "answer": "yes",
+        "note": ""
+      }
+    ],
+    "OBL-CHILDREN-001": [
+      {
+        "question": "Is a parent's or guardian's consent obtained where children's data relies on consent?",
+        "answer": "yes",
+        "note": ""
+      },
+      {
+        "question": "Is there a way to verify age?",
+        "answer": "yes",
+        "note": ""
+      }
+    ],
+    "OBL-SENSITIVE-001": [
+      {
+        "question": "Is a listed ground recorded for each kind of sensitive personal data (health, religion and so on)?",
+        "answer": "yes",
+        "note": ""
+      }
+    ]
+  }
+}

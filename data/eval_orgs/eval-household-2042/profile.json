@@ -1,0 +1,71 @@
+{
+  "id": "eval-household-2042",
+  "name": "Jolabu Household",
+  "disclaimer": "Fictional organisation for demonstration and evaluation. All names, places and data are invented; any resemblance to a real organisation is coincidental.",
+  "city": "Uyo",
+  "state": "Akwa Ibom",
+  "description": "A family keeping contacts and photographs for its own personal use.",
+  "sector_label": "Personal or household use",
+  "staff_count": 0,
+  "registration": {
+    "household_only": true,
+    "keeps_filing_system": false,
+    "data_subjects_6_months": 58,
+    "commercial_ict_services": false,
+    "sectors": [],
+    "listed_types": [],
+    "factors": [],
+    "is_trader": false,
+    "is_artisan": false,
+    "staff_count": 0,
+    "routine_contact_files_only": null,
+    "transmits_data_as_trade_object": null,
+    "social_media_community": false,
+    "exempt_class": null,
+    "processors_engaged_12_months": null,
+    "tenant_id": null
+  },
+  "practices": {
+    "has_website": false,
+    "uses_cookies": false,
+    "relies_on_consent": false,
+    "collects_directly": false,
+    "high_risk_processing": false,
+    "deploys_tracking_software": false,
+    "uses_processors": false,
+    "transfers_abroad": false,
+    "processes_children_data": false,
+    "processes_sensitive_data": false
+  },
+  "systems": [
+    {
+      "name": "Phone contacts",
+      "people": "family and friends",
+      "holds": [
+        "Family contacts"
+      ],
+      "shared_with": []
+    },
+    {
+      "name": "Family photo album",
+      "people": "family and friends",
+      "holds": [
+        "Photographs"
+      ],
+      "shared_with": []
+    }
+  ],
+  "data_categories": [
+    {
+      "name": "Family contacts",
+      "sensitive": false
+    },
+    {
+      "name": "Photographs",
+      "sensitive": false
+    }
+  ],
+  "vendors": [],
+  "transfers": [],
+  "evidence": {}
+}

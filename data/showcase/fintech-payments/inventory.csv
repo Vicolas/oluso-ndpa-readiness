@@ -1,0 +1,6 @@
+system,people,categories,sensitive,approx_people,stored_in,retention,shared_with
+Payments platform,app users and merchants,Identity details and BVN; Card and transaction data,no,48000,Ireland,"Six years, then deleted",Cloud hosting; Identity verification
+Mobile app,app users and merchants,Contact details; Device and location data,no,48000,Nigeria,"Six years, then deleted",No one
+Customer support desk,app users and merchants,Contact details; Support conversations,no,48000,United States,"Six years, then deleted",Customer support software
+Cloud data warehouse,app users and merchants,Card and transaction data; Device and location data,no,48000,Ireland,"Six years, then deleted",Data warehouse hosting
+HR and payroll files,staff,"Staff records, bank details and payroll",no,48,Nigeria,"Six years, then deleted",No one

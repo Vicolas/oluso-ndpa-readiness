@@ -1,0 +1,36 @@
+{
+  "organisation_id": "microfinance-bank",
+  "disclaimer": "Fictional organisation for demonstration and evaluation. All names, places and data are invented; any resemblance to a real organisation is coincidental.",
+  "expected": {
+    "act_applies": "yes",
+    "major_importance": "yes",
+    "registration": "yes",
+    "tier": "EHL",
+    "registration_fee_naira": 100000,
+    "deciding_refs": [
+      "REF-REG-LISTED-SECTORS",
+      "REF-EHL-LIST-AND-FEE",
+      "REF-EHL-VOLUME"
+    ],
+    "why": "Microfinance banks are listed EHL in GAID Sch. 7 para. 3(1)(c), and 3,200 data subjects in six months is also in the EHL band of para. 3(1)(d), so the two agree. The financial sector is designated by para. 1(1)(c)."
+  },
+  "gaps": [
+    "OBL-BREACH-001",
+    "OBL-PROCESSORS-001",
+    "OBL-RETENTION-001",
+    "OBL-ROPA-001"
+  ],
+  "met": [
+    "OBL-CONSENT-001",
+    "OBL-COOKIES-001",
+    "OBL-DPIA-001",
+    "OBL-LAWFUL-001",
+    "OBL-NOTICE-001",
+    "OBL-POLICY-001",
+    "OBL-PRINCIPLES-001",
+    "OBL-RIGHTS-001",
+    "OBL-SECURITY-001",
+    "OBL-SECURITY-002",
+    "OBL-TRAINING-001"
+  ]
+}

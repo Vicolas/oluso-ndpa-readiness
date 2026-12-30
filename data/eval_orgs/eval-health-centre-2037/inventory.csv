@@ -1,0 +1,4 @@
+system,people,categories,sensitive,approx_people,stored_in,retention,shared_with
+Patient cards,patients,Patient details; Treatment notes,yes,868,Nigeria,"Six years, then deleted",No one
+Immunisation register,patients,Patient details; Immunisation records,yes,868,Nigeria,"Six years, then deleted",No one
+HR and payroll files,staff,"Staff records, bank details and payroll",no,13,Nigeria,"Six years, then deleted",No one

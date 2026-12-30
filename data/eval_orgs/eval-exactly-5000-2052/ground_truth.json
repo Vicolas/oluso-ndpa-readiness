@@ -1,0 +1,31 @@
+{
+  "organisation_id": "eval-exactly-5000-2052",
+  "disclaimer": "Fictional organisation for demonstration and evaluation. All names, places and data are invented; any resemblance to a real organisation is coincidental.",
+  "expected": {
+    "act_applies": "yes",
+    "major_importance": "yes",
+    "registration": "yes",
+    "tier": null,
+    "registration_fee_naira": null,
+    "deciding_refs": [
+      "REF-EHL-VOLUME",
+      "REF-UHL-VOLUME"
+    ],
+    "why": "Over 200 data subjects designates it (GAID Sch. 7 para. 1(1)(a)), but exactly 5,000 is in neither the EHL band (\"less than 5,000\", para. 3(1)(d)) nor the UHL band (\"over 5,000\", para. 3(1)(b)). The class needs confirmation."
+  },
+  "gaps": [
+    "OBL-BREACH-001",
+    "OBL-LAWFUL-001",
+    "OBL-POLICY-001",
+    "OBL-RETENTION-001",
+    "OBL-SECURITY-002",
+    "OBL-TRAINING-001"
+  ],
+  "met": [
+    "OBL-NOTICE-001",
+    "OBL-PRINCIPLES-001",
+    "OBL-RIGHTS-001",
+    "OBL-ROPA-001",
+    "OBL-SECURITY-001"
+  ]
+}

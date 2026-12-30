@@ -1,0 +1,899 @@
+{
+  "meta": {
+    "date": "2026-12-30",
+    "corpus_version": "NDPA-2023 / GAID-2025",
+    "showcase": 4,
+    "eval": 29
+  },
+  "summary": {
+    "organisations": 33,
+    "accuracy": {
+      "act_applies": 1.0,
+      "major_importance": 1.0,
+      "registration": 1.0,
+      "tier": 1.0,
+      "registration_fee": 1.0
+    },
+    "all_correct": 1.0,
+    "deciding_refs_cited": 1.0,
+    "tier_confusion": {
+      "labels": [
+        "UHL",
+        "EHL",
+        "OHL",
+        "no class"
+      ],
+      "rows": [
+        [
+          5,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          7,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          10,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          11
+        ]
+      ]
+    },
+    "registration_confusion": {
+      "labels": [
+        "yes",
+        "no",
+        "needs professional confirmation"
+      ],
+      "rows": [
+        [
+          27,
+          0,
+          0
+        ],
+        [
+          0,
+          4,
+          0
+        ],
+        [
+          0,
+          0,
+          2
+        ]
+      ]
+    },
+    "results": [
+      {
+        "id": "fintech-payments",
+        "name": "Tobalu Pay",
+        "expected": {
+          "registration": "yes",
+          "tier": "UHL",
+          "fee": 250000
+        },
+        "got": {
+          "registration": "yes",
+          "tier": "UHL",
+          "fee": 250000
+        },
+        "matches": {
+          "act_applies": true,
+          "major_importance": true,
+          "registration": true,
+          "tier": true,
+          "registration_fee": true
+        },
+        "all_correct": true,
+        "deciding_refs_missing": [],
+        "needs_confirmation": []
+      },
+      {
+        "id": "microfinance-bank",
+        "name": "Ìrètí Microfinance Bank",
+        "expected": {
+          "registration": "yes",
+          "tier": "EHL",
+          "fee": 100000
+        },
+        "got": {
+          "registration": "yes",
+          "tier": "EHL",
+          "fee": 100000
+        },
+        "matches": {
+          "act_applies": true,
+          "major_importance": true,
+          "registration": true,
+          "tier": true,
+          "registration_fee": true
+        },
+        "all_correct": true,
+        "deciding_refs_missing": [],
+        "needs_confirmation": []
+      },
+      {
+        "id": "secondary-hospital",
+        "name": "Ọ̀nà Specialist Hospital",
+        "expected": {
+          "registration": "yes",
+          "tier": "EHL",
+          "fee": 100000
+        },
+        "got": {
+          "registration": "yes",
+          "tier": "EHL",
+          "fee": 100000
+        },
+        "matches": {
+          "act_applies": true,
+          "major_importance": true,
+          "registration": true,
+          "tier": true,
+          "registration_fee": true
+        },
+        "all_correct": true,
+        "deciding_refs_missing": [],
+        "needs_confirmation": []
+      },
+      {
+        "id": "secondary-school",
+        "name": "Harmattan College",
+        "expected": {
+          "registration": "yes",
+          "tier": "OHL",
+          "fee": 10000
+        },
+        "got": {
+          "registration": "yes",
+          "tier": "OHL",
+          "fee": 10000
+        },
+        "matches": {
+          "act_applies": true,
+          "major_importance": true,
+          "registration": true,
+          "tier": true,
+          "registration_fee": true
+        },
+        "all_correct": true,
+        "deciding_refs_missing": [],
+        "needs_confirmation": []
+      },
+      {
+        "id": "eval-artisan-2047",
+        "name": "Tamuze Tailoring",
+        "expected": {
+          "registration": "needs professional confirmation",
+          "tier": "OHL",
+          "fee": null
+        },
+        "got": {
+          "registration": "needs professional confirmation",
+          "tier": "OHL",
+          "fee": null
+        },
+        "matches": {
+          "act_applies": true,
+          "major_importance": true,
+          "registration": true,
+          "tier": true,
+          "registration_fee": true
+        },
+        "all_correct": true,
+        "deciding_refs_missing": [],
+        "needs_confirmation": [
+          "trigger-vs-exception",
+          "renews-registration"
+        ]
+      },
+      {
+        "id": "eval-commercial-bank-2029",
+        "name": "Rinzuma Bank",
+        "expected": {
+          "registration": "yes",
+          "tier": "UHL",
+          "fee": 250000
+        },
+        "got": {
+          "registration": "yes",
+          "tier": "UHL",
+          "fee": 250000
+        },
+        "matches": {
+          "act_applies": true,
+          "major_importance": true,
+          "registration": true,
+          "tier": true,
+          "registration_fee": true
+        },
+        "all_correct": true,
+        "deciding_refs_missing": [],
+        "needs_confirmation": []
+      },
+      {
+        "id": "eval-community-association-2054",
+        "name": "Chikalo Community Development Association",
+        "expected": {
+          "registration": "no",
+          "tier": "OHL",
+          "fee": null
+        },
+        "got": {
+          "registration": "no",
+          "tier": "OHL",
+          "fee": null
+        },
+        "matches": {
+          "act_applies": true,
+          "major_importance": true,
+          "registration": true,
+          "tier": true,
+          "registration_fee": true
+        },
+        "all_correct": true,
+        "deciding_refs_missing": [],
+        "needs_confirmation": [
+          "renews-registration"
+        ]
+      },
+      {
+        "id": "eval-device-repair-2046",
+        "name": "Ofemba Phone and Laptop Clinic",
+        "expected": {
+          "registration": "yes",
+          "tier": "no class",
+          "fee": null
+        },
+        "got": {
+          "registration": "yes",
+          "tier": "no class",
+          "fee": null
+        },
+        "matches": {
+          "act_applies": true,
+          "major_importance": true,
+          "registration": true,
+          "tier": true,
+          "registration_fee": true
+        },
+        "all_correct": true,
+        "deciding_refs_missing": [],
+        "needs_confirmation": [
+          "factors-short"
+        ]
+      },
+      {
+        "id": "eval-ecommerce-platform-2044",
+        "name": "Vemora Market (platform)",
+        "expected": {
+          "registration": "yes",
+          "tier": "no class",
+          "fee": null
+        },
+        "got": {
+          "registration": "yes",
+          "tier": "no class",
+          "fee": null
+        },
+        "matches": {
+          "act_applies": true,
+          "major_importance": true,
+          "registration": true,
+          "tier": true,
+          "registration_fee": true
+        },
+        "all_correct": true,
+        "deciding_refs_missing": [],
+        "needs_confirmation": [
+          "factors-short"
+        ]
+      },
+      {
+        "id": "eval-ecommerce-small-trader-2043",
+        "name": "Ikwesu Stores (online)",
+        "expected": {
+          "registration": "needs professional confirmation",
+          "tier": "no class",
+          "fee": null
+        },
+        "got": {
+          "registration": "needs professional confirmation",
+          "tier": "no class",
+          "fee": null
+        },
+        "matches": {
+          "act_applies": true,
+          "major_importance": true,
+          "registration": true,
+          "tier": true,
+          "registration_fee": true
+        },
+        "all_correct": true,
+        "deciding_refs_missing": [],
+        "needs_confirmation": [
+          "trigger-vs-exception",
+          "factors-short"
+        ]
+      },
+      {
+        "id": "eval-exactly-1000-2051",
+        "name": "Kemuro Cleaning Services",
+        "expected": {
+          "registration": "yes",
+          "tier": "no class",
+          "fee": null
+        },
+        "got": {
+          "registration": "yes",
+          "tier": "no class",
+          "fee": null
+        },
+        "matches": {
+          "act_applies": true,
+          "major_importance": true,
+          "registration": true,
+          "tier": true,
+          "registration_fee": true
+        },
+        "all_correct": true,
+        "deciding_refs_missing": [],
+        "needs_confirmation": [
+          "volume-boundary"
+        ]
+      },
+      {
+        "id": "eval-exactly-5000-2052",
+        "name": "Wazilo Waste Services",
+        "expected": {
+          "registration": "yes",
+          "tier": "no class",
+          "fee": null
+        },
+        "got": {
+          "registration": "yes",
+          "tier": "no class",
+          "fee": null
+        },
+        "matches": {
+          "act_applies": true,
+          "major_importance": true,
+          "registration": true,
+          "tier": true,
+          "registration_fee": true
+        },
+        "all_correct": true,
+        "deciding_refs_missing": [],
+        "needs_confirmation": [
+          "volume-boundary"
+        ]
+      },
+      {
+        "id": "eval-faith-based-2053",
+        "name": "Akoreti Church (faith-based)",
+        "expected": {
+          "registration": "no",
+          "tier": "EHL",
+          "fee": null
+        },
+        "got": {
+          "registration": "no",
+          "tier": "EHL",
+          "fee": null
+        },
+        "matches": {
+          "act_applies": true,
+          "major_importance": true,
+          "registration": true,
+          "tier": true,
+          "registration_fee": true
+        },
+        "all_correct": true,
+        "deciding_refs_missing": [],
+        "needs_confirmation": [
+          "files-car",
+          "exempt-car-unclear"
+        ]
+      },
+      {
+        "id": "eval-government-agency-2050",
+        "name": "Morudi State Agency",
+        "expected": {
+          "registration": "yes",
+          "tier": "no class",
+          "fee": null
+        },
+        "got": {
+          "registration": "yes",
+          "tier": "no class",
+          "fee": null
+        },
+        "matches": {
+          "act_applies": true,
+          "major_importance": true,
+          "registration": true,
+          "tier": true,
+          "registration_fee": true
+        },
+        "all_correct": true,
+        "deciding_refs_missing": [],
+        "needs_confirmation": [
+          "volume-differs-from-list"
+        ]
+      },
+      {
+        "id": "eval-health-centre-2037",
+        "name": "Ubakiri Primary Health Centre",
+        "expected": {
+          "registration": "yes",
+          "tier": "OHL",
+          "fee": 10000
+        },
+        "got": {
+          "registration": "yes",
+          "tier": "OHL",
+          "fee": 10000
+        },
+        "matches": {
+          "act_applies": true,
+          "major_importance": true,
+          "registration": true,
+          "tier": true,
+          "registration_fee": true
+        },
+        "all_correct": true,
+        "deciding_refs_missing": [],
+        "needs_confirmation": []
+      },
+      {
+        "id": "eval-health-software-2045",
+        "name": "Lodiwa Health Systems",
+        "expected": {
+          "registration": "yes",
+          "tier": "OHL",
+          "fee": 10000
+        },
+        "got": {
+          "registration": "yes",
+          "tier": "OHL",
+          "fee": 10000
+        },
+        "matches": {
+          "act_applies": true,
+          "major_importance": true,
+          "registration": true,
+          "tier": true,
+          "registration_fee": true
+        },
+        "all_correct": true,
+        "deciding_refs_missing": [],
+        "needs_confirmation": []
+      },
+      {
+        "id": "eval-household-2042",
+        "name": "Jolabu Household",
+        "expected": {
+          "registration": "no",
+          "tier": "no class",
+          "fee": null
+        },
+        "got": {
+          "registration": "no",
+          "tier": "no class",
+          "fee": null
+        },
+        "matches": {
+          "act_applies": true,
+          "major_importance": true,
+          "registration": true,
+          "tier": true,
+          "registration_fee": true
+        },
+        "all_correct": true,
+        "deciding_refs_missing": [],
+        "needs_confirmation": []
+      },
+      {
+        "id": "eval-insurer-2031",
+        "name": "Gbenoro Insurance",
+        "expected": {
+          "registration": "yes",
+          "tier": "UHL",
+          "fee": 250000
+        },
+        "got": {
+          "registration": "yes",
+          "tier": "UHL",
+          "fee": 250000
+        },
+        "matches": {
+          "act_applies": true,
+          "major_importance": true,
+          "registration": true,
+          "tier": true,
+          "registration_fee": true
+        },
+        "all_correct": true,
+        "deciding_refs_missing": [],
+        "needs_confirmation": []
+      },
+      {
+        "id": "eval-large-retailer-2040",
+        "name": "Pelumo Supermarkets",
+        "expected": {
+          "registration": "yes",
+          "tier": "UHL",
+          "fee": 250000
+        },
+        "got": {
+          "registration": "yes",
+          "tier": "UHL",
+          "fee": 250000
+        },
+        "matches": {
+          "act_applies": true,
+          "major_importance": true,
+          "registration": true,
+          "tier": true,
+          "registration_fee": true
+        },
+        "all_correct": true,
+        "deciding_refs_missing": [],
+        "needs_confirmation": []
+      },
+      {
+        "id": "eval-logistics-2039",
+        "name": "Benuza Logistics",
+        "expected": {
+          "registration": "yes",
+          "tier": "EHL",
+          "fee": 100000
+        },
+        "got": {
+          "registration": "yes",
+          "tier": "EHL",
+          "fee": 100000
+        },
+        "matches": {
+          "act_applies": true,
+          "major_importance": true,
+          "registration": true,
+          "tier": true,
+          "registration_fee": true
+        },
+        "all_correct": true,
+        "deciding_refs_missing": [],
+        "needs_confirmation": []
+      },
+      {
+        "id": "eval-medical-lab-2036",
+        "name": "Sakodi Diagnostic Laboratory",
+        "expected": {
+          "registration": "yes",
+          "tier": "OHL",
+          "fee": 10000
+        },
+        "got": {
+          "registration": "yes",
+          "tier": "OHL",
+          "fee": 10000
+        },
+        "matches": {
+          "act_applies": true,
+          "major_importance": true,
+          "registration": true,
+          "tier": true,
+          "registration_fee": true
+        },
+        "all_correct": true,
+        "deciding_refs_missing": [],
+        "needs_confirmation": []
+      },
+      {
+        "id": "eval-microfinance-2027",
+        "name": "Hadimu Microfinance Bank",
+        "expected": {
+          "registration": "yes",
+          "tier": "EHL",
+          "fee": 100000
+        },
+        "got": {
+          "registration": "yes",
+          "tier": "EHL",
+          "fee": 100000
+        },
+        "matches": {
+          "act_applies": true,
+          "major_importance": true,
+          "registration": true,
+          "tier": true,
+          "registration_fee": true
+        },
+        "all_correct": true,
+        "deciding_refs_missing": [],
+        "needs_confirmation": []
+      },
+      {
+        "id": "eval-microfinance-number-unknown-2028",
+        "name": "Faroji Microfinance Bank",
+        "expected": {
+          "registration": "yes",
+          "tier": "no class",
+          "fee": null
+        },
+        "got": {
+          "registration": "yes",
+          "tier": "no class",
+          "fee": null
+        },
+        "matches": {
+          "act_applies": true,
+          "major_importance": true,
+          "registration": true,
+          "tier": true,
+          "registration_fee": true
+        },
+        "all_correct": true,
+        "deciding_refs_missing": [],
+        "needs_confirmation": [
+          "count-unknown-with-list"
+        ]
+      },
+      {
+        "id": "eval-mortgage-bank-2030",
+        "name": "Yenkoro Mortgage Bank",
+        "expected": {
+          "registration": "yes",
+          "tier": "EHL",
+          "fee": 100000
+        },
+        "got": {
+          "registration": "yes",
+          "tier": "EHL",
+          "fee": 100000
+        },
+        "matches": {
+          "act_applies": true,
+          "major_importance": true,
+          "registration": true,
+          "tier": true,
+          "registration_fee": true
+        },
+        "all_correct": true,
+        "deciding_refs_missing": [],
+        "needs_confirmation": []
+      },
+      {
+        "id": "eval-primary-school-2033",
+        "name": "Ilasuwa Nursery and Primary School",
+        "expected": {
+          "registration": "yes",
+          "tier": "OHL",
+          "fee": 10000
+        },
+        "got": {
+          "registration": "yes",
+          "tier": "OHL",
+          "fee": 10000
+        },
+        "matches": {
+          "act_applies": true,
+          "major_importance": true,
+          "registration": true,
+          "tier": true,
+          "registration_fee": true
+        },
+        "all_correct": true,
+        "deciding_refs_missing": [],
+        "needs_confirmation": []
+      },
+      {
+        "id": "eval-school-over-5000-2048",
+        "name": "Fotiza Schools (group)",
+        "expected": {
+          "registration": "yes",
+          "tier": "no class",
+          "fee": null
+        },
+        "got": {
+          "registration": "yes",
+          "tier": "no class",
+          "fee": null
+        },
+        "matches": {
+          "act_applies": true,
+          "major_importance": true,
+          "registration": true,
+          "tier": true,
+          "registration_fee": true
+        },
+        "all_correct": true,
+        "deciding_refs_missing": [],
+        "needs_confirmation": [
+          "volume-differs-from-list"
+        ]
+      },
+      {
+        "id": "eval-small-consultancy-2041",
+        "name": "Bisoro Consulting",
+        "expected": {
+          "registration": "no",
+          "tier": "no class",
+          "fee": null
+        },
+        "got": {
+          "registration": "no",
+          "tier": "no class",
+          "fee": null
+        },
+        "matches": {
+          "act_applies": true,
+          "major_importance": true,
+          "registration": true,
+          "tier": true,
+          "registration_fee": true
+        },
+        "all_correct": true,
+        "deciding_refs_missing": [],
+        "needs_confirmation": []
+      },
+      {
+        "id": "eval-small-fintech-2049",
+        "name": "Ekunda Pay (early-stage)",
+        "expected": {
+          "registration": "yes",
+          "tier": "no class",
+          "fee": null
+        },
+        "got": {
+          "registration": "yes",
+          "tier": "no class",
+          "fee": null
+        },
+        "matches": {
+          "act_applies": true,
+          "major_importance": true,
+          "registration": true,
+          "tier": true,
+          "registration_fee": true
+        },
+        "all_correct": true,
+        "deciding_refs_missing": [],
+        "needs_confirmation": [
+          "volume-differs-from-list"
+        ]
+      },
+      {
+        "id": "eval-small-hotel-2035",
+        "name": "Efunlo Hotel and Suites",
+        "expected": {
+          "registration": "yes",
+          "tier": "OHL",
+          "fee": 10000
+        },
+        "got": {
+          "registration": "yes",
+          "tier": "OHL",
+          "fee": 10000
+        },
+        "matches": {
+          "act_applies": true,
+          "major_importance": true,
+          "registration": true,
+          "tier": true,
+          "registration_fee": true
+        },
+        "all_correct": true,
+        "deciding_refs_missing": [],
+        "needs_confirmation": []
+      },
+      {
+        "id": "eval-telecoms-2038",
+        "name": "Madoki Telecom",
+        "expected": {
+          "registration": "yes",
+          "tier": "UHL",
+          "fee": 250000
+        },
+        "got": {
+          "registration": "yes",
+          "tier": "UHL",
+          "fee": 250000
+        },
+        "matches": {
+          "act_applies": true,
+          "major_importance": true,
+          "registration": true,
+          "tier": true,
+          "registration_fee": true
+        },
+        "all_correct": true,
+        "deciding_refs_missing": [],
+        "needs_confirmation": []
+      },
+      {
+        "id": "eval-trader-large-staff-2055",
+        "name": "Obiravo Building Materials",
+        "expected": {
+          "registration": "yes",
+          "tier": "OHL",
+          "fee": 10000
+        },
+        "got": {
+          "registration": "yes",
+          "tier": "OHL",
+          "fee": 10000
+        },
+        "matches": {
+          "act_applies": true,
+          "major_importance": true,
+          "registration": true,
+          "tier": true,
+          "registration_fee": true
+        },
+        "all_correct": true,
+        "deciding_refs_missing": [],
+        "needs_confirmation": []
+      },
+      {
+        "id": "eval-training-provider-2034",
+        "name": "Kirodu Training Academy",
+        "expected": {
+          "registration": "yes",
+          "tier": "OHL",
+          "fee": 10000
+        },
+        "got": {
+          "registration": "yes",
+          "tier": "OHL",
+          "fee": 10000
+        },
+        "matches": {
+          "act_applies": true,
+          "major_importance": true,
+          "registration": true,
+          "tier": true,
+          "registration_fee": true
+        },
+        "all_correct": true,
+        "deciding_refs_missing": [],
+        "needs_confirmation": []
+      },
+      {
+        "id": "eval-university-2032",
+        "name": "Nkaleso University",
+        "expected": {
+          "registration": "yes",
+          "tier": "EHL",
+          "fee": 100000
+        },
+        "got": {
+          "registration": "yes",
+          "tier": "EHL",
+          "fee": 100000
+        },
+        "matches": {
+          "act_applies": true,
+          "major_importance": true,
+          "registration": true,
+          "tier": true,
+          "registration_fee": true
+        },
+        "all_correct": true,
+        "deciding_refs_missing": [],
+        "needs_confirmation": []
+      }
+    ]
+  }
+}

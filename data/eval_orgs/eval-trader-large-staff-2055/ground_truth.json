@@ -1,0 +1,31 @@
+{
+  "organisation_id": "eval-trader-large-staff-2055",
+  "disclaimer": "Fictional organisation for demonstration and evaluation. All names, places and data are invented; any resemblance to a real organisation is coincidental.",
+  "expected": {
+    "act_applies": "yes",
+    "major_importance": "yes",
+    "registration": "yes",
+    "tier": "OHL",
+    "registration_fee_naira": 10000,
+    "deciding_refs": [
+      "REF-REG-200-IN-SIX-MONTHS",
+      "REF-OHL-VOLUME"
+    ],
+    "why": "A trader with 15 or more staff that passes customer data to others for their own business, so para. 4 does not exclude it; over 200 data subjects designates it (GAID Sch. 7 para. 1(1)(a)) and its numbers are in the OHL band (para. 3(1)(f))."
+  },
+  "gaps": [
+    "OBL-BREACH-001",
+    "OBL-NOTICE-001",
+    "OBL-PRINCIPLES-001",
+    "OBL-SECURITY-001",
+    "OBL-SECURITY-002",
+    "OBL-TRAINING-001"
+  ],
+  "met": [
+    "OBL-LAWFUL-001",
+    "OBL-POLICY-001",
+    "OBL-RETENTION-001",
+    "OBL-RIGHTS-001",
+    "OBL-ROPA-001"
+  ]
+}
