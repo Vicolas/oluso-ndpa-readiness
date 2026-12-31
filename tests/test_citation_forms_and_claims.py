@@ -163,3 +163,41 @@ def test_ask_the_law_end_to_end_with_the_u09_draft() -> None:
     assert "ignored" not in answer.answer and "not subject to" not in answer.answer
     assert len(answer.removed_claims) == 2
     assert answer.caution and "professional confirmation" in answer.caution
+
+
+# Second live run (31 December 2026): two correct sentences about cookies were removed.
+
+
+def test_the_laws_own_does_not_need_wording_supports_a_claim() -> None:
+    # G17. GAID Art. 19(5): necessary cookies "does not need the ticking of a box".
+    text = (
+        "Article 19 sets out the rules for cookies [GAID Art. 19]. The article defines "
+        "necessary cookies and states that these do not require a tick-box."
+    )
+    checked = check_negative_claims(text, passages("gaid-art-19-01"))
+    assert checked.removed == ()
+
+
+def test_a_sentence_referring_back_is_judged_on_the_sentence_befores_citations() -> None:
+    # The same back-reference to a provision that says nothing of the kind is removed.
+    text = (
+        "Section 40 covers breaches [NDPA s.40]. The section states that small "
+        "businesses do not require a breach log."
+    )
+    checked = check_negative_claims(text, passages("ndpa-s-40-01"))
+    assert len(checked.removed) == 1
+
+
+def test_an_uncited_claim_that_does_not_refer_back_is_still_removed() -> None:
+    text = "Section 40 covers breaches [NDPA s.40]. Small firms do not require a breach log."
+    assert len(check_negative_claims(text, passages("ndpa-s-40-01")).removed) == 1
+
+
+def test_where_it_can_be_ignored_is_a_rule_not_a_claim() -> None:
+    # G18. GAID Art. 7(l): the notice must not be placed where it can be ignored.
+    text = (
+        "A banner must be shown [GAID Art. 19(4)]. [GAID Art. 7(l)] further requires "
+        "that a cookie notice not be positioned where it can be ignored."
+    )
+    assert check_negative_claims(text, passages("gaid-art-19-01")).removed == ()
+    assert len(check_negative_claims("Late filing can be ignored [GAID Art. 10].", ()).removed)

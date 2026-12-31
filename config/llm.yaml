@@ -26,9 +26,15 @@ ask_the_law:
   # law's own words, then search issue by issue. Costs one extra model call per question.
   rewrite_queries: true
   # Passages shown to the model for each question (one per provision). Was 6: too few for
-  # questions that raise two or three issues (first full live run; ADR 0014). Ten passages with
+  # questions that raise two or three issues (first full live run; ADR 0014).
+  # Hosted models only: see pilot_retrieval_k. Ten passages with
   # a question and a 2,048-token answer fit the 8,192-token local model in Pilot Mode.
   retrieval_k: 10
+  # Pilot Mode's local model has an 8,192-token window. Ten passages ran to 20,600
+  # characters for the longest question (U05), which with the instructions and a
+  # 2,048-token answer fills it before any earlier conversation, and Ollama cuts extra
+  # text silently. Six passages used about 3,000 tokens in the 29 December local run.
+  pilot_retrieval_k: 6
   # Results read from each search before the shortlist is chosen.
   search_depth: 20
   # Earlier exchanges kept in session memory for follow-up questions.

@@ -43,9 +43,16 @@ the current index. Share of answer-key provisions among the passages shown:
 | Method | Provisions shown | Questions with every key provision shown |
 |---|---|---|
 | Before: everything fused, 6 passages | 66/94 (70%) | 28/47 |
+| Everything fused, 10 passages | 76/94 (81%) | 34/47 |
 | Now: one vote per issue, 10 passages | 76/94 (81%) | 34/47 |
 | One vote per issue, 12 passages | 77/94 (82%) | 34/47 |
 | Lists taken in turns, 10 passages | 72/94 (77%) | 30/47 |
+
+**The whole gain comes from showing ten passages.** The saved queries are a flat list,
+so in the replay each query stands for an issue, and one vote per issue then picks the
+same passages, in the same order, as fusing everything (checked on the owner's Mac for
+all 47 questions). The replay says nothing for or against one vote per issue; only a
+live run with search prompt version 3, which groups queries by issue, can.
 
 Of the questions whose answers missed the law, U14 and U16 now have every key provision
 in the passages, and U03 gains GAID Art. 11. Still missing: GAID Sch. 7 para. 1 (U02),
@@ -70,5 +77,12 @@ Answer key: provisional (not yet human-reviewed for the G questions).
 - The replay uses held-out test questions and the owner's questions, the only ones the
   live run asked. The method choice (fusion over turns) was made on these; the number of
   passages (10) was decided before the replay. A fresh live run is the real test.
+- An example in search prompt version 3 ("whether something is allowed and how long
+  records may be kept") is close to U11 and U14, and its line on registration fits U02
+  and U03. Gains on those four questions overstate how well the prompt generalises.
+- **Pilot Mode keeps 6 passages** (`pilot_retrieval_k`). Ten passages ran to 20,600
+  characters for the longest question (U05); with the instructions and a 2,048-token
+  answer that fills the local model's 8,192-token window, and Ollama cuts extra text
+  silently.
 - More passages give the model more to read, and more chances to quote the wrong one.
   The citation, figures and claims checks still apply to every sentence.

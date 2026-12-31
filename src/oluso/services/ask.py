@@ -114,7 +114,7 @@ class AskService:
             prompt=load_prompt(PROMPT),
             prompt_version=prompt_version(PROMPT),
             search_prompt=load_prompt(SEARCH_PROMPT) if self.config.rewrite_queries else None,
-            k=self.config.retrieval_k,
+            k=self._passages(),
             search_depth=self.config.search_depth,
             history_turns=self.config.history_turns,
         )
@@ -147,6 +147,12 @@ class AskService:
             len(answer.flagged),
         )
         return AskOutcome(answer=answer, questions_left=left)
+
+    def _passages(self) -> int:
+        """Fewer passages for the local model, whose context window is small."""
+        if self.settings.oluso_mode is Mode.PILOT:
+            return self.config.pilot_retrieval_k
+        return self.config.retrieval_k
 
     def _unavailable_message(self, own_key: OwnKey | None) -> str:
         if self.settings.oluso_mode is Mode.PILOT:

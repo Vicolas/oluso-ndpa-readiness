@@ -14,7 +14,8 @@ Compared:
   and dropped: it did worse than fusion at the same number of passages.
 
 The saved queries came from search prompt version 2, which did not group them by
-issue, so this measures how passages are chosen, not the new search prompt.
+issue, so each query stands for an issue: "now" and "fused" then pick the same
+passages, and the gain shown is the number of passages, not the new search prompt.
 
 Run with ``python scripts/replay_search.py``. Results carry the golden set's label.
 """
@@ -86,6 +87,7 @@ def turns(budget: int) -> Callable:
 
 METHODS: dict[str, Callable] = {
     "before (6)": fused(6),
+    "fused, 10": fused(10),
     "now (10)": issues(10),
     "now, 12": issues(12),
     "turns, 10": turns(10),

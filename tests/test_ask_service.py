@@ -127,3 +127,9 @@ def test_logs_record_events_never_the_question(caplog) -> None:
     logged = "\n".join(r.getMessage() for r in caplog.records)
     assert "ask_the_law: answered" in logged and "no provider answered" in logged
     assert "Ada" not in logged and "register" not in logged
+
+
+def test_pilot_mode_shows_the_local_model_fewer_passages() -> None:
+    # Ten passages can fill the local model's 8,192-token window (config/llm.yaml).
+    assert service(mode=Mode.PILOT)._passages() == 6
+    assert service(mode=Mode.DEMO)._passages() == 10
