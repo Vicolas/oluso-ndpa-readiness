@@ -201,7 +201,8 @@ class RetryConfig(_Strict):
 
 class AskTheLawConfig(_Strict):
     rewrite_queries: bool
-    retrieval_k: int = Field(ge=1, le=10)
+    retrieval_k: int = Field(ge=1, le=12)
+    search_depth: int = Field(default=20, ge=1, le=50)
     history_turns: int = Field(ge=0)
     max_question_chars: int = Field(ge=50)
 

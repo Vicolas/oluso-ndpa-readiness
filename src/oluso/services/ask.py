@@ -115,6 +115,7 @@ class AskService:
             prompt_version=prompt_version(PROMPT),
             search_prompt=load_prompt(SEARCH_PROMPT) if self.config.rewrite_queries else None,
             k=self.config.retrieval_k,
+            search_depth=self.config.search_depth,
             history_turns=self.config.history_turns,
         )
         try:

@@ -22,11 +22,15 @@ retries:
   max_wait_seconds: 10
 
 ask_the_law:
-  # First ask the model for search queries in the law's own words, then search with
-  # the question and those queries together. Costs one extra model call per question.
+  # First ask the model to list each issue the question raises, with queries in the
+  # law's own words, then search issue by issue. Costs one extra model call per question.
   rewrite_queries: true
-  # Passages shown to the model for each question (one per provision).
-  retrieval_k: 6
+  # Passages shown to the model for each question (one per provision). Was 6: too few for
+  # questions that raise two or three issues (first full live run; ADR 0014). Ten passages with
+  # a question and a 2,048-token answer fit the 8,192-token local model in Pilot Mode.
+  retrieval_k: 10
+  # Results read from each search before the shortlist is chosen.
+  search_depth: 20
   # Earlier exchanges kept in session memory for follow-up questions.
   history_turns: 3
   # Longer questions are refused before anything is sent.

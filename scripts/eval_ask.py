@@ -62,6 +62,7 @@ def run(service: AskService, qid: str, question: str) -> dict:
         "removed_claims": answer.removed_claims,
         "caution": answer.caution is not None,
         "search_queries": answer.search_queries,
+        "search_issues": answer.search_issues,
         "retrieved": [s.ref for s in answer.sources],
         "provider": answer.provider,
         "model": answer.model,

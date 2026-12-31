@@ -317,6 +317,13 @@ the checker could not read, now expanded.
 - **Search still misses some everyday questions.** U16 (outsourced payroll) never retrieved
   NDPA s.29 or GAID Art. 34; U17 (sharing a guest list) missed s.24 and s.25. A topic map
   in everyday words, or a re-ranking step, is the planned fix.
+- **Too few passages for questions with several issues** (first full live run). The model
+  saw 6 passages, and the right provision was sometimes found and then pushed out. Ask the
+  Law now plans its search issue by issue and shows 10 passages (ADR 0014). Replaying that
+  night's queries offline (`make replay-search`), the share of answer-key provisions among
+  the passages shown rose from 70% to 81%; U14 and U16 now have every key provision.
+  Still missing in the replay: GAID Sch. 7 para. 1 (U02), Sch. 7 para. 3 (U03) and NDPA
+  s.30 (U13). The live run with search prompt version 3 is the real test.
 - **The claims check is strict.** A sentence saying the law does not require something is
   removed unless a cited passage says so itself, so a true sentence ("no fixed number of
   days is set" for access requests) can be removed. That is the safer error in a compliance
