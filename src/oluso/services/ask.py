@@ -17,7 +17,7 @@ from collections.abc import Callable
 from dataclasses import dataclass
 from functools import lru_cache
 
-from oluso.adapters.corpus_files import load_units
+from oluso.adapters.corpus_files import load_chunks, load_units
 from oluso.config import Mode, Settings, get_settings, load_limits, load_llm, load_sources
 from oluso.core.citations.resolve import CorpusIndex
 from oluso.core.interfaces import Retriever, SessionStore
@@ -25,6 +25,7 @@ from oluso.core.llm.errors import AllProvidersFailedError, InvalidStructuredOutp
 from oluso.core.llm.router import ProviderRouter
 from oluso.core.prompts import load_prompt, prompt_version
 from oluso.core.qa.ask import AskAnswer, AskStatus, AskTheLaw, Turn
+from oluso.core.retrieval.links import ProvisionLinks
 from oluso.services.llm import OwnKey, build_router
 
 log = logging.getLogger("oluso.ask")
@@ -47,6 +48,11 @@ class AskOutcome:
 @lru_cache
 def get_corpus_index() -> CorpusIndex:
     return CorpusIndex(load_units(load_sources().processed_path()))
+
+
+@lru_cache
+def get_provision_links() -> ProvisionLinks:
+    return ProvisionLinks(load_chunks(load_sources().processed_path()))
 
 
 def _default_retriever() -> Retriever:
@@ -114,7 +120,10 @@ class AskService:
             prompt=load_prompt(PROMPT),
             prompt_version=prompt_version(PROMPT),
             search_prompt=load_prompt(SEARCH_PROMPT) if self.config.rewrite_queries else None,
-            k=self.config.retrieval_k,
+            k=self._passages(),
+            search_depth=self.config.search_depth,
+            links=get_provision_links() if self.config.link_passages else None,
+            link_places=self.config.link_passages,
             history_turns=self.config.history_turns,
         )
         try:
@@ -146,6 +155,12 @@ class AskService:
             len(answer.flagged),
         )
         return AskOutcome(answer=answer, questions_left=left)
+
+    def _passages(self) -> int:
+        """Fewer passages for the local model, whose context window is small."""
+        if self.settings.oluso_mode is Mode.PILOT:
+            return self.config.pilot_retrieval_k
+        return self.config.retrieval_k
 
     def _unavailable_message(self, own_key: OwnKey | None) -> str:
         if self.settings.oluso_mode is Mode.PILOT:

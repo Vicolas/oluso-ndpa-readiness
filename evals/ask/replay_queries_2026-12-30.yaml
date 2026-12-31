@@ -1,0 +1,127 @@
+# Search queries the model wrote in the first full live run (30 December 2026, Groq
+# openai/gpt-oss-120b, search prompt version 2), kept so that changes to how passages are
+# chosen can be compared offline without spending free-tier quota. Queries only: no
+# answers. Used by scripts/replay_search.py. These are a flat list per question; the
+# replay treats each query as an issue of its own, the nearest match to the new plan.
+G03:
+- designation of data protection officer
+- data controller or data processor of major importance data protection officer
+G07:
+- late filing of Compliance Audit Returns consequences
+G09:
+- registration with NDPC for data controller of major importance
+G11:
+- registration fee for data controller
+G12:
+- exemption of churches and mosques from registration with the Commission
+G14:
+- ultra‑high level classification factors for sensitive personal data
+- extra‑high level classification factors for personal data processing
+- ordinary‑high level classification factors for data controller activities
+G15:
+- Foreign data controller processing Nigerian data subjects' personal data under NDPA?
+G17:
+- Article 19 General Application and Implementation Directive 2025
+G18:
+- Consent requirement for processing personal data through cookies
+- Data controller obligations for cookie consent under NDPA
+G22:
+- conditions for valid consent under the Nigeria Data Protection Act 2023
+G24:
+- child definition and processing requirements
+- consent required for processing child personal data
+G26:
+- data subject request for correction of personal data
+G27:
+- data subject access request portable format
+G29:
+- automated decision‑making data subject rights
+G30:
+- data subject access request personal data
+G32:
+- When must a data protection impact assessment be carried out?
+G36:
+- security measures required for personal data by data controller
+G38:
+- Data processing agreement between data controller and data processor for payroll
+G40:
+- administrative monetary penalty for personal data breach under NDPA
+G41:
+- maximum penalty for data controller of major importance by the Commission
+G43:
+- Data subject claim for damages following personal data breach
+- Liability of data controller for damages after personal data breach
+G46:
+- GAID requirements for automated decision‑making in AI chatbot
+- GAID obligations for record of processing activities for AI chatbot
+- GAID expectation to appoint data protection officer for AI chatbot
+G49:
+- Commission fee reduction for bankrupt data controller
+G51:
+- standard notice to data subject for grievance resolution
+G52:
+- Commission direction to data controller on personal data breach response
+G53:
+- acceptable evidence of compliance for the Commission
+G54:
+- GAID Article 33 requirement
+G56:
+- details required for registration with the Commission
+U01:
+- Does a data controller processing personal data need to register with the Commission?
+- Is registration with the Data Protection Compliance Organisation required for loyalty list processing?
+U02:
+- Is registration required for data controller processing personal data in guest house?
+- What is the registration fee for data controller under NDPA?
+U03:
+- data protection officer requirement for data controller processing personal and sensitive data
+U04:
+- transfer of personal data outside Nigeria
+- requirements for data controller to process personal data abroad
+U05:
+- notification of personal data breach to the Commission
+- timeframe for notifying data subjects after personal data breach
+U06:
+- When is the Compliance Audit Return due for data controller?
+- May a data controller submit its own Compliance Audit Return?
+U07:
+- data subject request to delete personal data
+U08:
+- Does a data controller processing personal data of members fall within NDPA?
+- Are religious organisations subject to NDPA as data controllers?
+- Requirement for record of processing activities for church membership data NDPA
+U09:
+- registration of data controller with the Commission
+U10:
+- Is a repair shop a data controller under NDPA?
+- Does processing personal data in device repair trigger data protection obligations?
+U11:
+- Obligation to inform data subjects of CCTV recording
+- Retention period for CCTV recordings personal data
+U12:
+- Consent for processing personal data for direct marketing
+- Data controller obligations when using personal data for promotional messages
+- Lawful basis for processing personal data for marketing communications
+U13:
+- 'Processing personal data via WhatsApp: consent and security requirements'
+- 'Data subject access request by spouse or relative: verification obligations'
+- Basic privacy checklist for transmitting test results electronically
+U14:
+- processing personal data in shared folder by data controller compliance
+- retention period for personal data of former employees
+U15:
+- data subject access request provision of all personal data
+- timeframe for responding to data subject access request
+U16:
+- Liability of data controller for personal data breach by data processor
+- Required record of processing activities and basic privacy checklist before sharing personal data
+U17:
+- processing personal data for sharing with data controller or processor of major importance
+- record of processing activities retention period after guest checkout
+U18:
+- share personal data with donors under consent of data subject
+- process child personal data and photographs for assistance programmes
+- obtain donor request as data controller processing record of processing activities
+U19:
+- consent requirement for processing personal data through website analytics tools
+- data controller obligations for consent under NDPA for tracking cookies

@@ -32,16 +32,18 @@ answers it?
 Golden set re-frozen 2026-12-28: wording only; questions and answer key unchanged.
 Golden set `draft-2` (2026-12-28): adds the owner's questions U11 to U19 and one out-of-scope probe (X11, her U20), written after the Milestone 3 fixes and before any of their scores; nothing else changed. They are held out, and reported separately in the Ask the Law results as the fairest test of those fixes. On search alone (no query rewriting), only one of U11 to U19 (U19, on cookies) finds a listed provision in the top five, against seven of U01 to U10, so the owner's group falls from 70% to 42% hit@5. Long, everyday questions are the weak spot; the rewriting step in Ask the Law exists for exactly this, and the next live run will show how much it recovers.
 Golden set `draft-3` (2026-12-28): records the owner's review of those ten (all confirmed). The rest of the answer key is still unreviewed, so results stay provisional.
+Golden set `draft-4` (2026-12-31): adds the owner's questions U21 to U30, written after the first full live run, reported as their own group. **The topic map ([ADR 0012](adr/0012-topic-map.md)) was written after all the owner's questions (U01 to U30) had been read**, so none of them is a blind test of it. Phrases that echoed their wording were removed after the Mac review; with them gone, search finds a listed provision for 5 of U21 to U30 (1 without the map) and 5 of U11 to U19 (1 without it). The topic map was kept on the dev questions' evidence (hit@5 83% to 93%), and the held-out test questions were not looked at while writing it.
+Golden set `draft-5` (2026-12-31): records the owner's review of U21 to U30 (all confirmed). The older G-series questions are still unreviewed, so results stay provisional.
 
 ### Results
 
 <!-- BEGIN GENERATED: retrieval (make eval) -->
 
-> **Provisional: answer key not yet human-reviewed.** The answer key (golden set version `draft-3`) is a draft, not yet human-reviewed: the project owner has still to confirm it. Treat every number below as provisional.
+> **Provisional: answer key not yet human-reviewed.** The answer key (golden set version `draft-5`) is a draft, not yet human-reviewed: the project owner has still to confirm it. Treat every number below as provisional.
 
-- Run: 2026-12-28 · corpus `NDPA-2023 / GAID-2025` (parser 1.2.0) · model `BAAI/bge-small-en-v1.5` (fastembed 0.9.1)
-- Golden set `draft-3`, SHA-256 `e393ba76c813…`: 28 test, 29 dev, 19 owner-written questions, 11 out-of-scope probes
-- Metrics at provision level: hit@5, recall@5, MRR@10. Headline configuration: **… + templates down-weighted**.
+- Run: 2026-12-31 · corpus `NDPA-2023 / GAID-2025` (parser 1.2.0) · model `BAAI/bge-small-en-v1.5` (fastembed 0.9.1)
+- Golden set `draft-5`, SHA-256 `c580f1e1812d…`: 28 test, 29 dev, 29 owner-written questions, 11 out-of-scope probes
+- Metrics at provision level: hit@5, recall@5, MRR@10. Headline configuration: **… + topic map**.
 
 #### Test (held out) (n = 28)
 
@@ -53,7 +55,8 @@ Golden set `draft-3` (2026-12-28): records the owner's review of those ten (all 
 | Hybrid (RRF) | 71% | 65% | 0.59 |
 | Hybrid + reference boost | 75% | 68% | 0.65 |
 | … + one chunk per provision | 75% | 68% | 0.65 |
-| **… + templates down-weighted** | 75% | 67% | 0.66 |
+| … + templates down-weighted | 75% | 67% | 0.66 |
+| **… + topic map** | 86% | 74% | 0.83 |
 
 #### Dev (n = 29)
 
@@ -65,19 +68,34 @@ Golden set `draft-3` (2026-12-28): records the owner's review of those ten (all 
 | Hybrid (RRF) | 79% | 63% | 0.60 |
 | Hybrid + reference boost | 83% | 66% | 0.65 |
 | … + one chunk per provision | 83% | 71% | 0.66 |
-| **… + templates down-weighted** | 83% | 73% | 0.68 |
+| … + templates down-weighted | 83% | 73% | 0.68 |
+| **… + topic map** | 93% | 85% | 0.78 |
 
-#### Owner's questions (n = 19)
+#### Owner's questions (n = 29)
 
 | Configuration | hit@5 | recall@5 | MRR@10 |
 |---|---|---|---|
-| BM25 only | 37% | 14% | 0.22 |
-| Dense only | 42% | 19% | 0.30 |
-| Dense only, no BGE query prefix | 37% | 18% | 0.33 |
-| Hybrid (RRF) | 42% | 17% | 0.23 |
-| Hybrid + reference boost | 42% | 17% | 0.23 |
-| … + one chunk per provision | 42% | 17% | 0.26 |
-| **… + templates down-weighted** | 42% | 23% | 0.33 |
+| BM25 only | 24% | 9% | 0.14 |
+| Dense only | 31% | 14% | 0.21 |
+| Dense only, no BGE query prefix | 28% | 13% | 0.23 |
+| Hybrid (RRF) | 31% | 13% | 0.17 |
+| Hybrid + reference boost | 31% | 13% | 0.17 |
+| … + one chunk per provision | 31% | 13% | 0.19 |
+| … + templates down-weighted | 31% | 16% | 0.24 |
+| **… + topic map** | 66% | 37% | 0.53 |
+
+#### Owner's questions written after the live run (U21 to U30) (n = 10)
+
+| Configuration | hit@5 | recall@5 | MRR@10 |
+|---|---|---|---|
+| BM25 only | 0% | 0% | 0.01 |
+| Dense only | 10% | 3% | 0.04 |
+| Dense only, no BGE query prefix | 10% | 3% | 0.03 |
+| Hybrid (RRF) | 10% | 3% | 0.05 |
+| Hybrid + reference boost | 10% | 3% | 0.05 |
+| … + one chunk per provision | 10% | 3% | 0.05 |
+| … + templates down-weighted | 10% | 3% | 0.06 |
+| **… + topic map** | 50% | 23% | 0.30 |
 
 #### Headline configuration by question style (test and dev)
 
@@ -85,8 +103,8 @@ Golden set `draft-3` (2026-12-28): records the owner's review of those ten (all 
 |---|---|---|
 | keyword | 6 | 100% |
 | named-ref | 4 | 100% |
-| paraphrase | 9 | 67% |
-| plain | 38 | 76% |
+| paraphrase | 9 | 89% |
+| plain | 38 | 87% |
 
 #### Questions where the headline configuration missed a labelled provision
 
@@ -95,46 +113,49 @@ Recall@5 below 100%. *Retrieved* lists the provisions of the top 5 chunks.
 | Id | Question | Labelled | Retrieved (top 5) | recall@5 |
 |---|---|---|---|---|
 | G04 | Can the person who looks after our privacy duties be an outside consultant instead of a member of staff? | NDPA s.32, GAID Art. 11 | GAID Art. 11, NDPA s.57, GAID Art. 34, GAID Art. 6, NDPA s.17 | 50% |
-| G10 | I run a small hotel with 30 rooms. Which registration tier applies to us? | GAID Sch. 7 para. 3 | GAID Sch. 10, GAID Art. 9, GAID Sch. 7 para. 6, NDPA s.44, GAID Art. 51 | 0% |
-| G13 | I'm a tailor with five staff. Am I a data controller of major importance? | GAID Sch. 7 para. 4 | NDPA s.44, GAID Art. 8, GAID Sch. 7 para. 2, GAID Art. 9, GAID Sch. 7 | 0% |
+| G10 | I run a small hotel with 30 rooms. Which registration tier applies to us? | GAID Sch. 7 para. 3 | GAID Art. 9, NDPA s.44, GAID Sch. 10, GAID Sch. 7 para. 6, GAID Art. 51 | 0% |
+| G13 | I'm a tailor with five staff. Am I a data controller of major importance? | GAID Sch. 7 para. 4 | NDPA s.44, GAID Sch. 7 para. 1, GAID Art. 8, GAID Sch. 7 para. 2, GAID Art. 9 | 0% |
 | G16 | Does the NDPA cover my personal phone contacts and family photos? | NDPA s.3, GAID Art. 6 | GAID Art. 6, NDPA s.2, NDPA s.30, NDPA s.5, NDPA s.41 | 50% |
-| G20 | Can we use customer data because it helps our business, without asking the customers first? | GAID Art. 26, NDPA s.25 | GAID Sch. 7 para. 4, GAID Sch. 8, GAID Art. 6, GAID Art. 18, GAID Art. 42 | 0% |
-| G23 | A customer wants to withdraw their consent. What must we do? | NDPA s.35, GAID Art. 17 | NDPA s.35, NDPA s.26, GAID Sch. 5, GAID Art. 41, NDPA s.31 | 50% |
-| G25 | A customer asked us to delete all their information. Do we have to? | GAID Art. 38, NDPA s.34 | GAID Art. 27, GAID Art. 19, NDPA s.46, GAID Sch. 1, GAID Art. 42 | 0% |
-| G31 | What must our privacy policy tell customers? | NDPA s.27, GAID Art. 27 | GAID Art. 7, GAID Art. 41, GAID Sch. 5, GAID Art. 27, GAID Sch. 1 | 50% |
+| G20 | Can we use customer data because it helps our business, without asking the customers first? | GAID Art. 26, NDPA s.25 | NDPA s.25, GAID Sch. 7 para. 4, GAID Sch. 8, GAID Art. 6, GAID Art. 18 | 50% |
 | G33 | DPIA template | GAID Sch. 4, GAID Art. 28 | GAID Art. 28, GAID Art. 42, GAID Art. 48, GAID Art. 13, GAID Art. 34 | 50% |
 | G34 | We want to store customer data on servers in another country. Is that allowed? | NDPA s.41, GAID Art. 45, GAID Sch. 5 | NDPA s.41, NDPA s.43, NDPA s.38, GAID Art. 49, GAID Sch. 5 | 67% |
-| G45 | How long are we allowed to keep customer records? | NDPA s.24 | NDPA s.22, GAID Art. 37, GAID Art. 38, NDPA s.64, GAID Art. 33 | 0% |
-| G09 | Who has to register with the NDPC as a data controller of major importance? | GAID Sch. 7 para. 1, GAID Art. 8, NDPA s.44 | NDPA s.44, GAID Sch. 7, GAID Art. 9, GAID Art. 8, GAID Art. 7 | 67% |
-| G11 | What registration fee does a microfinance bank pay? | GAID Sch. 7 para. 3 | GAID Sch. 7 para. 7, GAID Sch. 10, GAID Art. 10, GAID Art. 9, GAID Sch. 7 | 0% |
-| G12 | Are churches and mosques exempt from registering with the Commission? | GAID Sch. 7 para. 6 | NDPA s.56, GAID Art. 9, NDPA s.44, GAID Art. 39, NDPA s.59 | 0% |
+| G09 | Who has to register with the NDPC as a data controller of major importance? | GAID Sch. 7 para. 1, GAID Art. 8, NDPA s.44 | NDPA s.44, GAID Art. 9, GAID Sch. 7 para. 1, NDPA s.65, GAID Sch. 7 | 67% |
+| G11 | What registration fee does a microfinance bank pay? | GAID Sch. 7 para. 3 | GAID Art. 9, NDPA s.44, GAID Sch. 7 para. 7, NDPA s.45, GAID Sch. 10 | 0% |
 | G15 | Does the law apply to a foreign company selling online to customers in Nigeria? | NDPA s.2, GAID Art. 8 | NDPA s.2, NDPA s.65, GAID Art. 34, GAID Art. 1, NDPA s.41 | 50% |
-| G26 | A customer says the address we hold for them is wrong. What must we do? | GAID Art. 36, NDPA s.34 | GAID Art. 40, GAID Sch. 5, GAID Sch. 1, GAID Art. 38, GAID Sch. 9 | 0% |
-| G27 | Someone wants a copy of their data in a format they can take to another bank. | NDPA s.38, GAID Art. 37 | NDPA s.38, NDPA s.41, NDPA s.34, NDPA s.43, GAID Art. 36 | 50% |
-| G38 | We use an IT company to run our payroll. What contract do we need with them? | GAID Art. 34, NDPA s.29 | GAID Art. 21, GAID Art. 19, GAID Sch. 5, GAID Art. 8, GAID Sch. 2 | 0% |
-| G40 | What are the fines for breaking the data protection law? | NDPA s.48, NDPA s.49 | GAID Sch. 5, NDPA s.61, GAID Art. 52, GAID Art. 3, GAID Sch. 1 | 0% |
-| G43 | Can a customer sue us for damages after a data leak? | NDPA s.51, GAID Art. 47 | NDPA s.51, GAID Art. 33, NDPA s.40, GAID Art. 28, NDPA s.48 | 50% |
-| G46 | We are building an AI chatbot. What does the GAID expect of us? | GAID Art. 43, GAID Art. 44 | GAID Art. 41, GAID Art. 46, GAID Art. 18, GAID Art. 17, GAID Art. 30 | 0% |
+| G26 | A customer says the address we hold for them is wrong. What must we do? | GAID Art. 36, NDPA s.34 | GAID Art. 40, GAID Art. 7, GAID Sch. 5, GAID Sch. 1, GAID Art. 38 | 0% |
+| G27 | Someone wants a copy of their data in a format they can take to another bank. | NDPA s.38, GAID Art. 37 | NDPA s.34, NDPA s.38, NDPA s.41, NDPA s.43, GAID Art. 36 | 50% |
+| G38 | We use an IT company to run our payroll. What contract do we need with them? | GAID Art. 34, NDPA s.29 | GAID Art. 21, GAID Art. 19, GAID Sch. 5, NDPA s.25, GAID Art. 8 | 0% |
+| G40 | What are the fines for breaking the data protection law? | NDPA s.48, NDPA s.49 | GAID Sch. 5, NDPA s.48, NDPA s.61, GAID Art. 52, GAID Art. 3 | 50% |
+| G43 | Can a customer sue us for damages after a data leak? | NDPA s.51, GAID Art. 47 | NDPA s.51, NDPA s.40, GAID Art. 33, NDPA s.39, GAID Art. 28 | 50% |
+| G46 | We are building an AI chatbot. What does the GAID expect of us? | GAID Art. 43, GAID Art. 44 | GAID Art. 43, GAID Art. 41, GAID Art. 46, GAID Art. 18, GAID Art. 17 | 50% |
 | G49 | Can the NDPC reduce our fees if the company is bankrupt? | GAID Art. 51 | NDPA s.45, NDPA s.11, NDPA s.20, GAID Sch. 7 para. 7, GAID Art. 10 | 0% |
 | G51 | Standard Notice to Address Grievance SNAG | GAID Art. 40, GAID Sch. 9 | GAID Art. 40, GAID Art. 7, NDPA s.55, GAID Sch. 7, GAID Art. 39 | 50% |
 | U01 | I run a pharmacy in Ikeja and we have about 800 customers on our loyalty list, with their names and phone numbers. Do I need to register with the NDPC? | NDPA s.44, GAID Sch. 7 para. 1, GAID Sch. 7 para. 3, GAID Sch. 7 para. 4 | NDPA s.44, GAID Art. 9, GAID Sch. 2, GAID Sch. 7, GAID Art. 33 | 25% |
-| U02 | I have a small guest house in Ibadan with 12 rooms, and we photocopy every guest's ID card at check-in. Do we have to register, and how much will it cost? | GAID Sch. 7 para. 3, GAID Sch. 7 para. 1, GAID Art. 9 | GAID Sch. 7 para. 7, GAID Art. 9, GAID Art. 34, GAID Art. 39, GAID Sch. 7 para. 3 | 67% |
-| U03 | We're a private secondary school in Abuja. We keep pupils' records, their parents' phone numbers and some medical notes. Do we need to put someone in charge of data protection? | NDPA s.32, GAID Art. 11, GAID Sch. 7 para. 3 | NDPA s.31, GAID Art. 6, GAID Art. 32, GAID Sch. 2, GAID Sch. 1 | 0% |
+| U02 | I have a small guest house in Ibadan with 12 rooms, and we photocopy every guest's ID card at check-in. Do we have to register, and how much will it cost? | GAID Sch. 7 para. 3, GAID Sch. 7 para. 1, GAID Art. 9 | GAID Art. 9, NDPA s.44, GAID Sch. 7 para. 7, GAID Art. 34, GAID Art. 39 | 33% |
+| U03 | We're a private secondary school in Abuja. We keep pupils' records, their parents' phone numbers and some medical notes. Do we need to put someone in charge of data protection? | NDPA s.32, GAID Art. 11, GAID Sch. 7 para. 3 | NDPA s.31, NDPA s.30, GAID Art. 6, GAID Art. 32, GAID Sch. 2 | 0% |
 | U04 | Our fintech app has about 20,000 users, and our servers are hosted in Europe. Are we allowed to keep Nigerians' data outside the country? | NDPA s.41, NDPA s.42, NDPA s.43, GAID Art. 45, GAID Sch. 5 | NDPA s.43, NDPA s.41, GAID Art. 1, GAID Art. 45, GAID Art. 34 | 60% |
-| U05 | Someone hacked our customer email list last week. Who do we have to tell, and how quickly? | NDPA s.40, GAID Art. 33 | GAID Art. 39, GAID Art. 9, GAID Art. 31, GAID Sch. 2, GAID Sch. 9 | 0% |
 | U06 | We're a microfinance bank. When is the yearly data protection audit due, and can we submit it ourselves? | GAID Art. 10, GAID Art. 9, GAID Sch. 7 para. 3, NDPA s.33 | GAID Art. 10, NDPA s.23, GAID Art. 13, NDPA s.22, NDPA s.33 | 50% |
-| U07 | A customer emailed asking us to delete everything we have about her. Do we have to do it? | NDPA s.34, GAID Art. 38 | GAID Art. 41, GAID Art. 38, GAID Art. 40, GAID Sch. 8, GAID Art. 24 | 50% |
-| U08 | Our church in Port Harcourt keeps a database of about 1,500 members, with their birthdays and home addresses. Does this law affect us? | NDPA s.2, GAID Sch. 7 para. 6, NDPA s.30 | GAID Sch. 2, NDPA s.9, GAID Art. 1, NDPA Sch., GAID Sch. 8 | 0% |
-| U09 | My e-commerce business is small, only about 150 customers through Instagram and our website. Since we're so small, can we ignore registration? | GAID Sch. 7 para. 1, GAID Sch. 7 para. 4, GAID Sch. 7 para. 3, NDPA s.44 | GAID Art. 9, GAID Sch. 7 para. 4, GAID Art. 17, GAID Art. 19, NDPA s.44 | 50% |
-| U10 | I fix phones and laptops in Computer Village, and customers leave their devices with us for days. Does data protection apply to a repair shop like mine? | GAID Sch. 7 para. 1, NDPA s.2, GAID Sch. 7 para. 4 | GAID Art. 6, NDPA s.2, GAID Sch. 2, GAID Art. 31, GAID Sch. 1 | 33% |
-| U11 | I run a supermarket in Ibadan with 22 employees. We recently installed CCTV cameras around the shop, including the checkout counters and stockroom, because of theft. Do I need to inform customers and staff that they are being recorded, and how long can we keep the recordings? | NDPA s.27, NDPA s.24 | NDPA s.22, GAID Art. 33, GAID Art. 29, GAID Sch. 4, GAID Sch. 9 | 0% |
-| U12 | I own a furniture business in Lekki, Lagos. We have collected over 800 customers' phone numbers and email addresses through purchases over the last three years. I want to start sending them promotional messages whenever we have new products or discounts. Am I allowed to use the contact details we already have? | GAID Art. 18, NDPA s.36 | GAID Art. 27, GAID Sch. 9, NDPA s.40, GAID Sch. 8, GAID Art. 39 | 0% |
-| U13 | I manage a diagnostic laboratory in Port Harcourt. Some patients ask us to send their test results through WhatsApp, while others have their spouses or relatives call us to request their results. Are we allowed to share results this way, and what precautions should we take? | NDPA s.30, NDPA s.39 | GAID Art. 52, GAID Sch. 8, GAID Art. 43, GAID Sch. 5, GAID Art. 27 | 0% |
+| U08 | Our church in Port Harcourt keeps a database of about 1,500 members, with their birthdays and home addresses. Does this law affect us? | NDPA s.2, GAID Sch. 7 para. 6, NDPA s.30 | NDPA s.30, GAID Sch. 7 para. 6, GAID Sch. 2, NDPA s.9, GAID Art. 1 | 67% |
+| U09 | My e-commerce business is small, only about 150 customers through Instagram and our website. Since we're so small, can we ignore registration? | GAID Sch. 7 para. 1, GAID Sch. 7 para. 4, GAID Sch. 7 para. 3, NDPA s.44 | GAID Art. 9, NDPA s.44, GAID Sch. 7 para. 4, GAID Art. 17, GAID Art. 19 | 50% |
+| U10 | I fix phones and laptops in Computer Village, and customers leave their devices with us for days. Does data protection apply to a repair shop like mine? | GAID Sch. 7 para. 1, NDPA s.2, GAID Sch. 7 para. 4 | GAID Art. 6, NDPA s.39, GAID Sch. 7 para. 4, NDPA s.2, GAID Sch. 2 | 67% |
+| U11 | I run a supermarket in Ibadan with 22 employees. We recently installed CCTV cameras around the shop, including the checkout counters and stockroom, because of theft. Do I need to inform customers and staff that they are being recorded, and how long can we keep the recordings? | NDPA s.27, NDPA s.24 | GAID Sch. 7 para. 4, NDPA s.27, NDPA s.22, GAID Art. 33, GAID Art. 29 | 50% |
+| U12 | I own a furniture business in Lekki, Lagos. We have collected over 800 customers' phone numbers and email addresses through purchases over the last three years. I want to start sending them promotional messages whenever we have new products or discounts. Am I allowed to use the contact details we already have? | GAID Art. 18, NDPA s.36 | NDPA s.36, GAID Art. 27, GAID Sch. 9, NDPA s.40, GAID Sch. 8 | 50% |
+| U13 | I manage a diagnostic laboratory in Port Harcourt. Some patients ask us to send their test results through WhatsApp, while others have their spouses or relatives call us to request their results. Are we allowed to share results this way, and what precautions should we take? | NDPA s.30, NDPA s.39 | NDPA s.25, GAID Art. 52, GAID Sch. 8, GAID Art. 43, GAID Sch. 5 | 0% |
 | U14 | I am the HR manager of a construction company in Abuja with about 120 employees. We keep copies of employees' identity cards, bank details, salary records, medical reports and next-of-kin information in a shared folder accessible to the management team. Is there anything wrong with this arrangement, and how long should we keep the records of employees who have left the company? | NDPA s.39, NDPA s.24, NDPA s.30 | NDPA s.22, GAID Art. 38, GAID Art. 41, GAID Sch. 8, GAID Art. 46 | 0% |
-| U15 | I run a car rental business in Enugu. A former customer recently sent us an email asking for a copy of every piece of information we have about him, including his driver's licence, booking history and previous correspondence. Are we required to provide all this information, and how much time do we have to respond? | NDPA s.34 | GAID Art. 9, GAID Art. 39, GAID Art. 33, GAID Art. 27, GAID Art. 10 | 0% |
-| U16 | We are a manufacturing company in Ogun State with 85 employees. We recently decided to outsource our payroll to a company based in Lagos, which will have access to our employees' bank details, salaries and tax information. If something happens to that information while it is in their possession, who will be held responsible, and what should we have in place before sharing it? | NDPA s.29, GAID Art. 34 | GAID Art. 6, GAID Art. 27, GAID Sch. 5, NDPA s.65, NDPA s.53 | 0% |
+| U15 | I run a car rental business in Enugu. A former customer recently sent us an email asking for a copy of every piece of information we have about him, including his driver's licence, booking history and previous correspondence. Are we required to provide all this information, and how much time do we have to respond? | NDPA s.34 | GAID Art. 10, GAID Art. 9, GAID Art. 39, GAID Art. 33, GAID Art. 27 | 0% |
+| U16 | We are a manufacturing company in Ogun State with 85 employees. We recently decided to outsource our payroll to a company based in Lagos, which will have access to our employees' bank details, salaries and tax information. If something happens to that information while it is in their possession, who will be held responsible, and what should we have in place before sharing it? | NDPA s.29, GAID Art. 34 | GAID Art. 34, GAID Art. 6, GAID Art. 27, GAID Sch. 5, NDPA s.65 | 50% |
 | U17 | I manage a hotel in Calabar. We collect guests' names, phone numbers, home addresses and copies of their identity cards when they check in. We sometimes share our guest list with companies that organise conferences at our hotel. Are we allowed to do this, and do we need to keep all these records after guests have checked out? | NDPA s.25, NDPA s.24 | NDPA s.22, GAID Art. 39, GAID Sch. 2, GAID Sch. 8, NDPA s.27 | 0% |
-| U18 | I coordinate an NGO in Kaduna that provides educational support and food assistance to low-income families. We collect beneficiaries' names, photographs, household income information and details about their children. Our donors sometimes request this information as evidence of how their funds were used. Can we share these records with them? | NDPA s.25, NDPA s.31 | GAID Art. 52, GAID Art. 2, GAID Art. 39, GAID Art. 27, GAID Sch. 8 | 0% |
+| U18 | I coordinate an NGO in Kaduna that provides educational support and food assistance to low-income families. We collect beneficiaries' names, photographs, household income information and details about their children. Our donors sometimes request this information as evidence of how their funds were used. Can we share these records with them? | NDPA s.25, NDPA s.31 | NDPA s.31, GAID Art. 6, NDPA s.3, GAID Art. 52, GAID Art. 2 | 50% |
+| U21 | We operate an online lending business. When customers download our app and apply for a loan, they give us permission to access their phone contacts. If a customer refuses to repay their loan, can we contact their friends and family to help us recover the money? | NDPA s.24, NDPA s.25, NDPA s.26 | GAID Art. 6, NDPA s.21, GAID Sch. 5, GAID Art. 39, NDPA s.26 | 33% |
+| U22 | We run a bank, and a customer receives money in a foreign currency but does not have a domiciliary account. Can we use the customer's existing information to open a domiciliary account on their behalf without asking them first? | NDPA s.24, NDPA s.25, GAID Art. 18 | NDPA s.21, NDPA s.25, NDPA s.26, NDPA s.22, GAID Sch. 8 | 33% |
+| U23 | I am a content creator in Lagos. I record videos of people's reactions in public places and post them on social media. Since these recordings are made in public, do I still need permission from the people who appear in my videos? | NDPA s.3, NDPA s.25 | GAID Art. 17, GAID Art. 38, GAID Sch. 4, NDPA s.26, GAID Art. 6 | 0% |
+| U24 | An employee has left our company, but we still have photographs and videos of her on our social media pages advertising our services. The pictures were taken while she worked with us. Can we continue using them now that she no longer works here? | NDPA s.35, NDPA s.34, NDPA s.24 | NDPA s.36, GAID Art. 38, NDPA s.34, GAID Art. 34, GAID Art. 52 | 33% |
+| U25 | Our business needs to verify customers' identities before providing certain services. We found a website that allows us to obtain people's NIN and BVN information for a small fee. Are we allowed to use such a website to verify our customers? | NDPA s.24, NDPA s.25 | GAID Art. 19, GAID Art. 7, GAID Art. 17, NDPA s.33, GAID Sch. 8 | 0% |
+| U26 | We collect birth certificates, passport photographs and identification documents through our online recruitment portal. We recently discovered that some of these documents can be found through a Google search. What are we expected to do, especially for applicants we did not eventually employ? | NDPA s.40, NDPA s.39, NDPA s.24 | NDPA s.58, GAID Sch. 8, NDPA s.31, GAID Sch. 7 para. 2, GAID Art. 1 | 0% |
+| U27 | We run a restaurant and bar and regularly take pictures of customers enjoying themselves at our premises. Can we use these pictures on our social media pages and promotional materials without contacting each customer individually? | NDPA s.25, NDPA s.26, GAID Art. 18 | NDPA s.25, NDPA s.36, GAID Art. 18, GAID Sch. 7 para. 4, GAID Art. 19 | 67% |
+| U28 | A customer has complained that the loan they already repaid is still showing as outstanding on their credit report, and this is affecting their ability to borrow from other lenders. As the company that originally provided the loan, what are we required to do about this? | NDPA s.34, NDPA s.24, GAID Art. 36 | NDPA s.21, GAID Art. 13, GAID Art. 9, NDPA s.23, GAID Art. 51 | 0% |
+| U29 | We run a delivery business where riders receive customers' phone numbers, home addresses and delivery locations to complete orders. Can our riders retain these details on their personal phones after completing a delivery, and what responsibility does our company have if they misuse the information? | NDPA s.24, NDPA s.39, NDPA s.53 | NDPA s.39, NDPA s.24, GAID Sch. 1, NDPA s.40, GAID Art. 6 | 67% |
+| U30 | Our company has received a request from the police asking for a customer's personal information and transaction records as part of an investigation. Are we required to release this information immediately, or are there documents we should request from the police before doing so? | NDPA s.3, NDPA s.25 | GAID Art. 27, NDPA s.26, NDPA s.27, GAID Art. 18, NDPA s.31 | 0% |
 
 #### Score separation: in-scope vs out-of-scope (for the M3 threshold)
 
@@ -142,7 +163,7 @@ Best score any chunk receives (min / median / max). No threshold is chosen here.
 
 | Questions | n | Top dense similarity | Top BM25 score |
 |---|---|---|---|
-| in-scope | 76 | 0.558 / 0.691 / 0.848 | 5.4 / 10.8 / 39.8 |
+| in-scope | 86 | 0.558 / 0.683 / 0.848 | 5.4 / 11.3 / 39.8 |
 | out-of-scope | 11 | 0.590 / 0.639 / 0.698 | 2.7 / 6.1 / 20.5 |
 
 <!-- END GENERATED: retrieval -->
@@ -296,10 +317,26 @@ the checker could not read, now expanded.
 - **Search still misses some everyday questions.** U16 (outsourced payroll) never retrieved
   NDPA s.29 or GAID Art. 34; U17 (sharing a guest list) missed s.24 and s.25. A topic map
   in everyday words, or a re-ranking step, is the planned fix.
+- **Too few passages for questions with several issues** (first full live run). The model
+  saw 6 passages, and the right provision was sometimes found and then pushed out. Ask the
+  Law now plans its search issue by issue and shows 10 passages (6 in Pilot Mode; ADR 0014).
+  Replaying that night's queries offline (`make replay-search`), the share of answer-key
+  provisions among the passages shown rose from 70% to 81%, all of it from the extra
+  passages; U14 and U16 now have every key provision.
+  Still missing in the replay: GAID Sch. 7 para. 1 (U02), Sch. 7 para. 3 (U03) and NDPA
+  s.30 (U13). The live run with search prompt version 3 is the real test.
+- **A provision found without the one it depends on** (second live run). Provision links
+  (ADR 0015) now bring the provisions a found one names or depends on. In the replay, the
+  share of answer-key provisions shown rose from 81% to 85% (82% to 84% without U02 and
+  U03, for which the one hand-written link was made).
 - **The claims check is strict.** A sentence saying the law does not require something is
   removed unless a cited passage says so itself, so a true sentence ("no fixed number of
   days is set" for access requests) can be removed. That is the safer error in a compliance
-  tool.
+  tool. Two such removals in the second live run were fixed (31 December):
+  the law's own "does not need" now counts as support (GAID Art. 19(5), G17); a sentence
+  starting "The article..." is judged on the sentence before's citations; and "not be
+  positioned where it can be ignored" (GAID Art. 7(l), G18) is no longer read as a claim
+  that a duty can be ignored.
 
 ## Registration and tier classification (Milestone 5)
 

@@ -10,8 +10,11 @@ Steps for one question:
 1. Keep only chunks that pass the filters.
 2. BM25 ranks them (chunks sharing no word with the question are left out);
    cosine similarity ranks them by meaning. Each list keeps ``candidates``.
-3. RRF fuses the lists. Chunks of the template schedules (blank forms) have
-   their fused score multiplied by ``template_weight``.
+3. If the topic map is on, provisions whose everyday phrases appear in the
+   question (``core/knowledge/topic_map.yaml``) form a third list, each
+   represented by its chunk most similar to the question. RRF fuses the lists.
+   Chunks of the template schedules (blank forms) have their fused score
+   multiplied by ``template_weight``.
 4. If enabled, the reference boost moves a provision the question names
    ("section 40") to the top, templates included.
 5. Only the best ``max_per_provision`` chunks of each provision are kept, so one
@@ -39,6 +42,7 @@ from oluso.core.retrieval.fusion import RRF_K, reciprocal_rank_fusion
 from oluso.core.retrieval.models import RetrievalFilters, RetrievedChunk, unit_label
 from oluso.core.retrieval.query_refs import named_front, refs_in_query
 from oluso.core.retrieval.text import tokenize
+from oluso.core.retrieval.topics import topic_ranking
 
 Mode = Literal["bm25", "dense", "hybrid"]
 
@@ -57,6 +61,7 @@ class HybridRetriever:
         template_units: Collection[str] = (),
         template_weight: float = 1.0,
         rows_per_chunk: Sequence[int] | None = None,
+        topic_map: bool = False,
     ) -> None:
         rows = np.ones(len(chunks), dtype=int) if rows_per_chunk is None else rows_per_chunk
         rows = np.asarray(rows, dtype=int)
@@ -71,6 +76,7 @@ class HybridRetriever:
         self.max_per_provision = max_per_provision
         self.template_units = frozenset(template_units)
         self.template_weight = template_weight
+        self.topic_map = topic_map
         self._first_row = np.concatenate([[0], np.cumsum(rows)[:-1]]).astype(int)
         # BM25 is rebuilt in memory on load (milliseconds at this size), so no
         # pickled index is committed.
@@ -98,6 +104,7 @@ class HybridRetriever:
         filters: RetrievalFilters | None = None,
         mode: Mode = "hybrid",
         boost: bool | None = None,
+        topics: bool | None = None,
     ) -> list[RetrievedChunk]:
         allowed = np.array([filters is None or filters.matches(c) for c in self.chunks])
         if not allowed.any():
@@ -107,6 +114,8 @@ class HybridRetriever:
         bm25_ids = self._top(bm25_scores, allowed & (bm25_scores > 0))
         dense_ids = self._top(similarity, allowed)
         rankings = {"bm25": [bm25_ids], "dense": [dense_ids], "hybrid": [bm25_ids, dense_ids]}
+        if mode == "hybrid" and (self.topic_map if topics is None else topics):
+            rankings["hybrid"].append(self._topic_ids(query, similarity, allowed))
         fused = reciprocal_rank_fusion(rankings[mode], k=self.rrf_k)
         scores = {cid: score * self._weight(cid) for cid, score in fused}
         # sorted() is stable, so equal scores keep the fusion's deterministic order.
@@ -148,6 +157,15 @@ class HybridRetriever:
         bm25 = np.asarray(self._bm25.get_scores(tokenize(query)), dtype=np.float64)
         by_row = self.embeddings @ np.asarray(self.embedder.embed_query(query), np.float32)
         return bm25, np.maximum.reduceat(by_row, self._first_row)
+
+    def _topic_ids(self, query: str, similarity: np.ndarray, allowed: np.ndarray) -> list[str]:
+        """The topic map's provisions, each as its chunk most similar to the question."""
+        best: dict[str, int] = {}
+        for i, chunk in enumerate(self.chunks):
+            unit = self._unit_of[chunk.chunk_id]
+            if allowed[i] and (unit not in best or similarity[i] > similarity[best[unit]]):
+                best[unit] = i
+        return [self.chunks[best[u]].chunk_id for u in topic_ranking(query) if u in best]
 
     def _weight(self, chunk_id: str) -> float:
         return self.template_weight if self._unit_of[chunk_id] in self.template_units else 1.0

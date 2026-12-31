@@ -19,6 +19,10 @@ PROVISIONAL = "provisional: answer key not yet human-reviewed"
 REVIEWED = "answer key human-reviewed"
 
 
+# The owner's questions from U21 on were written after the first full live run.
+FIRST_AFTER_LIVE_RUN = 21
+
+
 class _Strict(BaseModel):
     model_config = ConfigDict(frozen=True, extra="forbid")
 
@@ -97,4 +101,8 @@ class GoldenSet(_Strict):
             "dev": tuple(q for q in self.questions if q.split == "dev"),
             "test": tuple(q for q in self.questions if q.split == "test"),
             "user_written": self.user_written,
+            # Written after the first full live run, to test the topic map and prompt v3.
+            "user_written_after_live_run": tuple(
+                q for q in self.user_written if int(q.id[1:]) >= FIRST_AFTER_LIVE_RUN
+            ),
         }

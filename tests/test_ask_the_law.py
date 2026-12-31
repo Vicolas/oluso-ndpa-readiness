@@ -59,7 +59,7 @@ def test_grounded_answer_with_verified_citation() -> None:
     assert answer.status is AskStatus.ANSWERED
     assert answer.citations == ["GAID Art. 10(14)"]
     assert [s.ref for s in answer.sources if s.cited] == ["GAID Art. 10"]
-    assert answer.provider == "fake" and answer.prompt_version.startswith("2")
+    assert answer.provider == "fake" and answer.prompt_version.startswith("3")
 
 
 def test_model_says_not_answerable() -> None:
@@ -167,10 +167,13 @@ def test_rewritten_queries_find_the_law_a_plain_question_misses() -> None:
         {"personal data breach notification": ["ndpa-s-40-01", "gaid-art-33-01"]},
         default=["gaid-sch-9-01"],
     )
-    search = json.dumps({"queries": ["personal data breach notification"]})
+    search = json.dumps(
+        {"issues": [{"issue": "breach", "queries": ["personal data breach notification"]}]}
+    )
     answer = rewriting_engine(retriever, scripted(search, reply(False))).ask(question)
     assert retriever.queries == [question, "personal data breach notification"]
     assert answer.search_queries == ["personal data breach notification"]
+    assert answer.search_issues == ["breach"]
     assert {s.ref for s in answer.sources} == {"NDPA s.40", "GAID Art. 33", "GAID Sch. 9"}
 
 
@@ -189,7 +192,7 @@ def test_named_provision_stays_first_after_fusion() -> None:
     retriever = ByQuery(
         {question: ["ndpa-s-40-01", "ndpa-s-24-01"]}, default=["ndpa-s-24-01", "gaid-art-33-01"]
     )
-    search = json.dumps({"queries": ["breach a", "breach b"]})
+    search = json.dumps({"issues": [{"issue": "breach", "queries": ["breach a", "breach b"]}]})
     answer = rewriting_engine(retriever, scripted(search, reply(False))).ask(question)
     assert answer.sources[0].ref == "NDPA s.40"
     assert len({s.ref for s in answer.sources}) == len(answer.sources)  # one per provision
@@ -224,3 +227,49 @@ def test_answer_with_typographic_characters_keeps_correct_sentences() -> None:
     assert answer.status is AskStatus.ANSWERED
     assert answer.removed_statements == []
     assert "seventy-two" in answer.answer
+
+
+def test_every_issue_keeps_a_place_in_the_shortlist() -> None:
+    # U14 in miniature: one issue has two queries and many matches, the other one query
+    # and one match. Query by query, the busy issue outvoted the other two to one; with
+    # one vote per issue, the other issue's only match still makes the shortlist.
+    question = "We share health records with a lab abroad. How long can we keep them?"
+    retriever = ByQuery(
+        {
+            "transfer outside Nigeria": [
+                "ndpa-s-41-01",
+                "ndpa-s-42-01",
+                "ndpa-s-43-01",
+                "gaid-art-36-01",
+            ],
+            "transfer adequacy": ["ndpa-s-42-01", "ndpa-s-41-01", "gaid-art-36-01"],
+            "storage limitation retention": ["ndpa-s-24-01"],
+        },
+        default=["ndpa-s-41-01", "ndpa-s-42-01", "ndpa-s-43-01"],
+    )
+    search = json.dumps(
+        {
+            "issues": [
+                {"issue": "transfer", "queries": ["transfer outside Nigeria", "transfer adequacy"]},
+                {"issue": "retention", "queries": ["storage limitation retention"]},
+            ]
+        }
+    )
+    four = engine(
+        retriever, scripted(search, reply(False)), k=4, search_prompt=load_prompt("search_queries")
+    )
+    refs = [s.ref for s in four.ask(question).sources]
+    # Query by query, GAID Art. 36 (two votes from the busy issue) took the last place.
+    assert "NDPA s.24" in refs  # the retention issue's only match
+    assert "GAID Art. 36" not in refs
+    assert len(refs) == 4 and len(set(refs)) == 4
+
+
+def test_search_plan_is_capped() -> None:
+    question = "Many things at once?"
+    retriever = ByQuery({}, default=["ndpa-s-24-01"])
+    issues = [{"issue": f"i{n}", "queries": [f"q{n}a", f"q{n}b", f"q{n}c"]} for n in range(6)]
+    answer = rewriting_engine(retriever, scripted(json.dumps({"issues": issues}), reply(False)))
+    found = answer.ask(question)
+    assert len(found.search_issues) == 4
+    assert len(found.search_queries) == 8  # at most two queries per issue

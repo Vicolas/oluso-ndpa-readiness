@@ -25,7 +25,7 @@
 # Scoring (step 4): hit@5 (any relevant unit in the top 5), recall@5 (share of
 # relevant units in the top 5) and MRR (1 / rank of the first relevant unit).
 
-version: draft-3
+version: draft-5
 corpus_version: NDPA-2023 / GAID-2025
 
 questions:
@@ -626,6 +626,96 @@ user_written:
     question: "I own a travel agency in Ikeja, Lagos. Our website developer recently installed Google Analytics and Meta Pixel to help us understand what visitors do on our website and advertise to them later. Visitors are not currently asked for permission when they visit our website. Is this something we need to address before continuing to use these tools?"
     relevant: [GAID Art. 19, GAID Art. 7]
     pinpoints: [GAID Art. 19(1), GAID Art. 7(l)]
+    split: test
+    style: plain
+    ai_proposed: true
+    human_reviewed: true
+
+  - id: U21
+    question: "We operate an online lending business. When customers download our app and apply for a loan, they give us permission to access their phone contacts. If a customer refuses to repay their loan, can we contact their friends and family to help us recover the money?"
+    relevant: [NDPA s.24, NDPA s.25, NDPA s.26]
+    pinpoints: [NDPA s.24(1)(b), NDPA s.25(2), NDPA s.26(2)]
+    split: test
+    style: plain
+    ai_proposed: true
+    human_reviewed: true
+
+  - id: U22
+    question: "We run a bank, and a customer receives money in a foreign currency but does not have a domiciliary account. Can we use the customer's existing information to open a domiciliary account on their behalf without asking them first?"
+    relevant: [NDPA s.24, NDPA s.25, GAID Art. 18]
+    pinpoints: [NDPA s.24(1)(b), NDPA s.25(1), GAID Art. 18(1)(c)]
+    split: test
+    style: plain
+    ai_proposed: true
+    human_reviewed: true
+
+  - id: U23
+    question: "I am a content creator in Lagos. I record videos of people's reactions in public places and post them on social media. Since these recordings are made in public, do I still need permission from the people who appear in my videos?"
+    relevant: [NDPA s.3, NDPA s.25]
+    pinpoints: [NDPA s.3(2)(d), NDPA s.25(1)]
+    split: test
+    style: plain
+    ai_proposed: true
+    human_reviewed: true
+
+  - id: U24
+    question: "An employee has left our company, but we still have photographs and videos of her on our social media pages advertising our services. The pictures were taken while she worked with us. Can we continue using them now that she no longer works here?"
+    relevant: [NDPA s.35, NDPA s.34, NDPA s.24]
+    pinpoints: [NDPA s.35(1), NDPA s.34(2), NDPA s.24(1)(d)]
+    split: test
+    style: plain
+    ai_proposed: true
+    human_reviewed: true
+
+  - id: U25
+    question: "Our business needs to verify customers' identities before providing certain services. We found a website that allows us to obtain people's NIN and BVN information for a small fee. Are we allowed to use such a website to verify our customers?"
+    relevant: [NDPA s.24, NDPA s.25]
+    pinpoints: [NDPA s.24(1)(a), NDPA s.25(1)]
+    split: test
+    style: plain
+    ai_proposed: true
+    human_reviewed: true
+
+  - id: U26
+    question: "We collect birth certificates, passport photographs and identification documents through our online recruitment portal. We recently discovered that some of these documents can be found through a Google search. What are we expected to do, especially for applicants we did not eventually employ?"
+    relevant: [NDPA s.40, NDPA s.39, NDPA s.24]
+    pinpoints: [NDPA s.40(2), NDPA s.39(1), NDPA s.24(1)(d)]
+    split: test
+    style: plain
+    ai_proposed: true
+    human_reviewed: true
+
+  - id: U27
+    question: "We run a restaurant and bar and regularly take pictures of customers enjoying themselves at our premises. Can we use these pictures on our social media pages and promotional materials without contacting each customer individually?"
+    relevant: [NDPA s.25, NDPA s.26, GAID Art. 18]
+    pinpoints: [NDPA s.25(1)(a), NDPA s.26(3), GAID Art. 18(1)(a)]
+    split: test
+    style: plain
+    ai_proposed: true
+    human_reviewed: true
+
+  - id: U28
+    question: "A customer has complained that the loan they already repaid is still showing as outstanding on their credit report, and this is affecting their ability to borrow from other lenders. As the company that originally provided the loan, what are we required to do about this?"
+    relevant: [NDPA s.34, NDPA s.24, GAID Art. 36]
+    pinpoints: [NDPA s.34(1)(c), NDPA s.24(1)(e), GAID Art. 36(2)]
+    split: test
+    style: plain
+    ai_proposed: true
+    human_reviewed: true
+
+  - id: U29
+    question: "We run a delivery business where riders receive customers' phone numbers, home addresses and delivery locations to complete orders. Can our riders retain these details on their personal phones after completing a delivery, and what responsibility does our company have if they misuse the information?"
+    relevant: [NDPA s.24, NDPA s.39, NDPA s.53]
+    pinpoints: [NDPA s.24(1)(d), NDPA s.39(1), NDPA s.53(2)]
+    split: test
+    style: plain
+    ai_proposed: true
+    human_reviewed: true
+
+  - id: U30
+    question: "Our company has received a request from the police asking for a customer's personal information and transaction records as part of an investigation. Are we required to release this information immediately, or are there documents we should request from the police before doing so?"
+    relevant: [NDPA s.3, NDPA s.25]
+    pinpoints: [NDPA s.3(2)(a), NDPA s.25(1)(b)]
     split: test
     style: plain
     ai_proposed: true

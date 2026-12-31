@@ -35,15 +35,17 @@ def test_golden_set_is_frozen() -> None:
     )
 
 
-def test_shape_of_draft_3() -> None:
-    # draft-2 (2026-12-28) added the owner's U11-U19 and X11 (her U20); draft-3 records her
+def test_shape_of_draft_5() -> None:
+    # draft-2 (2026-12-28) added the owner's U11-U19 and X11 (her U20); draft-3 recorded her
+    # review of those ten; draft-4 (2026-12-31) added her U21-U30; draft-5 records her
     # review of those ten. Nothing else changed.
-    assert SET.version == "draft-3"
+    assert SET.version == "draft-5"
     assert len(SET.questions) == 57
-    assert len(SET.user_written) == 19
+    assert len(SET.user_written) == 29
     assert len(SET.out_of_scope) == 11
     groups = SET.groups()
-    assert (len(groups["dev"]), len(groups["test"]), len(groups["user_written"])) == (29, 28, 19)
+    assert (len(groups["dev"]), len(groups["test"]), len(groups["user_written"])) == (29, 28, 29)
+    assert [q.id for q in groups["user_written_after_live_run"]] == [f"U{n}" for n in range(21, 31)]
 
 
 def test_every_label_resolves_in_the_corpus() -> None:

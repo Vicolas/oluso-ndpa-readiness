@@ -22,11 +22,25 @@ retries:
   max_wait_seconds: 10
 
 ask_the_law:
-  # First ask the model for search queries in the law's own words, then search with
-  # the question and those queries together. Costs one extra model call per question.
+  # First ask the model to list each issue the question raises, with queries in the
+  # law's own words, then search issue by issue. Costs one extra model call per question.
   rewrite_queries: true
-  # Passages shown to the model for each question (one per provision).
-  retrieval_k: 6
+  # Passages shown to the model for each question (one per provision). Was 6: too few for
+  # questions that raise two or three issues (first full live run; ADR 0014).
+  # Hosted models only: see pilot_retrieval_k. Ten passages with
+  # a question and a 2,048-token answer fit the 8,192-token local model in Pilot Mode.
+  retrieval_k: 10
+  # Pilot Mode's local model has an 8,192-token window. Ten passages ran to 20,600
+  # characters for the longest question (U05), which with the instructions and a
+  # 2,048-token answer fills it before any earlier conversation, and Ollama cuts extra
+  # text silently. Six passages used about 3,000 tokens in the 29 December local run.
+  pilot_retrieval_k: 6
+  # Results read from each search before the shortlist is chosen.
+  search_depth: 20
+  # Places kept for provisions linked to those found (ADR 0015): a DPO question that finds
+  # NDPA s.32 also gets GAID Art. 11 and the Schedule 7 paragraphs on major importance.
+  # Never more than half the passages. 0 switches links off.
+  link_passages: 3
   # Earlier exchanges kept in session memory for follow-up questions.
   history_turns: 3
   # Longer questions are refused before anything is sent.

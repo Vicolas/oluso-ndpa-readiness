@@ -176,6 +176,7 @@ class RetrievalConfig(_Strict):
     max_per_provision: int | None = Field(ge=1)
     template_units: tuple[str, ...]
     template_weight: float = Field(gt=0, le=1)
+    topic_map: bool = False
 
     def model_cache_path(self) -> Path:
         return project_root() / self.model_cache_dir
@@ -200,7 +201,10 @@ class RetryConfig(_Strict):
 
 class AskTheLawConfig(_Strict):
     rewrite_queries: bool
-    retrieval_k: int = Field(ge=1, le=10)
+    retrieval_k: int = Field(ge=1, le=12)
+    pilot_retrieval_k: int = Field(default=6, ge=1, le=12)
+    search_depth: int = Field(default=20, ge=1, le=50)
+    link_passages: int = Field(default=0, ge=0, le=6)
     history_turns: int = Field(ge=0)
     max_question_chars: int = Field(ge=50)
 

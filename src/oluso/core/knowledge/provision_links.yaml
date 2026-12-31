@@ -1,0 +1,21 @@
+# Provisions that belong together, beyond what the law's own cross-references show.
+#
+# Most links are found automatically (core/retrieval/links.py): a provision that names
+# another ("Section 32 of the NDP Act", "Schedule 7", "Article 10") is linked to it, and an
+# NDPA section is linked to the GAID articles that name it. Those links come from the
+# law's text and need no review.
+#
+# This file holds the one kind the text cannot show by itself: a provision that uses a
+# defined term is linked to the provisions that say who the term covers. Each entry
+# names the term exactly as the law prints it and the provisions that settle it, with
+# the reason taken from those provisions' own words.
+#
+# A bias to keep in mind: the "major importance" entry was written after reading the
+# live answers to U02 and U03, which missed GAID Sch. 7 paras. 1 and 3. Gains on those
+# two questions overstate how well links generalise (ADR 0015).
+
+terms:
+  - term: major importance
+    # GAID Art. 8 says designation follows Schedule 7; para. 1 lists who is designated,
+    # para. 3 sets the three levels (UHL, EHL, OHL) and what each is.
+    provisions: [GAID Art. 8, GAID Sch. 7 para. 1, GAID Sch. 7 para. 3]

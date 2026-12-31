@@ -4,12 +4,17 @@ Brief Module C and Section 4.3. The steps, in order:
 
 1. **Redact** the question (``core/privacy/redaction.py``), so identifiers never
    reach the provider, the retriever or the conversation memory.
-2. **Rewrite for search** (optional, on by default): the model turns the question
-   into up to three short queries in the law's own words. Business owners ask
-   "someone hacked our email list"; the NDPA says "personal data breach".
-3. **Retrieve** with the question and those queries, fused by rank, one passage
-   per provision. A provision the question names ("section 40") goes first. A
-   follow-up question is searched together with the previous one.
+2. **Plan the search** (optional, on by default): the model lists each separate
+   issue the question raises, with one or two short queries for each in the law's
+   own words. Business owners ask "someone hacked our email list"; the NDPA says
+   "personal data breach".
+3. **Retrieve issue by issue** (``core/retrieval/selection.py``): one search with the
+   question itself and one per issue, fused so that the question and each issue have
+   one vote each. One passage per provision; a provision the question names
+   ("section 40") goes first. A few places go to provisions linked to those found
+   (``core/retrieval/links.py``): GAID Art. 11 with NDPA s.32, the provisions saying
+   who is "of major importance" with any that use the term. A follow-up question is
+   searched together with the previous one.
 4. **Ask the model** for JSON: ``answerable`` and ``answer``. The model is
    shown only the passages, and judges whether they answer the question. This
    is the out-of-scope check: retrieval scores alone cannot make it, because
@@ -51,9 +56,10 @@ from oluso.core.llm.router import ProviderRouter
 from oluso.core.models import Chunk, Message
 from oluso.core.privacy.redaction import Redaction, redact
 from oluso.core.qa.cautions import cautions_for
-from oluso.core.retrieval.fusion import reciprocal_rank_fusion
+from oluso.core.retrieval.links import ProvisionLinks
 from oluso.core.retrieval.models import unit_label
 from oluso.core.retrieval.query_refs import refs_in_query
+from oluso.core.retrieval.selection import fuse_lists, select_passages
 
 NOT_IN_CORPUS = (
     "Not found in the NDPA/GAID corpus. Olùṣọ́ answers only from the Nigeria Data "
@@ -74,7 +80,8 @@ _SILENCE = re.compile(
     r"(?:will|would) be (?:set|prescribed|specified|determined)|"
     r"to be (?:prescribed|determined|specified)|(?:is|are) silent)\b"
 )
-_MAX_QUERIES = 3
+_MAX_ISSUES = 4
+_MAX_QUERIES_PER_ISSUE = 2
 _MAX_QUERY_CHARS = 150
 
 
@@ -84,10 +91,15 @@ class AskStatus(StrEnum):
     UNVERIFIED = "unverified"
 
 
-class SearchQueries(BaseModel):
+class SearchIssue(BaseModel):
+    issue: str = Field(description="one separate issue the question raises, in a few words")
+    queries: list[str] = Field(description="one or two short queries in the law's own words")
+
+
+class SearchPlan(BaseModel):
     """The JSON the model must return (prompt ``search_queries``)."""
 
-    queries: list[str] = Field(description="one to three short queries in the law's own words")
+    issues: list[SearchIssue] = Field(description="one to four separate issues")
 
 
 class DraftAnswer(BaseModel):
@@ -129,7 +141,8 @@ class AskAnswer(BaseModel):
     flagged: list[CitationCheck]
     sources: list[Source]
     redaction: Redaction
-    search_queries: list[str] = Field(default_factory=list)  # from the rewrite step
+    search_queries: list[str] = Field(default_factory=list)  # every query, issue by issue
+    search_issues: list[str] = Field(default_factory=list)  # the issues the plan found
     removed_statements: list[str] = Field(default_factory=list)  # failed the figures check
     removed_claims: list[str] = Field(default_factory=list)  # unsupported "need not" claims
     caution: str | None = None
@@ -151,6 +164,9 @@ class AskTheLaw:
         prompt_version: str,
         search_prompt: str | None = None,
         k: int = 5,
+        search_depth: int = 20,
+        links: ProvisionLinks | None = None,
+        link_places: int = 0,
         history_turns: int = 3,
     ) -> None:
         self.retriever = retriever
@@ -159,7 +175,10 @@ class AskTheLaw:
         self.prompt = prompt
         self.prompt_version = prompt_version
         self.search_prompt = search_prompt  # None: search with the question only
-        self.k = k
+        self.k = k  # passages shown to the model
+        self.search_depth = search_depth  # results read from each search
+        self.links = links  # provisions that belong together (core/retrieval/links.py)
+        self.link_places = link_places
         self.history_turns = history_turns
 
     def ask(self, question: str, history: Sequence[Turn] = ()) -> AskAnswer:
@@ -167,9 +186,12 @@ class AskTheLaw:
         asked = redaction.text
         recent = list(history)[-self.history_turns :] if self.history_turns else []
         previous = recent[-1].question if recent else None
-        queries = self._search_queries(asked, previous)
-        chunks = self._retrieve(f"{previous} {asked}" if previous else asked, queries, asked)
-        found = {"search_queries": queries}
+        plan = self._search_plan(asked, previous)
+        chunks = self._retrieve(f"{previous} {asked}" if previous else asked, plan, asked)
+        found = {
+            "search_queries": [q for _, queries in plan for q in queries],
+            "search_issues": [issue for issue, _ in plan],
+        }
         if not chunks:
             return self._reply(
                 asked, AskStatus.NOT_IN_CORPUS, NOT_IN_CORPUS, redaction, chunks, **found
@@ -217,8 +239,8 @@ class AskTheLaw:
             **produced,
         )
 
-    def _search_queries(self, question: str, previous: str | None) -> list[str]:
-        """Queries in the law's own words, or none if the step is off or fails.
+    def _search_plan(self, question: str, previous: str | None) -> list[tuple[str, list[str]]]:
+        """Each issue with its queries in the law's own words; empty if off or failed.
 
         A failure here never stops the answer: searching with the question alone is
         what Olùṣọ́ did before this step existed.
@@ -231,37 +253,35 @@ class AskTheLaw:
             Message(role="user", content=f"{context}<question>{question}</question>"),
         ]
         try:
-            found, _ = self.router.generate_structured(messages, SearchQueries)
+            found, _ = self.router.generate_structured(messages, SearchPlan)
         except ProviderError:
             return []
-        queries: list[str] = []
-        for query in found.queries:
-            cleaned = " ".join(query.split())[:_MAX_QUERY_CHARS]
-            if cleaned and cleaned.lower() not in {q.lower() for q in queries}:
-                queries.append(cleaned)
-        return queries[:_MAX_QUERIES]
+        plan: list[tuple[str, list[str]]] = []
+        seen: set[str] = set()
+        for item in found.issues[:_MAX_ISSUES]:
+            queries = []
+            for query in item.queries[:_MAX_QUERIES_PER_ISSUE]:
+                cleaned = " ".join(query.split())[:_MAX_QUERY_CHARS]
+                if cleaned and cleaned.lower() not in seen:
+                    seen.add(cleaned.lower())
+                    queries.append(cleaned)
+            if queries:
+                plan.append((" ".join(item.issue.split())[:_MAX_QUERY_CHARS], queries))
+        return plan
 
-    def _retrieve(self, query: str, extra: Sequence[str], question: str) -> list[Chunk]:
-        """Search with the question and the extra queries, fused by rank, one chunk per provision.
-
-        Each search already ranks its own named provisions first; after fusion, a
-        provision the question itself names is moved back to the front.
-        """
-        lists = [self.retriever.retrieve(q, k=self.k) for q in (query, *extra)]
-        by_id = {c.chunk_id: c for ranked in lists for c in ranked}
-        fused = reciprocal_rank_fusion([[c.chunk_id for c in ranked] for ranked in lists])
+    def _retrieve(
+        self, query: str, plan: Sequence[tuple[str, Sequence[str]]], question: str
+    ) -> list[Chunk]:
+        """One search with the question, one per issue (its queries fused), then fused."""
+        question_list = self.retriever.retrieve(query, k=self.search_depth)
+        issue_lists = []
+        for _, queries in plan:
+            ranked = [self.retriever.retrieve(q, k=self.search_depth) for q in queries]
+            issue_lists.append(fuse_lists(ranked))
         named = [str(ref) for ref in refs_in_query(question)]
-        ordered = sorted(
-            (by_id[cid] for cid, _ in fused),
-            key=lambda c: named.index(unit_label(c)) if unit_label(c) in named else len(named),
+        return select_passages(
+            [question_list, *issue_lists], self.k, named, self.links, self.link_places
         )
-        chosen: list[Chunk] = []
-        units: set[str] = set()
-        for chunk in ordered:
-            if unit_label(chunk) not in units:
-                units.add(unit_label(chunk))
-                chosen.append(chunk)
-        return chosen[: self.k]
 
     def _reply(
         self,

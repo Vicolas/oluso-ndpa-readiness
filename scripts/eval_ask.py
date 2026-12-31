@@ -39,6 +39,9 @@ DOC = ROOT / "docs" / "evaluation.md"
 # The owner wrote these after the Milestone 3 fixes, before seeing any scores, so they are
 # the fair test of those fixes (golden set draft-2). Reported separately as well.
 WRITTEN_AFTER_FIXES = {f"U{n}" for n in range(11, 20)} | {"X11"}
+# Written after the first full live run (golden set draft-4). A fair test of prompt
+# version 3; not a blind test of the topic map, which was written after they were read.
+WRITTEN_AFTER_LIVE_RUN = {f"U{n}" for n in range(21, 31)}
 BEGIN = "<!-- BEGIN GENERATED: ask (make eval-ask) -->"
 END = "<!-- END GENERATED: ask -->"
 
@@ -59,9 +62,29 @@ def run(service: AskService, qid: str, question: str) -> dict:
         "removed_claims": answer.removed_claims,
         "caution": answer.caution is not None,
         "search_queries": answer.search_queries,
+        "search_issues": answer.search_issues,
         "retrieved": [s.ref for s in answer.sources],
         "provider": answer.provider,
         "model": answer.model,
+    }
+
+
+def share(rows: list[dict], test) -> float:
+    return round(sum(1 for r in rows if test(r)) / len(rows), 4) if rows else 0.0
+
+
+def _subset(ids: set[str], out_of_scope: list[dict], in_scope: list[dict]) -> dict:
+    chosen_out = [r for r in out_of_scope if r["id"] in ids]
+    chosen_in = [r for r in in_scope if r["id"] in ids]
+    answered = [r for r in chosen_in if r["status"] == AskStatus.ANSWERED.value]
+    return {
+        "questions": len(chosen_out) + len(chosen_in),
+        "out_of_scope_refused": share(
+            chosen_out, lambda r: r["status"] in ("not_in_corpus", "unverified")
+        ),
+        "in_scope_answered": share(chosen_in, lambda r: r["status"] == "answered"),
+        "in_scope_listed_provision_retrieved": share(chosen_in, lambda r: r["relevant_retrieved"]),
+        "answered_citing_a_relevant_provision": share(answered, lambda r: r["cites_relevant"]),
     }
 
 
@@ -81,9 +104,6 @@ def main() -> None:
         row["relevant_retrieved"] = bool(set(row.get("retrieved", [])) & set(q.relevant))
         in_scope.append(row)
 
-    def share(rows: list[dict], test) -> float:
-        return round(sum(1 for r in rows if test(r)) / len(rows), 4) if rows else 0.0
-
     answered = [r for r in in_scope if r["status"] == AskStatus.ANSWERED.value]
     summary = {
         "out_of_scope_refused": share(
@@ -102,20 +122,8 @@ def main() -> None:
         "answers_with_a_caution": share(answered, lambda r: r["caution"]),
         "errors": sum(1 for r in out_of_scope + in_scope if r["status"] == "error"),
     }
-    fresh_out = [r for r in out_of_scope if r["id"] in WRITTEN_AFTER_FIXES]
-    fresh_in = [r for r in in_scope if r["id"] in WRITTEN_AFTER_FIXES]
-    fresh_answered = [r for r in fresh_in if r["status"] == AskStatus.ANSWERED.value]
-    fresh = {
-        "questions": len(fresh_out) + len(fresh_in),
-        "out_of_scope_refused": share(
-            fresh_out, lambda r: r["status"] in ("not_in_corpus", "unverified")
-        ),
-        "in_scope_answered": share(fresh_in, lambda r: r["status"] == "answered"),
-        "in_scope_listed_provision_retrieved": share(fresh_in, lambda r: r["relevant_retrieved"]),
-        "answered_citing_a_relevant_provision": share(
-            fresh_answered, lambda r: r["cites_relevant"]
-        ),
-    }
+    fresh = _subset(WRITTEN_AFTER_FIXES, out_of_scope, in_scope)
+    after_live_run = _subset(WRITTEN_AFTER_LIVE_RUN, out_of_scope, in_scope)
     used = {f"{r['provider']} {r['model']}" for r in out_of_scope + in_scope if r.get("provider")}
     providers = sorted(used)
     results = {
@@ -128,6 +136,7 @@ def main() -> None:
         "answer_key_status": golden.answer_key_status,
         "summary": summary,
         "summary_written_after_the_fixes": fresh,
+        "summary_written_after_the_live_run": after_live_run,
         "out_of_scope": out_of_scope,
         "in_scope": in_scope,
     }
@@ -162,7 +171,8 @@ def main() -> None:
             f"| Provider errors | {summary['errors']} |",
             "",
             f"**Questions the owner wrote after the Milestone 3 fixes** ({fresh['questions']}: "
-            "U11 to U19 and X11), the fairest test of those fixes:",
+            "U11 to U19 and X11), a fair test of those fixes, but not of the topic map, which "
+            "was written after they had been read (ADR 0012):",
             "",
             "| Check | Result |",
             "|---|---|",
@@ -171,6 +181,18 @@ def main() -> None:
             f"| Listed provision retrieved | {pct(fresh['in_scope_listed_provision_retrieved'])} |",
             f"| Answers citing a provision the answer key lists | "
             f"{pct(fresh['answered_citing_a_relevant_provision'])} |",
+            "",
+            f"**Questions the owner wrote after the first full live run** "
+            f"({after_live_run['questions']}: U21 to U30). They test prompt version 3, but not "
+            "the topic map blindly: it was written after they had been read (ADR 0012).",
+            "",
+            "| Check | Result |",
+            "|---|---|",
+            f"| In-scope questions answered | {pct(after_live_run['in_scope_answered'])} |",
+            f"| Listed provision retrieved | "
+            f"{pct(after_live_run['in_scope_listed_provision_retrieved'])} |",
+            f"| Answers citing a provision the answer key lists | "
+            f"{pct(after_live_run['answered_citing_a_relevant_provision'])} |",
             "",
             "Per-question results: `evals/results/ask_latest.json`.",
             "",

@@ -21,7 +21,7 @@ Implementation Directive 2025 (GAID)**.
 
 | Evaluation | Result | Status |
 |---|---|---|
-| Retrieval (hybrid BM25 + embeddings, 28 held-out questions) | hit@5 75%, MRR@10 0.66 | **Provisional: answer key not yet human-reviewed** |
+| Retrieval (hybrid BM25 + embeddings + topic map, 28 held-out questions) | hit@5 86%, MRR@10 0.83 | **Provisional: answer key not yet human-reviewed** |
 | Registration and tier rules (33 fictional organisations) | all decisions right for 100% | Expected results written from the GAID; not yet reviewed by the owner |
 
 Method, all configurations and known weaknesses: [docs/evaluation.md](docs/evaluation.md).
