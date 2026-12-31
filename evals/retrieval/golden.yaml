@@ -25,7 +25,7 @@
 # Scoring (step 4): hit@5 (any relevant unit in the top 5), recall@5 (share of
 # relevant units in the top 5) and MRR (1 / rank of the first relevant unit).
 
-version: draft-4
+version: draft-5
 corpus_version: NDPA-2023 / GAID-2025
 
 questions:
@@ -638,7 +638,7 @@ user_written:
     split: test
     style: plain
     ai_proposed: true
-    human_reviewed: false
+    human_reviewed: true
 
   - id: U22
     question: "We run a bank, and a customer receives money in a foreign currency but does not have a domiciliary account. Can we use the customer's existing information to open a domiciliary account on their behalf without asking them first?"
@@ -647,7 +647,7 @@ user_written:
     split: test
     style: plain
     ai_proposed: true
-    human_reviewed: false
+    human_reviewed: true
 
   - id: U23
     question: "I am a content creator in Lagos. I record videos of people's reactions in public places and post them on social media. Since these recordings are made in public, do I still need permission from the people who appear in my videos?"
@@ -656,7 +656,7 @@ user_written:
     split: test
     style: plain
     ai_proposed: true
-    human_reviewed: false
+    human_reviewed: true
 
   - id: U24
     question: "An employee has left our company, but we still have photographs and videos of her on our social media pages advertising our services. The pictures were taken while she worked with us. Can we continue using them now that she no longer works here?"
@@ -665,7 +665,7 @@ user_written:
     split: test
     style: plain
     ai_proposed: true
-    human_reviewed: false
+    human_reviewed: true
 
   - id: U25
     question: "Our business needs to verify customers' identities before providing certain services. We found a website that allows us to obtain people's NIN and BVN information for a small fee. Are we allowed to use such a website to verify our customers?"
@@ -674,7 +674,7 @@ user_written:
     split: test
     style: plain
     ai_proposed: true
-    human_reviewed: false
+    human_reviewed: true
 
   - id: U26
     question: "We collect birth certificates, passport photographs and identification documents through our online recruitment portal. We recently discovered that some of these documents can be found through a Google search. What are we expected to do, especially for applicants we did not eventually employ?"
@@ -683,7 +683,7 @@ user_written:
     split: test
     style: plain
     ai_proposed: true
-    human_reviewed: false
+    human_reviewed: true
 
   - id: U27
     question: "We run a restaurant and bar and regularly take pictures of customers enjoying themselves at our premises. Can we use these pictures on our social media pages and promotional materials without contacting each customer individually?"
@@ -692,7 +692,7 @@ user_written:
     split: test
     style: plain
     ai_proposed: true
-    human_reviewed: false
+    human_reviewed: true
 
   - id: U28
     question: "A customer has complained that the loan they already repaid is still showing as outstanding on their credit report, and this is affecting their ability to borrow from other lenders. As the company that originally provided the loan, what are we required to do about this?"
@@ -701,7 +701,7 @@ user_written:
     split: test
     style: plain
     ai_proposed: true
-    human_reviewed: false
+    human_reviewed: true
 
   - id: U29
     question: "We run a delivery business where riders receive customers' phone numbers, home addresses and delivery locations to complete orders. Can our riders retain these details on their personal phones after completing a delivery, and what responsibility does our company have if they misuse the information?"
@@ -710,7 +710,7 @@ user_written:
     split: test
     style: plain
     ai_proposed: true
-    human_reviewed: false
+    human_reviewed: true
 
   - id: U30
     question: "Our company has received a request from the police asking for a customer's personal information and transaction records as part of an investigation. Are we required to release this information immediately, or are there documents we should request from the police before doing so?"
@@ -719,7 +719,7 @@ user_written:
     split: test
     style: plain
     ai_proposed: true
-    human_reviewed: false
+    human_reviewed: true
 
 # Out-of-scope probes: questions the corpus does not answer. Not scored for
 # recall; used to record how retrieval scores differ from in-scope questions, to

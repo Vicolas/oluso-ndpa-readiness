@@ -33,15 +33,16 @@ Golden set re-frozen 2026-12-28: wording only; questions and answer key unchange
 Golden set `draft-2` (2026-12-28): adds the owner's questions U11 to U19 and one out-of-scope probe (X11, her U20), written after the Milestone 3 fixes and before any of their scores; nothing else changed. They are held out, and reported separately in the Ask the Law results as the fairest test of those fixes. On search alone (no query rewriting), only one of U11 to U19 (U19, on cookies) finds a listed provision in the top five, against seven of U01 to U10, so the owner's group falls from 70% to 42% hit@5. Long, everyday questions are the weak spot; the rewriting step in Ask the Law exists for exactly this, and the next live run will show how much it recovers.
 Golden set `draft-3` (2026-12-28): records the owner's review of those ten (all confirmed). The rest of the answer key is still unreviewed, so results stay provisional.
 Golden set `draft-4` (2026-12-31): adds the owner's questions U21 to U30, written after the first full live run, reported as their own group. **The topic map ([ADR 0012](adr/0012-topic-map.md)) was written after those ten had been read**, so their gain is not a blind result; the map was frozen before any score on them was seen. The topic map was kept on the dev questions' evidence (hit@5 83% to 93%), and the held-out test questions were not looked at while writing it.
+Golden set `draft-5` (2026-12-31): records the owner's review of U21 to U30 (all confirmed). The older G-series questions are still unreviewed, so results stay provisional.
 
 ### Results
 
 <!-- BEGIN GENERATED: retrieval (make eval) -->
 
-> **Provisional: answer key not yet human-reviewed.** The answer key (golden set version `draft-4`) is a draft, not yet human-reviewed: the project owner has still to confirm it. Treat every number below as provisional.
+> **Provisional: answer key not yet human-reviewed.** The answer key (golden set version `draft-5`) is a draft, not yet human-reviewed: the project owner has still to confirm it. Treat every number below as provisional.
 
 - Run: 2026-12-31 · corpus `NDPA-2023 / GAID-2025` (parser 1.2.0) · model `BAAI/bge-small-en-v1.5` (fastembed 0.9.1)
-- Golden set `draft-4`, SHA-256 `fca1dd968bfc…`: 28 test, 29 dev, 29 owner-written questions, 11 out-of-scope probes
+- Golden set `draft-5`, SHA-256 `c580f1e1812d…`: 28 test, 29 dev, 29 owner-written questions, 11 out-of-scope probes
 - Metrics at provision level: hit@5, recall@5, MRR@10. Headline configuration: **… + topic map**.
 
 #### Test (held out) (n = 28)
