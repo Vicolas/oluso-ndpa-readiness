@@ -23,6 +23,7 @@ Implementation Directive 2025 (GAID)**.
 |---|---|---|
 | Retrieval (hybrid BM25 + embeddings, 28 held-out questions) | hit@5 75%, MRR@10 0.66 | **Provisional: answer key not yet human-reviewed** |
 | Registration and tier rules (33 fictional organisations) | all decisions right for 100% | Expected results written from the GAID; not yet reviewed by the owner |
+| Gap detection (agent without a model) | recall 100%, precision 100% | Tests the pipeline with explicit yes/no answers, not judgement (docs/evaluation.md) |
 
 Method, all configurations and known weaknesses: [docs/evaluation.md](docs/evaluation.md).
 

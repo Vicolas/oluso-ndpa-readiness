@@ -127,6 +127,11 @@ def applicable_obligations(
         if not all(register.get(ref).usable for ref in obligation.refs):
             awaiting.append(obligation)
             continue
+        if classification.act_applies is Decision.NO:
+            # Outside the Act (NDPA s.3(1), household use): no obligation applies, not even
+            # those marked "always".
+            not_applicable.append((obligation, "act_applies"))
+            continue
         answers = {c: CONDITIONS[c](classification, profile) for c in obligation.applies_when}
         failed = next((c for c, value in answers.items() if value is False), None)
         if failed is not None:

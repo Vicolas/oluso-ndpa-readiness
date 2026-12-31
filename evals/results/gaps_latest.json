@@ -1,0 +1,766 @@
+{
+  "meta": {
+    "date": "2026-12-31"
+  },
+  "summary": {
+    "organisations": 33,
+    "overall": {
+      "tp": 153,
+      "fp": 0,
+      "fn": 0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0
+    },
+    "by_category": {
+      "BREACH": {
+        "tp": 13,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      },
+      "CHILDREN": {
+        "tp": 2,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      },
+      "CONSENT": {
+        "tp": 5,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      },
+      "COOKIES": {
+        "tp": 7,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      },
+      "DPIA": {
+        "tp": 3,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      },
+      "LAWFUL": {
+        "tp": 10,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      },
+      "NOTICE": {
+        "tp": 11,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      },
+      "POLICY": {
+        "tp": 9,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      },
+      "PRINCIPLES": {
+        "tp": 9,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      },
+      "PROCESSORS": {
+        "tp": 9,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      },
+      "RETENTION": {
+        "tp": 8,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      },
+      "RIGHTS": {
+        "tp": 13,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      },
+      "ROPA": {
+        "tp": 10,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      },
+      "SECURITY": {
+        "tp": 26,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      },
+      "SENSITIVE": {
+        "tp": 4,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      },
+      "SOFTWARE": {
+        "tp": 1,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      },
+      "TRAINING": {
+        "tp": 11,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      },
+      "TRANSFER": {
+        "tp": 2,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      }
+    },
+    "gaps_not_scored": 0,
+    "results": [
+      {
+        "id": "fintech-payments",
+        "planted": [
+          "OBL-COOKIES-001",
+          "OBL-DPIA-001",
+          "OBL-TRAINING-001",
+          "OBL-TRANSFER-001"
+        ],
+        "found": [
+          "OBL-COOKIES-001",
+          "OBL-DPIA-001",
+          "OBL-TRAINING-001",
+          "OBL-TRANSFER-001"
+        ],
+        "missed": [],
+        "false_alarms": []
+      },
+      {
+        "id": "microfinance-bank",
+        "planted": [
+          "OBL-BREACH-001",
+          "OBL-PROCESSORS-001",
+          "OBL-RETENTION-001",
+          "OBL-ROPA-001"
+        ],
+        "found": [
+          "OBL-BREACH-001",
+          "OBL-PROCESSORS-001",
+          "OBL-RETENTION-001",
+          "OBL-ROPA-001"
+        ],
+        "missed": [],
+        "false_alarms": []
+      },
+      {
+        "id": "secondary-hospital",
+        "planted": [
+          "OBL-BREACH-001",
+          "OBL-NOTICE-001",
+          "OBL-RETENTION-001",
+          "OBL-SECURITY-002",
+          "OBL-SENSITIVE-001"
+        ],
+        "found": [
+          "OBL-BREACH-001",
+          "OBL-NOTICE-001",
+          "OBL-RETENTION-001",
+          "OBL-SECURITY-002",
+          "OBL-SENSITIVE-001"
+        ],
+        "missed": [],
+        "false_alarms": []
+      },
+      {
+        "id": "secondary-school",
+        "planted": [
+          "OBL-CHILDREN-001",
+          "OBL-POLICY-001",
+          "OBL-RIGHTS-001",
+          "OBL-SECURITY-001"
+        ],
+        "found": [
+          "OBL-CHILDREN-001",
+          "OBL-POLICY-001",
+          "OBL-RIGHTS-001",
+          "OBL-SECURITY-001"
+        ],
+        "missed": [],
+        "false_alarms": []
+      },
+      {
+        "id": "eval-artisan-2047",
+        "planted": [
+          "OBL-BREACH-001",
+          "OBL-LAWFUL-001",
+          "OBL-NOTICE-001",
+          "OBL-SECURITY-001",
+          "OBL-SECURITY-002",
+          "OBL-TRAINING-001"
+        ],
+        "found": [
+          "OBL-BREACH-001",
+          "OBL-LAWFUL-001",
+          "OBL-NOTICE-001",
+          "OBL-SECURITY-001",
+          "OBL-SECURITY-002",
+          "OBL-TRAINING-001"
+        ],
+        "missed": [],
+        "false_alarms": []
+      },
+      {
+        "id": "eval-commercial-bank-2029",
+        "planted": [
+          "OBL-POLICY-001",
+          "OBL-PROCESSORS-001",
+          "OBL-RETENTION-001",
+          "OBL-TRAINING-001"
+        ],
+        "found": [
+          "OBL-POLICY-001",
+          "OBL-PROCESSORS-001",
+          "OBL-RETENTION-001",
+          "OBL-TRAINING-001"
+        ],
+        "missed": [],
+        "false_alarms": []
+      },
+      {
+        "id": "eval-community-association-2054",
+        "planted": [
+          "OBL-BREACH-001",
+          "OBL-POLICY-001",
+          "OBL-PROCESSORS-001",
+          "OBL-RETENTION-001",
+          "OBL-RIGHTS-001"
+        ],
+        "found": [
+          "OBL-BREACH-001",
+          "OBL-POLICY-001",
+          "OBL-PROCESSORS-001",
+          "OBL-RETENTION-001",
+          "OBL-RIGHTS-001"
+        ],
+        "missed": [],
+        "false_alarms": []
+      },
+      {
+        "id": "eval-device-repair-2046",
+        "planted": [
+          "OBL-BREACH-001",
+          "OBL-POLICY-001",
+          "OBL-PRINCIPLES-001",
+          "OBL-RIGHTS-001",
+          "OBL-SECURITY-001"
+        ],
+        "found": [
+          "OBL-BREACH-001",
+          "OBL-POLICY-001",
+          "OBL-PRINCIPLES-001",
+          "OBL-RIGHTS-001",
+          "OBL-SECURITY-001"
+        ],
+        "missed": [],
+        "false_alarms": []
+      },
+      {
+        "id": "eval-ecommerce-platform-2044",
+        "planted": [
+          "OBL-LAWFUL-001",
+          "OBL-PRINCIPLES-001",
+          "OBL-RIGHTS-001",
+          "OBL-SOFTWARE-001",
+          "OBL-TRAINING-001"
+        ],
+        "found": [
+          "OBL-LAWFUL-001",
+          "OBL-PRINCIPLES-001",
+          "OBL-RIGHTS-001",
+          "OBL-SOFTWARE-001",
+          "OBL-TRAINING-001"
+        ],
+        "missed": [],
+        "false_alarms": []
+      },
+      {
+        "id": "eval-ecommerce-small-trader-2043",
+        "planted": [
+          "OBL-COOKIES-001",
+          "OBL-NOTICE-001",
+          "OBL-PROCESSORS-001",
+          "OBL-SECURITY-001",
+          "OBL-SECURITY-002",
+          "OBL-TRAINING-001"
+        ],
+        "found": [
+          "OBL-COOKIES-001",
+          "OBL-NOTICE-001",
+          "OBL-PROCESSORS-001",
+          "OBL-SECURITY-001",
+          "OBL-SECURITY-002",
+          "OBL-TRAINING-001"
+        ],
+        "missed": [],
+        "false_alarms": []
+      },
+      {
+        "id": "eval-exactly-1000-2051",
+        "planted": [
+          "OBL-NOTICE-001",
+          "OBL-POLICY-001",
+          "OBL-PRINCIPLES-001",
+          "OBL-RETENTION-001",
+          "OBL-RIGHTS-001",
+          "OBL-ROPA-001"
+        ],
+        "found": [
+          "OBL-NOTICE-001",
+          "OBL-POLICY-001",
+          "OBL-PRINCIPLES-001",
+          "OBL-RETENTION-001",
+          "OBL-RIGHTS-001",
+          "OBL-ROPA-001"
+        ],
+        "missed": [],
+        "false_alarms": []
+      },
+      {
+        "id": "eval-exactly-5000-2052",
+        "planted": [
+          "OBL-BREACH-001",
+          "OBL-LAWFUL-001",
+          "OBL-POLICY-001",
+          "OBL-RETENTION-001",
+          "OBL-SECURITY-002",
+          "OBL-TRAINING-001"
+        ],
+        "found": [
+          "OBL-BREACH-001",
+          "OBL-LAWFUL-001",
+          "OBL-POLICY-001",
+          "OBL-RETENTION-001",
+          "OBL-SECURITY-002",
+          "OBL-TRAINING-001"
+        ],
+        "missed": [],
+        "false_alarms": []
+      },
+      {
+        "id": "eval-faith-based-2053",
+        "planted": [
+          "OBL-CONSENT-001",
+          "OBL-LAWFUL-001",
+          "OBL-NOTICE-001",
+          "OBL-SECURITY-001",
+          "OBL-SECURITY-002"
+        ],
+        "found": [
+          "OBL-CONSENT-001",
+          "OBL-LAWFUL-001",
+          "OBL-NOTICE-001",
+          "OBL-SECURITY-001",
+          "OBL-SECURITY-002"
+        ],
+        "missed": [],
+        "false_alarms": []
+      },
+      {
+        "id": "eval-government-agency-2050",
+        "planted": [
+          "OBL-RIGHTS-001",
+          "OBL-ROPA-001",
+          "OBL-SECURITY-001",
+          "OBL-TRAINING-001"
+        ],
+        "found": [
+          "OBL-RIGHTS-001",
+          "OBL-ROPA-001",
+          "OBL-SECURITY-001",
+          "OBL-TRAINING-001"
+        ],
+        "missed": [],
+        "false_alarms": []
+      },
+      {
+        "id": "eval-health-centre-2037",
+        "planted": [
+          "OBL-NOTICE-001",
+          "OBL-RIGHTS-001",
+          "OBL-SECURITY-002"
+        ],
+        "found": [
+          "OBL-NOTICE-001",
+          "OBL-RIGHTS-001",
+          "OBL-SECURITY-002"
+        ],
+        "missed": [],
+        "false_alarms": []
+      },
+      {
+        "id": "eval-health-software-2045",
+        "planted": [
+          "OBL-POLICY-001",
+          "OBL-PRINCIPLES-001",
+          "OBL-ROPA-001",
+          "OBL-SECURITY-001"
+        ],
+        "found": [
+          "OBL-POLICY-001",
+          "OBL-PRINCIPLES-001",
+          "OBL-ROPA-001",
+          "OBL-SECURITY-001"
+        ],
+        "missed": [],
+        "false_alarms": []
+      },
+      {
+        "id": "eval-household-2042",
+        "planted": [],
+        "found": [],
+        "missed": [],
+        "false_alarms": []
+      },
+      {
+        "id": "eval-insurer-2031",
+        "planted": [
+          "OBL-DPIA-001",
+          "OBL-PROCESSORS-001",
+          "OBL-RETENTION-001",
+          "OBL-ROPA-001",
+          "OBL-SECURITY-001"
+        ],
+        "found": [
+          "OBL-DPIA-001",
+          "OBL-PROCESSORS-001",
+          "OBL-RETENTION-001",
+          "OBL-ROPA-001",
+          "OBL-SECURITY-001"
+        ],
+        "missed": [],
+        "false_alarms": []
+      },
+      {
+        "id": "eval-large-retailer-2040",
+        "planted": [
+          "OBL-CONSENT-001",
+          "OBL-COOKIES-001",
+          "OBL-RIGHTS-001",
+          "OBL-ROPA-001",
+          "OBL-SECURITY-001",
+          "OBL-SECURITY-002"
+        ],
+        "found": [
+          "OBL-CONSENT-001",
+          "OBL-COOKIES-001",
+          "OBL-RIGHTS-001",
+          "OBL-ROPA-001",
+          "OBL-SECURITY-001",
+          "OBL-SECURITY-002"
+        ],
+        "missed": [],
+        "false_alarms": []
+      },
+      {
+        "id": "eval-logistics-2039",
+        "planted": [
+          "OBL-BREACH-001",
+          "OBL-COOKIES-001",
+          "OBL-LAWFUL-001",
+          "OBL-PROCESSORS-001",
+          "OBL-SECURITY-001",
+          "OBL-TRAINING-001"
+        ],
+        "found": [
+          "OBL-BREACH-001",
+          "OBL-COOKIES-001",
+          "OBL-LAWFUL-001",
+          "OBL-PROCESSORS-001",
+          "OBL-SECURITY-001",
+          "OBL-TRAINING-001"
+        ],
+        "missed": [],
+        "false_alarms": []
+      },
+      {
+        "id": "eval-medical-lab-2036",
+        "planted": [
+          "OBL-CONSENT-001",
+          "OBL-LAWFUL-001",
+          "OBL-PROCESSORS-001",
+          "OBL-ROPA-001",
+          "OBL-SECURITY-001",
+          "OBL-SENSITIVE-001"
+        ],
+        "found": [
+          "OBL-CONSENT-001",
+          "OBL-LAWFUL-001",
+          "OBL-PROCESSORS-001",
+          "OBL-ROPA-001",
+          "OBL-SECURITY-001",
+          "OBL-SENSITIVE-001"
+        ],
+        "missed": [],
+        "false_alarms": []
+      },
+      {
+        "id": "eval-microfinance-2027",
+        "planted": [
+          "OBL-BREACH-001",
+          "OBL-COOKIES-001",
+          "OBL-RIGHTS-001"
+        ],
+        "found": [
+          "OBL-BREACH-001",
+          "OBL-COOKIES-001",
+          "OBL-RIGHTS-001"
+        ],
+        "missed": [],
+        "false_alarms": []
+      },
+      {
+        "id": "eval-microfinance-number-unknown-2028",
+        "planted": [
+          "OBL-BREACH-001",
+          "OBL-LAWFUL-001",
+          "OBL-RIGHTS-001",
+          "OBL-TRAINING-001"
+        ],
+        "found": [
+          "OBL-BREACH-001",
+          "OBL-LAWFUL-001",
+          "OBL-RIGHTS-001",
+          "OBL-TRAINING-001"
+        ],
+        "missed": [],
+        "false_alarms": []
+      },
+      {
+        "id": "eval-mortgage-bank-2030",
+        "planted": [
+          "OBL-SECURITY-001",
+          "OBL-SECURITY-002",
+          "OBL-TRAINING-001"
+        ],
+        "found": [
+          "OBL-SECURITY-001",
+          "OBL-SECURITY-002",
+          "OBL-TRAINING-001"
+        ],
+        "missed": [],
+        "false_alarms": []
+      },
+      {
+        "id": "eval-primary-school-2033",
+        "planted": [
+          "OBL-BREACH-001",
+          "OBL-CHILDREN-001",
+          "OBL-NOTICE-001",
+          "OBL-RIGHTS-001",
+          "OBL-ROPA-001",
+          "OBL-SECURITY-002"
+        ],
+        "found": [
+          "OBL-BREACH-001",
+          "OBL-CHILDREN-001",
+          "OBL-NOTICE-001",
+          "OBL-RIGHTS-001",
+          "OBL-ROPA-001",
+          "OBL-SECURITY-002"
+        ],
+        "missed": [],
+        "false_alarms": []
+      },
+      {
+        "id": "eval-school-over-5000-2048",
+        "planted": [
+          "OBL-COOKIES-001",
+          "OBL-LAWFUL-001",
+          "OBL-NOTICE-001",
+          "OBL-PRINCIPLES-001",
+          "OBL-PROCESSORS-001",
+          "OBL-SENSITIVE-001"
+        ],
+        "found": [
+          "OBL-COOKIES-001",
+          "OBL-LAWFUL-001",
+          "OBL-NOTICE-001",
+          "OBL-PRINCIPLES-001",
+          "OBL-PROCESSORS-001",
+          "OBL-SENSITIVE-001"
+        ],
+        "missed": [],
+        "false_alarms": []
+      },
+      {
+        "id": "eval-small-consultancy-2041",
+        "planted": [
+          "OBL-BREACH-001",
+          "OBL-NOTICE-001",
+          "OBL-POLICY-001",
+          "OBL-PRINCIPLES-001",
+          "OBL-SECURITY-002"
+        ],
+        "found": [
+          "OBL-BREACH-001",
+          "OBL-NOTICE-001",
+          "OBL-POLICY-001",
+          "OBL-PRINCIPLES-001",
+          "OBL-SECURITY-002"
+        ],
+        "missed": [],
+        "false_alarms": []
+      },
+      {
+        "id": "eval-small-fintech-2049",
+        "planted": [
+          "OBL-COOKIES-001",
+          "OBL-DPIA-001",
+          "OBL-LAWFUL-001",
+          "OBL-PRINCIPLES-001",
+          "OBL-PROCESSORS-001",
+          "OBL-RIGHTS-001"
+        ],
+        "found": [
+          "OBL-COOKIES-001",
+          "OBL-DPIA-001",
+          "OBL-LAWFUL-001",
+          "OBL-PRINCIPLES-001",
+          "OBL-PROCESSORS-001",
+          "OBL-RIGHTS-001"
+        ],
+        "missed": [],
+        "false_alarms": []
+      },
+      {
+        "id": "eval-small-hotel-2035",
+        "planted": [
+          "OBL-RETENTION-001",
+          "OBL-RIGHTS-001",
+          "OBL-SECURITY-002"
+        ],
+        "found": [
+          "OBL-RETENTION-001",
+          "OBL-RIGHTS-001",
+          "OBL-SECURITY-002"
+        ],
+        "missed": [],
+        "false_alarms": []
+      },
+      {
+        "id": "eval-telecoms-2038",
+        "planted": [
+          "OBL-CONSENT-001",
+          "OBL-LAWFUL-001",
+          "OBL-ROPA-001"
+        ],
+        "found": [
+          "OBL-CONSENT-001",
+          "OBL-LAWFUL-001",
+          "OBL-ROPA-001"
+        ],
+        "missed": [],
+        "false_alarms": []
+      },
+      {
+        "id": "eval-trader-large-staff-2055",
+        "planted": [
+          "OBL-BREACH-001",
+          "OBL-NOTICE-001",
+          "OBL-PRINCIPLES-001",
+          "OBL-SECURITY-001",
+          "OBL-SECURITY-002",
+          "OBL-TRAINING-001"
+        ],
+        "found": [
+          "OBL-BREACH-001",
+          "OBL-NOTICE-001",
+          "OBL-PRINCIPLES-001",
+          "OBL-SECURITY-001",
+          "OBL-SECURITY-002",
+          "OBL-TRAINING-001"
+        ],
+        "missed": [],
+        "false_alarms": []
+      },
+      {
+        "id": "eval-training-provider-2034",
+        "planted": [
+          "OBL-POLICY-001",
+          "OBL-PRINCIPLES-001",
+          "OBL-SECURITY-001"
+        ],
+        "found": [
+          "OBL-POLICY-001",
+          "OBL-PRINCIPLES-001",
+          "OBL-SECURITY-001"
+        ],
+        "missed": [],
+        "false_alarms": []
+      },
+      {
+        "id": "eval-university-2032",
+        "planted": [
+          "OBL-BREACH-001",
+          "OBL-CONSENT-001",
+          "OBL-NOTICE-001",
+          "OBL-ROPA-001",
+          "OBL-SENSITIVE-001",
+          "OBL-TRANSFER-001"
+        ],
+        "found": [
+          "OBL-BREACH-001",
+          "OBL-CONSENT-001",
+          "OBL-NOTICE-001",
+          "OBL-ROPA-001",
+          "OBL-SENSITIVE-001",
+          "OBL-TRANSFER-001"
+        ],
+        "missed": [],
+        "false_alarms": []
+      }
+    ]
+  }
+}

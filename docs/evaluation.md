@@ -371,3 +371,65 @@ the GAID gives, and does it cite the provisions that decide it?
   results would be a stronger one.
 - **One organisation per archetype.** The set shows each rule works, not how often real
   organisations fall into each case.
+
+## Gap detection (Milestone 6)
+
+**Question:** does the readiness agent find the gaps each fictional organisation was built
+to have, and only those?
+
+### Method
+
+- The agent ([ADR 0013](adr/0013-readiness-agent.md)) runs on all 33 fictional
+  organisations without a model, so the run is exact and runs in CI
+  (`tests/test_gap_eval.py`).
+- **Scored:** the obligations each ground truth covers, the planted gaps and the
+  obligations met, all of which certainly apply from the profile alone. A gap the agent
+  reports on any other obligation is counted as "not scored", not as an error.
+- Precision, recall and F1, overall and per obligation category.
+
+### Results
+
+<!-- BEGIN GENERATED: gaps (make eval-gaps) -->
+
+- Run 2026-12-31; 33 fictional organisations; agent without a model (Explain uses the register's wording). No network, no quota.
+
+| Check | Result |
+|---|---|
+| Planted gaps found (recall) | 100% (153 of 153) |
+| Reported gaps that were planted (precision) | 100% |
+| F1 | 1.00 |
+| Gaps reported on obligations the ground truth does not cover | 0 |
+
+| Category | Planted | Found | False alarms | F1 |
+|---|---|---|---|---|
+| BREACH | 13 | 13 | 0 | 1.00 |
+| CHILDREN | 2 | 2 | 0 | 1.00 |
+| CONSENT | 5 | 5 | 0 | 1.00 |
+| COOKIES | 7 | 7 | 0 | 1.00 |
+| DPIA | 3 | 3 | 0 | 1.00 |
+| LAWFUL | 10 | 10 | 0 | 1.00 |
+| NOTICE | 11 | 11 | 0 | 1.00 |
+| POLICY | 9 | 9 | 0 | 1.00 |
+| PRINCIPLES | 9 | 9 | 0 | 1.00 |
+| PROCESSORS | 9 | 9 | 0 | 1.00 |
+| RETENTION | 8 | 8 | 0 | 1.00 |
+| RIGHTS | 13 | 13 | 0 | 1.00 |
+| ROPA | 10 | 10 | 0 | 1.00 |
+| SECURITY | 26 | 26 | 0 | 1.00 |
+| SENSITIVE | 4 | 4 | 0 | 1.00 |
+| SOFTWARE | 1 | 1 | 0 | 1.00 |
+| TRAINING | 11 | 11 | 0 | 1.00 |
+| TRANSFER | 2 | 2 | 0 | 1.00 |
+
+<!-- END GENERATED: gaps -->
+
+### Known weaknesses
+
+- **This tests the pipeline, not judgement.** The evidence answers are explicit yes or no,
+  so finding the planted gaps shows that every answer reaches the right obligation and
+  status. Reading free-text answers, where a model is needed, is not measured here; it
+  will be measured by hand once the UI collects such answers (Milestone 8).
+- **The fictional profiles answer only obligations that certainly apply.** Obligations that
+  depend on the registration result (register, renew, CAR, DPO) are unknown in every
+  report, so the readiness score reflects the other obligations only.
+

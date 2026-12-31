@@ -25,6 +25,9 @@ FORBIDDEN = {
     "streamlit",
     "fastapi",
     "starlette",
+    # Agent orchestration: the graph is wired in services/agent.py; core keeps the steps
+    "langgraph",
+    "langchain_core",
     # LLM SDKs
     "google.genai",
     "google.generativeai",

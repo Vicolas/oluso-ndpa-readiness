@@ -1,0 +1,564 @@
+{
+  "organisation_id": "secondary-school",
+  "organisation_name": "Harmattan College",
+  "generated_at": "2026-12-31T09:48:41.158699Z",
+  "disclaimer": "Olùṣọ́ is readiness software, not a Data Protection Compliance Organisation (DPCO) and not legal advice. This is a self-assessment draft for review by a licensed DPCO or legal counsel.",
+  "limits": "This assessment is based on the organisation's declared practices and the structure of any data provided. It does not verify that records such as consents exist, or that data is accurate. Verification is part of the licensed DPCO's audit.",
+  "assessment_basis": "Declared facts and answers to the evidence questions in the organisation's profile, read against the obligations register (each obligation cites confirmed provisions of the NDPA 2023 and GAID 2025) and the GAID Schedule 7 registration rules.",
+  "branding": "Olùṣọ́",
+  "classification": {
+    "act_applies": "yes",
+    "major_importance": "yes",
+    "registration": "yes",
+    "tier": "OHL",
+    "tier_basis": [
+      "listed type",
+      "number of data subjects"
+    ],
+    "files_car": "no",
+    "renews_registration_annually": "yes",
+    "registration_fee": {
+      "naira": 10000,
+      "refs": [
+        "REF-OHL-LIST-AND-FEE"
+      ],
+      "unclear": null
+    },
+    "processor_fee": null,
+    "car_fee": null,
+    "findings": [
+      {
+        "code": "designated",
+        "text": "Of major importance: it keeps a filing system for personal data and it processes more than 200 data subjects' data in six months (640); and it processes personal data in a listed sector (Education).",
+        "refs": [
+          "REF-REG-FILING-SYSTEM",
+          "REF-REG-200-IN-SIX-MONTHS",
+          "REF-REG-LISTED-SECTORS"
+        ],
+        "needs_confirmation": false
+      },
+      {
+        "code": "tier-listed",
+        "text": "OHL: listed type (Primary and Secondary Schools).",
+        "refs": [
+          "REF-OHL-LIST-AND-FEE",
+          "REF-OHL-VOLUME"
+        ],
+        "needs_confirmation": false
+      },
+      {
+        "code": "must-register",
+        "text": "It must register with the Commission.",
+        "refs": [
+          "REF-ART9-REGISTER"
+        ],
+        "needs_confirmation": false
+      },
+      {
+        "code": "renews-registration",
+        "text": "As OHL, it renews its registration every year and does not file a CAR.",
+        "refs": [
+          "REF-ART9-OHL-RENEW"
+        ],
+        "needs_confirmation": false
+      }
+    ],
+    "reminders": [],
+    "unconfirmed_refs": [],
+    "corpus_version": "NDPA-2023 / GAID-2025"
+  },
+  "car_due": null,
+  "car_rule": null,
+  "assessments": [
+    {
+      "obligation_id": "OBL-LAWFUL-001",
+      "title": "Identify a lawful basis for each processing purpose",
+      "severity": "high",
+      "applicability": "applies",
+      "status": "met",
+      "yes": 2,
+      "no": 0,
+      "asked": 2,
+      "reasoning": "2 of 2 evidence questions answered yes and 0 answered no.",
+      "refs": [
+        "REF-OBL-LAWFUL-BASIS"
+      ],
+      "citations": [
+        "NDPA s.25(1)"
+      ]
+    },
+    {
+      "obligation_id": "OBL-PRINCIPLES-001",
+      "title": "Follow the data protection principles",
+      "severity": "high",
+      "applicability": "applies",
+      "status": "met",
+      "yes": 2,
+      "no": 0,
+      "asked": 2,
+      "reasoning": "2 of 2 evidence questions answered yes and 0 answered no.",
+      "refs": [
+        "REF-OBL-PRINCIPLES"
+      ],
+      "citations": [
+        "NDPA s.24(1)"
+      ]
+    },
+    {
+      "obligation_id": "OBL-CONSENT-001",
+      "title": "Be able to prove consent where consent is relied on",
+      "severity": "high",
+      "applicability": "applies",
+      "status": "met",
+      "yes": 2,
+      "no": 0,
+      "asked": 2,
+      "reasoning": "2 of 2 evidence questions answered yes and 0 answered no.",
+      "refs": [
+        "REF-OBL-CONSENT-PROOF",
+        "REF-OBL-CONSENT-REQUIRED"
+      ],
+      "citations": [
+        "NDPA s.26(1)",
+        "GAID Art. 18(1)"
+      ]
+    },
+    {
+      "obligation_id": "OBL-NOTICE-001",
+      "title": "Tell people how their data is used when it is collected",
+      "severity": "high",
+      "applicability": "applies",
+      "status": "met",
+      "yes": 2,
+      "no": 0,
+      "asked": 2,
+      "reasoning": "2 of 2 evidence questions answered yes and 0 answered no.",
+      "refs": [
+        "REF-OBL-NOTICE"
+      ],
+      "citations": [
+        "NDPA s.27(1)"
+      ]
+    },
+    {
+      "obligation_id": "OBL-POLICY-001",
+      "title": "Publish a privacy policy",
+      "severity": "medium",
+      "applicability": "applies",
+      "status": "not met",
+      "yes": 0,
+      "no": 2,
+      "asked": 2,
+      "reasoning": "0 of 2 evidence questions answered yes and 2 answered no.",
+      "refs": [
+        "REF-OBL-PRIVACY-POLICY"
+      ],
+      "citations": [
+        "GAID Art. 7(k)"
+      ]
+    },
+    {
+      "obligation_id": "OBL-RIGHTS-001",
+      "title": "Handle requests from people about their data",
+      "severity": "high",
+      "applicability": "applies",
+      "status": "not met",
+      "yes": 0,
+      "no": 2,
+      "asked": 2,
+      "reasoning": "0 of 2 evidence questions answered yes and 2 answered no.",
+      "refs": [
+        "REF-OBL-RIGHTS"
+      ],
+      "citations": [
+        "NDPA s.34(1)"
+      ]
+    },
+    {
+      "obligation_id": "OBL-REGISTER-001",
+      "title": "Register with the Nigeria Data Protection Commission",
+      "severity": "high",
+      "applicability": "applies",
+      "status": "unknown",
+      "yes": 0,
+      "no": 0,
+      "asked": 2,
+      "reasoning": "No answers were given to this obligation's evidence questions.",
+      "refs": [
+        "REF-ART9-REGISTER"
+      ],
+      "citations": [
+        "GAID Art. 9(1)"
+      ]
+    },
+    {
+      "obligation_id": "OBL-RENEW-001",
+      "title": "Renew registration every year (OHL)",
+      "severity": "medium",
+      "applicability": "applies",
+      "status": "unknown",
+      "yes": 0,
+      "no": 0,
+      "asked": 1,
+      "reasoning": "No answers were given to this obligation's evidence questions.",
+      "refs": [
+        "REF-ART9-OHL-RENEW"
+      ],
+      "citations": [
+        "GAID Art. 9(3)"
+      ]
+    },
+    {
+      "obligation_id": "OBL-DPO-001",
+      "title": "Designate a Data Protection Officer",
+      "severity": "high",
+      "applicability": "applies",
+      "status": "unknown",
+      "yes": 0,
+      "no": 0,
+      "asked": 2,
+      "reasoning": "No answers were given to this obligation's evidence questions.",
+      "refs": [
+        "REF-NDPA-DPO"
+      ],
+      "citations": [
+        "NDPA s.32(1)"
+      ]
+    },
+    {
+      "obligation_id": "OBL-DPO-REPORT-001",
+      "title": "Prepare the DPO's semi-annual data protection report",
+      "severity": "medium",
+      "applicability": "applies",
+      "status": "unknown",
+      "yes": 0,
+      "no": 0,
+      "asked": 2,
+      "reasoning": "No answers were given to this obligation's evidence questions.",
+      "refs": [
+        "REF-OBL-DPO-REPORT",
+        "REF-DPO-REPORT-VERIFIED-BY-DPCO"
+      ],
+      "citations": [
+        "GAID Art. 13(1)",
+        "GAID Art. 13(4)"
+      ]
+    },
+    {
+      "obligation_id": "OBL-ROPA-001",
+      "title": "Keep a record of processing activities",
+      "severity": "medium",
+      "applicability": "applies",
+      "status": "met",
+      "yes": 1,
+      "no": 0,
+      "asked": 1,
+      "reasoning": "1 of 1 evidence questions answered yes and 0 answered no.",
+      "refs": [
+        "REF-OBL-ROPA"
+      ],
+      "citations": [
+        "GAID Art. 13(3)"
+      ]
+    },
+    {
+      "obligation_id": "OBL-SECURITY-001",
+      "title": "Protect personal data with technical and organisational measures",
+      "severity": "high",
+      "applicability": "applies",
+      "status": "partially met",
+      "yes": 1,
+      "no": 1,
+      "asked": 2,
+      "reasoning": "1 of 2 evidence questions answered yes and 1 answered no.",
+      "refs": [
+        "REF-OBL-SECURITY"
+      ],
+      "citations": [
+        "NDPA s.39(1)"
+      ]
+    },
+    {
+      "obligation_id": "OBL-SECURITY-002",
+      "title": "Monitor, evaluate and maintain data security systems on a schedule",
+      "severity": "medium",
+      "applicability": "applies",
+      "status": "met",
+      "yes": 1,
+      "no": 0,
+      "asked": 1,
+      "reasoning": "1 of 1 evidence questions answered yes and 0 answered no.",
+      "refs": [
+        "REF-OBL-SECURITY-SCHEDULES"
+      ],
+      "citations": [
+        "GAID Art. 29(1)"
+      ]
+    },
+    {
+      "obligation_id": "OBL-BREACH-001",
+      "title": "Be ready to notify the Commission of a breach within 72 hours",
+      "severity": "high",
+      "applicability": "applies",
+      "status": "met",
+      "yes": 2,
+      "no": 0,
+      "asked": 2,
+      "reasoning": "2 of 2 evidence questions answered yes and 0 answered no.",
+      "refs": [
+        "REF-OBL-BREACH-NOTICE"
+      ],
+      "citations": [
+        "NDPA s.40(2)"
+      ]
+    },
+    {
+      "obligation_id": "OBL-PROCESSORS-001",
+      "title": "Make sure processors protect data, under a data processing agreement",
+      "severity": "high",
+      "applicability": "applies",
+      "status": "met",
+      "yes": 2,
+      "no": 0,
+      "asked": 2,
+      "reasoning": "2 of 2 evidence questions answered yes and 0 answered no.",
+      "refs": [
+        "REF-OBL-PROCESSORS",
+        "REF-OBL-DPA"
+      ],
+      "citations": [
+        "NDPA s.29(1)",
+        "GAID Art. 34(1)"
+      ]
+    },
+    {
+      "obligation_id": "OBL-RETENTION-001",
+      "title": "Keep personal data no longer than necessary",
+      "severity": "medium",
+      "applicability": "applies",
+      "status": "met",
+      "yes": 2,
+      "no": 0,
+      "asked": 2,
+      "reasoning": "2 of 2 evidence questions answered yes and 0 answered no.",
+      "refs": [
+        "REF-OBL-RETENTION"
+      ],
+      "citations": [
+        "NDPA s.24(1)(d)"
+      ]
+    },
+    {
+      "obligation_id": "OBL-TRAINING-001",
+      "title": "Train staff on privacy on a schedule",
+      "severity": "medium",
+      "applicability": "applies",
+      "status": "met",
+      "yes": 2,
+      "no": 0,
+      "asked": 2,
+      "reasoning": "2 of 2 evidence questions answered yes and 0 answered no.",
+      "refs": [
+        "REF-OBL-TRAINING"
+      ],
+      "citations": [
+        "GAID Art. 30(1)"
+      ]
+    },
+    {
+      "obligation_id": "OBL-CHILDREN-001",
+      "title": "Get parental consent and check age for children's data",
+      "severity": "high",
+      "applicability": "applies",
+      "status": "partially met",
+      "yes": 1,
+      "no": 1,
+      "asked": 2,
+      "reasoning": "1 of 2 evidence questions answered yes and 1 answered no.",
+      "refs": [
+        "REF-OBL-CHILDREN"
+      ],
+      "citations": [
+        "NDPA s.31(1)"
+      ]
+    },
+    {
+      "obligation_id": "OBL-SENSITIVE-001",
+      "title": "Process sensitive personal data only on a ground the NDPA lists",
+      "severity": "high",
+      "applicability": "applies",
+      "status": "met",
+      "yes": 1,
+      "no": 0,
+      "asked": 1,
+      "reasoning": "1 of 1 evidence questions answered yes and 0 answered no.",
+      "refs": [
+        "REF-NDPA-SENSITIVE-DATA"
+      ],
+      "citations": [
+        "NDPA s.30(1)"
+      ]
+    }
+  ],
+  "not_applicable": [
+    [
+      "OBL-COOKIES-001",
+      "uses_cookies"
+    ],
+    [
+      "OBL-CAR-001",
+      "files_car"
+    ],
+    [
+      "OBL-DPIA-001",
+      "high_risk_processing"
+    ],
+    [
+      "OBL-SOFTWARE-001",
+      "deploys_tracking_software"
+    ],
+    [
+      "OBL-TRANSFER-001",
+      "transfers_abroad"
+    ]
+  ],
+  "awaiting_review": [],
+  "explanations": [
+    {
+      "obligation_id": "OBL-POLICY-001",
+      "text": "Publish a privacy policy [GAID Art. 7(k)]. Publish a privacy policy on the website and other platforms, and review it yearly.",
+      "citations": [
+        "GAID Art. 7(k)"
+      ],
+      "source": "rules",
+      "removed_statements": [],
+      "flagged_citations": []
+    },
+    {
+      "obligation_id": "OBL-RIGHTS-001",
+      "text": "Handle requests from people about their data [NDPA s.34(1)]. Set up one contact point for requests, a log, and a written procedure with response times.",
+      "citations": [
+        "NDPA s.34(1)"
+      ],
+      "source": "rules",
+      "removed_statements": [],
+      "flagged_citations": []
+    },
+    {
+      "obligation_id": "OBL-SECURITY-001",
+      "text": "Protect personal data with technical and organisational measures [NDPA s.39(1)]. Set access controls, backups and encryption, and write down who may access what.",
+      "citations": [
+        "NDPA s.39(1)"
+      ],
+      "source": "rules",
+      "removed_statements": [],
+      "flagged_citations": []
+    },
+    {
+      "obligation_id": "OBL-CHILDREN-001",
+      "text": "Get parental consent and check age for children's data [NDPA s.31(1)]. Collect parental consent and set an age check before processing children's data on consent.",
+      "citations": [
+        "NDPA s.31(1)"
+      ],
+      "source": "rules",
+      "removed_statements": [],
+      "flagged_citations": []
+    }
+  ],
+  "plan": [
+    {
+      "window": "30 days",
+      "obligation_id": "OBL-RIGHTS-001",
+      "action": "Set up one contact point for requests, a log, and a written procedure with response times.",
+      "severity": "high",
+      "due": null
+    },
+    {
+      "window": "60 days",
+      "obligation_id": "OBL-CHILDREN-001",
+      "action": "Collect parental consent and set an age check before processing children's data on consent.",
+      "severity": "high",
+      "due": null
+    },
+    {
+      "window": "60 days",
+      "obligation_id": "OBL-SECURITY-001",
+      "action": "Set access controls, backups and encryption, and write down who may access what.",
+      "severity": "high",
+      "due": null
+    },
+    {
+      "window": "60 days",
+      "obligation_id": "OBL-POLICY-001",
+      "action": "Publish a privacy policy on the website and other platforms, and review it yearly.",
+      "severity": "medium",
+      "due": null
+    }
+  ],
+  "score": {
+    "value": 80,
+    "assessed": 15,
+    "unknown": 4,
+    "coverage": 80,
+    "withheld": null,
+    "formula": "Each assessed obligation counts by severity (high 3, medium 2, low 1) and status (met 1, partially met 0.5, not met 0). Score = 100 × weighted total ÷ highest possible total. Obligations whose status is unknown are left out and counted separately. No score is shown unless at least 70% of the applicable obligations, by severity weight, could be assessed, so leaving questions blank never earns a high score."
+  },
+  "providers": [],
+  "prompt_version": null,
+  "trace": [
+    {
+      "node": "intake",
+      "milliseconds": 0,
+      "summary": {
+        "facts_filled_from_description": 0
+      }
+    },
+    {
+      "node": "classify",
+      "milliseconds": 0,
+      "summary": {
+        "registration": "yes",
+        "tier": "OHL"
+      }
+    },
+    {
+      "node": "applicability",
+      "milliseconds": 0,
+      "summary": {
+        "applicable": 19,
+        "not_applicable": 5,
+        "awaiting_review": 0
+      }
+    },
+    {
+      "node": "assess",
+      "milliseconds": 0,
+      "summary": {
+        "assessed": 19,
+        "gaps": 4
+      }
+    },
+    {
+      "node": "explain",
+      "milliseconds": 0,
+      "summary": {
+        "explanations": 4,
+        "written_by_model": 0
+      }
+    },
+    {
+      "node": "prioritise",
+      "milliseconds": 0,
+      "summary": {
+        "plan": 4
+      }
+    },
+    {
+      "node": "report",
+      "milliseconds": 0,
+      "summary": {
+        "score": "80"
+      }
+    }
+  ]
+}
