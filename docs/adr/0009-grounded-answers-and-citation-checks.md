@@ -86,8 +86,12 @@ through or caused:
   The model had seen only part of Art. 10. A passage can show what the law requires, not
   that nothing else does, so such a sentence is now kept only if a passage it cites says
   so itself ("need not", "exempt", "does not apply"); otherwise it is removed and listed
-  under the answer (`core/citations/negatives.py`). Uncited ones are always removed. This
-  can remove a true sentence; that is the safer error.
+  under the answer (`core/citations/negatives.py`). Uncited ones are always removed, and so is
+  any sentence saying a duty "can be ignored", whatever it cites. A power to exempt ("the
+  Commission may exempt", NDPA s.44(6)) and "not of major importance" (GAID Sch. 7
+  para. 4, which para. 1 can contradict) do not count as support (fixed 31 December after
+  the live U09 reply kept its "can be ignored" by citing s.44(6)). This can remove a true
+  sentence; that is the safer error.
 - **Provisions the law leaves unclear.** An answer citing GAID Sch. 7 para. 4 (small
   traders and artisans, which para. 1 can contradict) or GAID Sch. 10 (the reversed EHL
   fee band) now carries that provision's caution (`core/knowledge/ask_cautions.yaml`),
