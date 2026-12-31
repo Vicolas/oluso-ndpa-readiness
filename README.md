@@ -7,8 +7,9 @@ Olùṣọ́ (Yoruba: "watchman, guardian") is a readiness self-assessment agent
 Implementation Directive 2025 (GAID)**.
 
 > **Status:** under construction. Working so far: the NDPA and GAID as tested, citable text;
-> hybrid retrieval with a measured answer key; and *Ask the Law*, grounded questions and
-> answers with checked citations. The full README, with the free-tier NB box, architecture,
+> hybrid retrieval with a measured answer key; *Ask the Law*, grounded questions and
+> answers with checked citations; and the registration rules (who must register, in which
+> class, and what follows), decided by code with every answer cited. The full README, with the free-tier NB box, architecture,
 > evaluation results and demo link, arrives in Milestone 11.
 
 > **Disclaimer.** Olùṣọ́ is a portfolio project. It is not legal advice and not a licensed

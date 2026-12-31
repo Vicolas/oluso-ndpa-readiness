@@ -11,7 +11,8 @@ Outputs
 * docs/regulatory-notes.md: the table between the GENERATED markers.
 * docs/review/M01-human-review-checklist.md: written only if it does not exist yet.
   Pass --checklist to rewrite it (e.g. after register entries change); answers
-  already in the "Confirmed" column are carried over by entry id.
+  already in the "Confirmed" column are carried over by entry id, but only where the
+  entry's claim is unchanged. A reworded claim goes back to the owner for review.
 """
 
 from __future__ import annotations
@@ -23,6 +24,7 @@ from oluso.core.knowledge.references import REGISTER_FILE, load_reference_regist
 from oluso.corpus.reports import (
     check_all,
     checklist_answers,
+    checklist_claims,
     reference_table,
     refresh_test_passed,
     replace_generated,
@@ -51,9 +53,11 @@ def main() -> None:
 
     checklist = root / "docs" / "review" / "M01-human-review-checklist.md"
     if "--checklist" in sys.argv or not checklist.exists():
-        answers = checklist_answers(checklist.read_text("utf-8")) if checklist.exists() else {}
+        old = checklist.read_text("utf-8") if checklist.exists() else ""
+        # An answer survives only if its claim is unchanged; a reworded claim is re-asked.
+        answers, claims = checklist_answers(old), checklist_claims(old)
         checklist.parent.mkdir(parents=True, exist_ok=True)
-        checklist.write_text(review_checklist(answers), encoding="utf-8")
+        checklist.write_text(review_checklist(answers, claims), encoding="utf-8")
         written.append(checklist)
 
     for path in written:

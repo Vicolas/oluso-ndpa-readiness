@@ -80,6 +80,36 @@ The rules engine (M4) may use an entry only when **both** are "yes".
 | `REF-CAR-FEE-EHL-A` | GAID Sch. 10 | 117 | EHL CAR filing fee - band A (10,000 data subjects and above) N250,000. | yes | yes |
 | `REF-CAR-FEE-EHL-B` | GAID Sch. 10 | 117 | EHL CAR filing fee - band B N200,000; the band is printed as "5,000-2,500". | yes | **no** |
 | `REF-CAR-FEE-EHL-C` | GAID Sch. 10 | 117 | EHL CAR filing fee - band C (below 2,500 data subjects) N100,000. | yes | yes |
+| `REF-NOT-MAJOR-TRADERS-NO-TRANSMISSION` | GAID Sch. 7 para. 4(a) | 108 | Traders or artisans who do not pass personal data on as a trade object are not of major importance. | yes | yes |
+| `REF-NOT-MAJOR-SMALL-TRADERS` | GAID Sch. 7 para. 4(b) | 108 | Traders with fewer than 15 employees, or artisans, keeping only routine contact files are not of major importance. | yes | yes |
+| `REF-NOT-MAJOR-SOCIAL-COMMUNITY` | GAID Sch. 7 para. 4(c) | 108 | A community of friends, professionals or people of common interest on social media is not of major importance. | yes | yes |
+| `REF-REGISTRATION-EXEMPT-CLASSES` | GAID Sch. 7 para. 6 | 108 | Five classes are exempt from registration only (community-based, faith-based, embassies, judicial, multigovernmental). | yes | yes |
+| `REF-NDPA-EXEMPTION-POWER` | NDPA s.44(6) | 29 | The Commission may exempt classes of entities of major importance from the registration requirements of NDPA s.44. | yes | yes |
+| `REF-NDPA-APPLICATION` | NDPA s.2 | 7 | The NDPA applies to processing by entities operating in Nigeria or processing data of people in Nigeria. | yes | yes |
+| `REF-NDPA-SENSITIVE-DATA` | NDPA s.30(1) | 20 | Sensitive personal data may be processed only on one of the listed grounds. | yes | yes |
+| `REF-NDPA-SENSITIVE-DEFINITION` | NDPA s.65 | 37 | Religious or similar beliefs are sensitive personal data. | yes | yes |
+| `REF-OBL-PRINCIPLES` | NDPA s.24(1) | 16 | Personal data must be processed fairly, lawfully and transparently, for specified purposes, minimised and kept no longer than necessary. | yes | yes |
+| `REF-OBL-RETENTION` | NDPA s.24(1)(d) | 16 | Personal data must not be kept longer than needed for its lawful basis. | yes | yes |
+| `REF-OBL-LAWFUL-BASIS` | NDPA s.25(1) | 17 | Processing is lawful only on one of the listed bases. | yes | yes |
+| `REF-OBL-CONSENT-PROOF` | NDPA s.26(1) | 17 | The data controller must be able to prove consent. | yes | yes |
+| `REF-OBL-CONSENT-REQUIRED` | GAID Art. 18(1) | 24 | Consent is required for direct marketing, sensitive data and other listed processing. | yes | yes |
+| `REF-OBL-NOTICE` | NDPA s.27(1) | 18 | Before collecting personal data directly, the controller must give the listed information. | yes | yes |
+| `REF-OBL-PRIVACY-POLICY` | GAID Art. 7(k) | 13 | Publish the organisation's privacy policy on its platforms. | yes | yes |
+| `REF-OBL-COOKIE-NOTICE` | GAID Art. 7(l) | 14 | Provide privacy and cookie notices on the website home page, with a choice to accept or decline. | yes | yes |
+| `REF-OBL-COOKIES` | GAID Art. 19(1) | 24 | Cookies and other tracking tools must follow the data protection principles. | yes | yes |
+| `REF-OBL-RIGHTS` | NDPA s.34(1) | 22 | Data subjects may obtain confirmation of and information about the processing of their data. | yes | yes |
+| `REF-OBL-DPIA` | NDPA s.28(1) | 19 | High-risk processing needs a data privacy impact assessment before it starts. | yes | yes |
+| `REF-OBL-SOFTWARE-DEPLOYMENT` | GAID Art. 31(1) | 35 | Anyone deploying software that tracks or communicates with data subjects must abide by the NDPA. | yes | yes |
+| `REF-OBL-PROCESSORS` | NDPA s.29(1) | 19 | A controller engaging a processor must ensure the processor complies with the Act. | yes | yes |
+| `REF-OBL-DPA` | GAID Art. 34(1) | 39 | Processing on behalf of a controller relies on a Data Processing Agreement. | yes | yes |
+| `REF-OBL-CHILDREN` | NDPA s.31(1) | 21 | Consent for a child's data comes from a parent or legal guardian. | yes | yes |
+| `REF-OBL-SECURITY` | NDPA s.39(1) | 25 | Appropriate technical and organisational security measures are required. | yes | yes |
+| `REF-OBL-SECURITY-SCHEDULES` | GAID Art. 29(1) | 34 | Keep schedules for monitoring, evaluating and maintaining data security systems. | yes | yes |
+| `REF-OBL-BREACH-NOTICE` | NDPA s.40(2) | 26 | Notify the Commission within 72 hours of becoming aware of a risky breach. | yes | yes |
+| `REF-OBL-TRANSFERS` | NDPA s.41(1) | 27 | Personal data leaves Nigeria only with adequate protection or another listed basis. | yes | yes |
+| `REF-OBL-TRAINING` | GAID Art. 30(1) | 34 | Prepare and implement a schedule for internal privacy sensitisation and training. | yes | yes |
+| `REF-OBL-DPO-REPORT` | GAID Art. 13(1) | 19 | The DPO compiles a semi-annual data protection report for management. | yes | yes |
+| `REF-OBL-ROPA` | GAID Art. 13(3) | 19 | The DPO's semi-annual report forms part of the controller's Record of Processing Activities (so a ROPA is kept). | yes | yes |
 <!-- END GENERATED -->
 
 ## Source documents
@@ -156,8 +186,13 @@ These are faithful to the PDFs. None changes a rule, except where noted.
 
 ## Human review status
 
-The project owner reviewed every entry against the printed PDFs on 10 December 2026
-(`docs/review/M01-human-review-checklist.md`): 50 confirmed, 1 not confirmed.
+The project owner reviewed every entry against the printed PDFs
+(`docs/review/M01-human-review-checklist.md`): the first 51 on 10 December 2026 (50
+confirmed, 1 not confirmed), and the 30 added for Milestone 4 on 28 December 2026 (all
+confirmed), reading each against a highlighted crop of the printed page.
+
+An approval belongs to the claim the owner read. If a claim is reworded later, its answer
+is dropped when the checklist is rewritten and a test fails until the owner re-confirms it.
 
 - **Not confirmed:** `REF-CAR-FEE-EHL-B` (Schedule 10, EHL band B). The text is printed as
   shown above; it is the official text that is unclear, so this entry stays
@@ -165,11 +200,65 @@ The project owner reviewed every entry against the printed PDFs on 10 December 2
 
 ## How M4 handles unclear text
 
+Implemented in `src/oluso/core/classification/rules.py` (ADR 0010) and tested in
+`tests/test_registration_rules.py`.
+
 - **EHL organisation with 2,500–9,999 data subjects (CAR filing fee):** show
   "₦200,000 per GAID Schedule 10, but the band is unclear in the official text; confirm with
   the NDPC or your DPCO". Never present this fee as certain.
 - **Exactly 1,000 or exactly 5,000 data subjects (designation level):** return "needs
   professional confirmation" (see "Where the corpus differs from the build brief").
+- **A para. 1 trigger and a para. 4 exception both fit** (for example a small e-commerce
+  trader with routine contact files, the U09 case): "needs professional confirmation", citing
+  both. Where para. 4 does not fit, the para. 1 trigger stands. Para. 4 lists (a), (b) and (c)
+  with the same standing, so all three are treated alike. No NDPC clarification of how para. 4
+  interacts with para. 1 was found (searched 28 December 2026); para. 4 is new in the GAID and
+  was not in the 2024 Guidance Notice.
+- **An unanswered para. 4 fact is not "no".** If it is not known whether the organisation is
+  a trader or artisan, or a trader's staff count, routine-files answer or data-sharing answer
+  is missing, a para. 1 trigger gives "needs professional confirmation".
+- **A listed type and its numbers.** Schedule 7 reproduces the NDPC's Guidance Notice
+  NDPC/HQ/GN/VOL.03/B/24 (19 December 2024). Each volume band adds organisations "also" in a
+  class, "apart from those mentioned" in a list; its cross-references in para. 3(1)(d) and (f)
+  read "3(1)(e)" and "3(1)(g)", where the earlier notice NDPC/HQ/GN/VOL.02/24 (14 February
+  2024) read "3(1)(c)" and "3(1)(e)", so the GAID's appear to be copying slips. Read literally,
+  each band still covers every organisation not on its own class's list, and the text never
+  says which applies when a type's list and its numbers give different classes. The NDPA sets
+  no classes itself (s.65 leaves them to the Commission). So Olùṣọ́ follows the text and does
+  not pick (owner's decision, 29 December 2026):
+  - **list and numbers agree, or only one applies:** that class, firmly;
+  - **list and numbers differ, in either direction:** "needs professional confirmation",
+    citing both (a primary school with 6,000 pupils is OHL by its list and UHL by
+    para. 3(1)(b); a fintech with 300 users is UHL by its list and OHL by para. 3(1)(f));
+  - **exactly 1,000 or 5,000, listed or not:** no band applies, a gap in the text, so "needs
+    professional confirmation";
+  - **number of data subjects not known, listed or not:** whether the numbers agree cannot be
+    checked, so "needs professional confirmation".
+  This is what the build brief asked for.
+- **Faith-based and the other para. 6 classes:** exempt from registration only. The result
+  says the NDPA still applies (s.2), and that religious beliefs are sensitive personal data
+  (s.30, defined in s.65). Whether exempt classes still file a CAR is not stated, and is
+  flagged.
+- **Schedule 10 gives no period** for its data-subject bands; the result uses the six-month
+  figure and says so.
+
+## Court decisions on registration (context; not in the corpus)
+
+Read from reports and law-firm summaries, not the judgments themselves; to be checked against
+the judgments before anything commercial.
+
+- **Frank Ijege v. NDPC (FHC/KD/CS/34/2024), Federal High Court, Kaduna, 22 November 2024.**
+  Reported as declaring some paragraphs of the February 2024 Guidance Notice
+  (NDPC/HQ/GN/VOL.02/24) invalid, including the fiduciary-relationship basis for designation
+  and some agent and vendor categories, and directing the NDPC to clarify exemptions and who is
+  not of major importance. The replacement notice of 19 December 2024, reproduced as GAID
+  Schedule 7, adds paras. 4 and 6 (not of major importance; exemptions). Olùṣọ́ uses the
+  February 2024 notice only as evidence of drafting (its cross-references), never as law.
+- **Emmanuel Harunna v. NDPC (FHC/L/CS/1116/2024), Federal High Court, Lagos, reported July
+  2026.** Reported as holding that the NDPC acted within its powers in designating
+  organisations in the OHL category as of major importance, including Point of Sale agents,
+  and dismissing the challenge. This supports treating OHL designation as valid; it does not
+  change any rule Olùṣọ́ applies.
 
 ## Context only (not encoded, not in the corpus)
 
