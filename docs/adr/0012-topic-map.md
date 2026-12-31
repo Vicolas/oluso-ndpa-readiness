@@ -26,12 +26,17 @@ right legal terms; when it chose wrongly, BM25 and the embeddings had nothing to
 
 ## How it was written, and the bias that leaves
 Provision by provision through the NDPA and the GAID's articles and schedules, from each
-provision's own subject. The owner's questions U21 to U30, the fresh test for this change,
-had been read before the map was written (they arrived the same day), so they are not a
-blind test of it; the map was frozen before any score on them was seen and is changed
-only on the dev questions' evidence. The held-out test questions (G-series, test split)
+provision's own subject. All of the owner's questions (U01 to U30) had been read before
+the map was written, so none of them is a blind test of it. The Mac review (31 December)
+found phrases that echoed their wording ("google search", "rider", "credit report",
+"payroll company", "test result" and others); with those removed, the map finds a listed
+provision for 5 of U21 to U30 and 5 of U11 to U19 (from 1 and 1 without it), and the dev
+and held-out results do not change. The held-out test questions (G-series, test split)
 were not looked at while writing it. A further set of questions written after this
 change is the clean test.
+
+The same review found NDPA s.49 matched to buying or selling data; s.49 covers only
+failing to comply with a compliance order, so those phrases were removed.
 
 ## Consequences
 - Changing the map changes search results, so `make eval` must be re-run, and the

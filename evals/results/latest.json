@@ -8097,15 +8097,15 @@
           },
           "user_written": {
             "n": 29,
-            "hit_at_5": 0.8275862068965517,
-            "recall_at_5": 0.44310344827586207,
-            "mrr_at_10": 0.5873563218390804
+            "hit_at_5": 0.6551724137931034,
+            "recall_at_5": 0.37413793103448273,
+            "mrr_at_10": 0.5298850574712644
           },
           "user_written_after_live_run": {
             "n": 10,
-            "hit_at_5": 0.8,
-            "recall_at_5": 0.35,
-            "mrr_at_10": 0.4033333333333333
+            "hit_at_5": 0.5,
+            "recall_at_5": 0.2333333333333333,
+            "mrr_at_10": 0.30333333333333334
           }
         },
         "questions": {
@@ -8220,10 +8220,10 @@
             "rr": 1.0,
             "retrieved": [
               "GAID Art. 6",
-              "NDPA s.39",
               "NDPA s.2",
               "NDPA s.30",
-              "NDPA s.5"
+              "NDPA s.5",
+              "NDPA s.41"
             ]
           },
           "G19": {
@@ -9008,28 +9008,28 @@
           },
           "U13": {
             "id": "U13",
-            "hit": 1.0,
-            "recall": 0.5,
-            "rr": 0.3333333333333333,
+            "hit": 0.0,
+            "recall": 0.0,
+            "rr": 0.0,
             "retrieved": [
               "NDPA s.25",
               "GAID Art. 52",
-              "NDPA s.30",
               "GAID Sch. 8",
-              "GAID Art. 43"
+              "GAID Art. 43",
+              "GAID Sch. 5"
             ]
           },
           "U14": {
             "id": "U14",
-            "hit": 1.0,
-            "recall": 0.3333333333333333,
-            "rr": 0.3333333333333333,
+            "hit": 0.0,
+            "recall": 0.0,
+            "rr": 0.0,
             "retrieved": [
               "NDPA s.22",
               "GAID Art. 38",
-              "NDPA s.39",
               "GAID Art. 41",
-              "GAID Sch. 8"
+              "GAID Sch. 8",
+              "GAID Art. 46"
             ]
           },
           "U15": {
@@ -9125,14 +9125,14 @@
           },
           "U23": {
             "id": "U23",
-            "hit": 1.0,
-            "recall": 0.5,
-            "rr": 0.3333333333333333,
+            "hit": 0.0,
+            "recall": 0.0,
+            "rr": 0.0,
             "retrieved": [
               "GAID Art. 17",
               "GAID Art. 38",
-              "NDPA s.3",
               "GAID Sch. 4",
+              "NDPA s.26",
               "GAID Art. 6"
             ]
           },
@@ -9142,8 +9142,8 @@
             "recall": 0.3333333333333333,
             "rr": 0.3333333333333333,
             "retrieved": [
-              "GAID Art. 38",
               "NDPA s.36",
+              "GAID Art. 38",
               "NDPA s.34",
               "GAID Art. 34",
               "GAID Art. 52"
@@ -9164,15 +9164,15 @@
           },
           "U26": {
             "id": "U26",
-            "hit": 1.0,
-            "recall": 0.3333333333333333,
-            "rr": 0.3333333333333333,
+            "hit": 0.0,
+            "recall": 0.0,
+            "rr": 0.0,
             "retrieved": [
               "NDPA s.58",
               "GAID Sch. 8",
-              "NDPA s.40",
               "NDPA s.31",
-              "GAID Sch. 7 para. 2"
+              "GAID Sch. 7 para. 2",
+              "GAID Art. 1"
             ]
           },
           "U27": {
@@ -9190,15 +9190,15 @@
           },
           "U28": {
             "id": "U28",
-            "hit": 1.0,
-            "recall": 0.3333333333333333,
-            "rr": 0.3333333333333333,
+            "hit": 0.0,
+            "recall": 0.0,
+            "rr": 0.0,
             "retrieved": [
               "NDPA s.21",
               "GAID Art. 13",
-              "GAID Art. 36",
               "GAID Art. 9",
-              "NDPA s.23"
+              "NDPA s.23",
+              "GAID Art. 51"
             ]
           },
           "U29": {
@@ -9305,10 +9305,10 @@
         ],
         "retrieved": [
           "GAID Art. 6",
-          "NDPA s.39",
           "NDPA s.2",
           "NDPA s.30",
-          "NDPA s.5"
+          "NDPA s.5",
+          "NDPA s.41"
         ],
         "recall": 0.5
       },
@@ -9719,11 +9719,11 @@
         "retrieved": [
           "NDPA s.25",
           "GAID Art. 52",
-          "NDPA s.30",
           "GAID Sch. 8",
-          "GAID Art. 43"
+          "GAID Art. 43",
+          "GAID Sch. 5"
         ],
-        "recall": 0.5
+        "recall": 0.0
       },
       {
         "id": "U14",
@@ -9736,11 +9736,11 @@
         "retrieved": [
           "NDPA s.22",
           "GAID Art. 38",
-          "NDPA s.39",
           "GAID Art. 41",
-          "GAID Sch. 8"
+          "GAID Sch. 8",
+          "GAID Art. 46"
         ],
-        "recall": 0.3333333333333333
+        "recall": 0.0
       },
       {
         "id": "U15",
@@ -9849,11 +9849,11 @@
         "retrieved": [
           "GAID Art. 17",
           "GAID Art. 38",
-          "NDPA s.3",
           "GAID Sch. 4",
+          "NDPA s.26",
           "GAID Art. 6"
         ],
-        "recall": 0.5
+        "recall": 0.0
       },
       {
         "id": "U24",
@@ -9864,8 +9864,8 @@
           "NDPA s.24"
         ],
         "retrieved": [
-          "GAID Art. 38",
           "NDPA s.36",
+          "GAID Art. 38",
           "NDPA s.34",
           "GAID Art. 34",
           "GAID Art. 52"
@@ -9899,11 +9899,11 @@
         "retrieved": [
           "NDPA s.58",
           "GAID Sch. 8",
-          "NDPA s.40",
           "NDPA s.31",
-          "GAID Sch. 7 para. 2"
+          "GAID Sch. 7 para. 2",
+          "GAID Art. 1"
         ],
-        "recall": 0.3333333333333333
+        "recall": 0.0
       },
       {
         "id": "U27",
@@ -9933,11 +9933,11 @@
         "retrieved": [
           "NDPA s.21",
           "GAID Art. 13",
-          "GAID Art. 36",
           "GAID Art. 9",
-          "NDPA s.23"
+          "NDPA s.23",
+          "GAID Art. 51"
         ],
-        "recall": 0.3333333333333333
+        "recall": 0.0
       },
       {
         "id": "U29",

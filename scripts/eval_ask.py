@@ -39,8 +39,8 @@ DOC = ROOT / "docs" / "evaluation.md"
 # The owner wrote these after the Milestone 3 fixes, before seeing any scores, so they are
 # the fair test of those fixes (golden set draft-2). Reported separately as well.
 WRITTEN_AFTER_FIXES = {f"U{n}" for n in range(11, 20)} | {"X11"}
-# Written after the first full live run, before the topic map and prompt version 3 were
-# measured: the fair test of those changes (golden set draft-4).
+# Written after the first full live run (golden set draft-4). A fair test of prompt
+# version 3; not a blind test of the topic map, which was written after they were read.
 WRITTEN_AFTER_LIVE_RUN = {f"U{n}" for n in range(21, 31)}
 BEGIN = "<!-- BEGIN GENERATED: ask (make eval-ask) -->"
 END = "<!-- END GENERATED: ask -->"
@@ -170,7 +170,8 @@ def main() -> None:
             f"| Provider errors | {summary['errors']} |",
             "",
             f"**Questions the owner wrote after the Milestone 3 fixes** ({fresh['questions']}: "
-            "U11 to U19 and X11), the fairest test of those fixes:",
+            "U11 to U19 and X11), a fair test of those fixes, but not of the topic map, which "
+            "was written after they had been read (ADR 0012):",
             "",
             "| Check | Result |",
             "|---|---|",
@@ -181,8 +182,8 @@ def main() -> None:
             f"{pct(fresh['answered_citing_a_relevant_provision'])} |",
             "",
             f"**Questions the owner wrote after the first full live run** "
-            f"({after_live_run['questions']}: U21 to U30), the fair test of the topic map and "
-            "prompt version 3:",
+            f"({after_live_run['questions']}: U21 to U30). They test prompt version 3, but not "
+            "the topic map blindly: it was written after they had been read (ADR 0012).",
             "",
             "| Check | Result |",
             "|---|---|",
