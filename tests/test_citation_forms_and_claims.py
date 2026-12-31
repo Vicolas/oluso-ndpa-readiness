@@ -106,6 +106,25 @@ def test_uncited_claim_that_something_can_be_ignored_is_removed() -> None:
     assert result.removed == ("Registration can be ignored.",)
 
 
+def test_live_u09_sentence_citing_a_power_to_exempt_is_removed() -> None:
+    # The live reply cited NDPA s.44(6), "The Commission may exempt ...": a power, not an
+    # exemption, and "can be ignored" is never supported whatever is cited.
+    live = (
+        "While [NDPA s.44(6)] allows the Commission to exempt classes of controllers or "
+        "processors from registration, the guidance already classifies small traders like "
+        "yours as not of major importance, meaning registration can be ignored under the "
+        "current provisions."
+    )
+    result = check_negative_claims(live, passages("ndpa-s-44-01", "gaid-sch-7-para-4-01"))
+    assert result.removed == (live,)
+    assert result.text == ""
+
+
+def test_a_power_to_exempt_does_not_support_a_claim() -> None:
+    text = "Small businesses are not required to register [NDPA s.44(6)]."
+    assert check_negative_claims(text, passages("ndpa-s-44-01")).removed == (text,)
+
+
 def test_claim_the_cited_provision_itself_makes_is_kept() -> None:
     text = "Faith-based organisations are not required to register [GAID Sch. 7 para. 6(b)]."
     assert check_negative_claims(text, passages("gaid-sch-7-para-6-01")).removed == ()
