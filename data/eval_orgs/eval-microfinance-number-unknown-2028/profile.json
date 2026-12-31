@@ -1,0 +1,215 @@
+{
+  "id": "eval-microfinance-number-unknown-2028",
+  "name": "Faroji Microfinance Bank",
+  "disclaimer": "Fictional organisation for demonstration and evaluation. All names, places and data are invented; any resemblance to a real organisation is coincidental.",
+  "city": "Uyo",
+  "state": "Akwa Ibom",
+  "description": "A microfinance bank that has not counted how many customers' data it handled in the last six months.",
+  "sector_label": "Microfinance banking",
+  "staff_count": 26,
+  "registration": {
+    "household_only": false,
+    "keeps_filing_system": true,
+    "data_subjects_6_months": null,
+    "commercial_ict_services": false,
+    "sectors": [
+      "financial"
+    ],
+    "listed_types": [
+      "microfinance_bank"
+    ],
+    "factors": [],
+    "is_trader": false,
+    "is_artisan": false,
+    "staff_count": 26,
+    "routine_contact_files_only": null,
+    "transmits_data_as_trade_object": null,
+    "social_media_community": false,
+    "exempt_class": null,
+    "processors_engaged_12_months": null,
+    "tenant_id": null
+  },
+  "practices": {
+    "has_website": false,
+    "uses_cookies": false,
+    "relies_on_consent": true,
+    "collects_directly": true,
+    "high_risk_processing": false,
+    "deploys_tracking_software": false,
+    "uses_processors": false,
+    "transfers_abroad": false,
+    "processes_children_data": false,
+    "processes_sensitive_data": false
+  },
+  "systems": [
+    {
+      "name": "Core banking system",
+      "people": "customers",
+      "holds": [
+        "Identity details",
+        "Account history"
+      ],
+      "shared_with": []
+    },
+    {
+      "name": "HR and payroll files",
+      "people": "staff",
+      "holds": [
+        "Staff records, bank details and payroll"
+      ],
+      "shared_with": []
+    }
+  ],
+  "data_categories": [
+    {
+      "name": "Identity details",
+      "sensitive": false
+    },
+    {
+      "name": "Account history",
+      "sensitive": false
+    },
+    {
+      "name": "Staff records, bank details and payroll",
+      "sensitive": false
+    }
+  ],
+  "vendors": [],
+  "transfers": [],
+  "evidence": {
+    "OBL-LAWFUL-001": [
+      {
+        "question": "Has the organisation recorded which lawful basis it relies on for each purpose?",
+        "answer": "yes",
+        "note": ""
+      },
+      {
+        "question": "Can it explain why that basis fits each purpose?",
+        "answer": "no",
+        "note": "Not in place."
+      }
+    ],
+    "OBL-PRINCIPLES-001": [
+      {
+        "question": "Is personal data collected for stated purposes and limited to what those purposes need?",
+        "answer": "yes",
+        "note": ""
+      },
+      {
+        "question": "Is there a regular review of data that is no longer needed?",
+        "answer": "yes",
+        "note": ""
+      }
+    ],
+    "OBL-CONSENT-001": [
+      {
+        "question": "Are consents recorded with what was agreed and when?",
+        "answer": "yes",
+        "note": ""
+      },
+      {
+        "question": "Can people withdraw consent as easily as they gave it?",
+        "answer": "yes",
+        "note": ""
+      }
+    ],
+    "OBL-NOTICE-001": [
+      {
+        "question": "Are people given the information the NDPA lists before their data is collected?",
+        "answer": "yes",
+        "note": ""
+      },
+      {
+        "question": "Does the notice name the lawful basis and the purposes?",
+        "answer": "yes",
+        "note": ""
+      }
+    ],
+    "OBL-POLICY-001": [
+      {
+        "question": "Is a privacy policy published on the organisation's platforms?",
+        "answer": "yes",
+        "note": ""
+      },
+      {
+        "question": "Has it been reviewed against the NDPA?",
+        "answer": "yes",
+        "note": ""
+      }
+    ],
+    "OBL-RIGHTS-001": [
+      {
+        "question": "Is there a way for people to ask what data the organisation holds about them?",
+        "answer": "no",
+        "note": "Not in place."
+      },
+      {
+        "question": "Are requests logged and answered without unreasonable delay?",
+        "answer": "no",
+        "note": "Not in place."
+      }
+    ],
+    "OBL-ROPA-001": [
+      {
+        "question": "Is there a record of what personal data is processed, why, where it is kept and who receives it?",
+        "answer": "yes",
+        "note": ""
+      }
+    ],
+    "OBL-SECURITY-001": [
+      {
+        "question": "Are access controls, backups and encryption in place for personal data?",
+        "answer": "yes",
+        "note": ""
+      },
+      {
+        "question": "Are staff duties around personal data defined?",
+        "answer": "yes",
+        "note": ""
+      }
+    ],
+    "OBL-SECURITY-002": [
+      {
+        "question": "Is there a schedule for checking and maintaining security systems?",
+        "answer": "yes",
+        "note": ""
+      }
+    ],
+    "OBL-BREACH-001": [
+      {
+        "question": "Is there a written breach response plan naming who decides and who notifies?",
+        "answer": "no",
+        "note": "Not in place."
+      },
+      {
+        "question": "Could the Commission be notified within 72 hours of becoming aware of a breach?",
+        "answer": "no",
+        "note": "Not in place."
+      }
+    ],
+    "OBL-RETENTION-001": [
+      {
+        "question": "Is there a retention schedule saying how long each kind of data is kept?",
+        "answer": "yes",
+        "note": ""
+      },
+      {
+        "question": "Is data deleted or anonymised when the period ends?",
+        "answer": "yes",
+        "note": ""
+      }
+    ],
+    "OBL-TRAINING-001": [
+      {
+        "question": "Is there a training schedule on data privacy for staff?",
+        "answer": "no",
+        "note": "Not in place."
+      },
+      {
+        "question": "Is attendance recorded?",
+        "answer": "no",
+        "note": "Not in place."
+      }
+    ]
+  }
+}

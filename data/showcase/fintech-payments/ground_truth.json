@@ -1,0 +1,37 @@
+{
+  "organisation_id": "fintech-payments",
+  "disclaimer": "Fictional organisation for demonstration and evaluation. All names, places and data are invented; any resemblance to a real organisation is coincidental.",
+  "expected": {
+    "act_applies": "yes",
+    "major_importance": "yes",
+    "registration": "yes",
+    "tier": "UHL",
+    "registration_fee_naira": 250000,
+    "deciding_refs": [
+      "REF-UHL-LIST-AND-FEE",
+      "REF-UHL-VOLUME"
+    ],
+    "why": "Fintechs and payment gateway service providers are listed UHL in GAID Sch. 7 para. 3(1)(a), and 48,000 data subjects in six months is over 5,000, the UHL band of para. 3(1)(b), so the two agree."
+  },
+  "gaps": [
+    "OBL-COOKIES-001",
+    "OBL-DPIA-001",
+    "OBL-TRAINING-001",
+    "OBL-TRANSFER-001"
+  ],
+  "met": [
+    "OBL-BREACH-001",
+    "OBL-CONSENT-001",
+    "OBL-LAWFUL-001",
+    "OBL-NOTICE-001",
+    "OBL-POLICY-001",
+    "OBL-PRINCIPLES-001",
+    "OBL-PROCESSORS-001",
+    "OBL-RETENTION-001",
+    "OBL-RIGHTS-001",
+    "OBL-ROPA-001",
+    "OBL-SECURITY-001",
+    "OBL-SECURITY-002",
+    "OBL-SOFTWARE-001"
+  ]
+}

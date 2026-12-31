@@ -1,0 +1,34 @@
+{
+  "organisation_id": "eval-faith-based-2053",
+  "disclaimer": "Fictional organisation for demonstration and evaluation. All names, places and data are invented; any resemblance to a real organisation is coincidental.",
+  "expected": {
+    "act_applies": "yes",
+    "major_importance": "yes",
+    "registration": "no",
+    "tier": "EHL",
+    "registration_fee_naira": null,
+    "deciding_refs": [
+      "REF-REGISTRATION-EXEMPT-CLASSES",
+      "REF-NDPA-APPLICATION"
+    ],
+    "why": "Faith-based organisations are exempt from registration (GAID Sch. 7 para. 6(b)), but the NDPA still applies (s.2) and religious beliefs are sensitive personal data (s.30). Its numbers are in the EHL band."
+  },
+  "gaps": [
+    "OBL-CONSENT-001",
+    "OBL-LAWFUL-001",
+    "OBL-NOTICE-001",
+    "OBL-SECURITY-001",
+    "OBL-SECURITY-002"
+  ],
+  "met": [
+    "OBL-BREACH-001",
+    "OBL-CHILDREN-001",
+    "OBL-POLICY-001",
+    "OBL-PRINCIPLES-001",
+    "OBL-RETENTION-001",
+    "OBL-RIGHTS-001",
+    "OBL-ROPA-001",
+    "OBL-SENSITIVE-001",
+    "OBL-TRAINING-001"
+  ]
+}

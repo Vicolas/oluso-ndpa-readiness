@@ -1,0 +1,31 @@
+{
+  "organisation_id": "eval-artisan-2047",
+  "disclaimer": "Fictional organisation for demonstration and evaluation. All names, places and data are invented; any resemblance to a real organisation is coincidental.",
+  "expected": {
+    "act_applies": "yes",
+    "major_importance": "needs professional confirmation",
+    "registration": "needs professional confirmation",
+    "tier": "OHL",
+    "registration_fee_naira": null,
+    "deciding_refs": [
+      "REF-REG-200-IN-SIX-MONTHS",
+      "REF-NOT-MAJOR-SMALL-TRADERS"
+    ],
+    "why": "Over 200 data subjects designates it (GAID Sch. 7 para. 1(1)(a)), but artisans keeping only routine contact files are not of major importance (para. 4(b)). The text points both ways."
+  },
+  "gaps": [
+    "OBL-BREACH-001",
+    "OBL-LAWFUL-001",
+    "OBL-NOTICE-001",
+    "OBL-SECURITY-001",
+    "OBL-SECURITY-002",
+    "OBL-TRAINING-001"
+  ],
+  "met": [
+    "OBL-POLICY-001",
+    "OBL-PRINCIPLES-001",
+    "OBL-RETENTION-001",
+    "OBL-RIGHTS-001",
+    "OBL-ROPA-001"
+  ]
+}

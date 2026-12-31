@@ -1,0 +1,325 @@
+{
+  "id": "secondary-hospital",
+  "name": "Ọ̀nà Specialist Hospital",
+  "disclaimer": "Fictional organisation for demonstration and evaluation. All names, places and data are invented; any resemblance to a real organisation is coincidental.",
+  "city": "Ibadan",
+  "state": "Oyo",
+  "description": "A private secondary-care hospital with outpatient clinics, a maternity ward and a laboratory. Patients book appointments on WhatsApp.",
+  "sector_label": "Secondary health care",
+  "staff_count": 140,
+  "registration": {
+    "household_only": false,
+    "keeps_filing_system": true,
+    "data_subjects_6_months": 3800,
+    "commercial_ict_services": false,
+    "sectors": [
+      "health"
+    ],
+    "listed_types": [
+      "hospital_secondary_tertiary"
+    ],
+    "factors": [],
+    "is_trader": false,
+    "is_artisan": false,
+    "staff_count": 140,
+    "routine_contact_files_only": null,
+    "transmits_data_as_trade_object": null,
+    "social_media_community": false,
+    "exempt_class": null,
+    "processors_engaged_12_months": null,
+    "tenant_id": null
+  },
+  "practices": {
+    "has_website": true,
+    "uses_cookies": false,
+    "relies_on_consent": true,
+    "collects_directly": true,
+    "high_risk_processing": true,
+    "deploys_tracking_software": false,
+    "uses_processors": true,
+    "transfers_abroad": true,
+    "processes_children_data": true,
+    "processes_sensitive_data": true
+  },
+  "systems": [
+    {
+      "name": "Electronic medical records",
+      "people": "patients",
+      "holds": [
+        "Identity and contact details",
+        "Medical records and test results",
+        "Next of kin"
+      ],
+      "shared_with": []
+    },
+    {
+      "name": "Laboratory system",
+      "people": "patients",
+      "holds": [
+        "Identity and contact details",
+        "Medical records and test results"
+      ],
+      "shared_with": []
+    },
+    {
+      "name": "Billing and HMO claims",
+      "people": "patients",
+      "holds": [
+        "Identity and contact details",
+        "HMO and billing details"
+      ],
+      "shared_with": []
+    },
+    {
+      "name": "Appointment line on WhatsApp",
+      "people": "patients",
+      "holds": [
+        "Identity and contact details",
+        "Medical records and test results"
+      ],
+      "shared_with": []
+    },
+    {
+      "name": "HR and payroll files",
+      "people": "staff",
+      "holds": [
+        "Staff records, bank details and payroll"
+      ],
+      "shared_with": []
+    }
+  ],
+  "data_categories": [
+    {
+      "name": "Identity and contact details",
+      "sensitive": false
+    },
+    {
+      "name": "Medical records and test results",
+      "sensitive": true
+    },
+    {
+      "name": "HMO and billing details",
+      "sensitive": false
+    },
+    {
+      "name": "Next of kin",
+      "sensitive": false
+    },
+    {
+      "name": "Staff records, bank details and payroll",
+      "sensitive": false
+    }
+  ],
+  "vendors": [
+    {
+      "service": "Electronic medical records hosting",
+      "country": "Nigeria",
+      "system": "Electronic medical records",
+      "has_agreement": true
+    },
+    {
+      "service": "HMO claims processing",
+      "country": "Nigeria",
+      "system": "Billing and HMO claims",
+      "has_agreement": true
+    },
+    {
+      "service": "WhatsApp Business messaging",
+      "country": "United States",
+      "system": "Appointment line on WhatsApp",
+      "has_agreement": true
+    }
+  ],
+  "transfers": [
+    {
+      "country": "United States",
+      "purpose": "WhatsApp Business messaging"
+    }
+  ],
+  "evidence": {
+    "OBL-LAWFUL-001": [
+      {
+        "question": "Has the organisation recorded which lawful basis it relies on for each purpose?",
+        "answer": "yes",
+        "note": ""
+      },
+      {
+        "question": "Can it explain why that basis fits each purpose?",
+        "answer": "yes",
+        "note": ""
+      }
+    ],
+    "OBL-PRINCIPLES-001": [
+      {
+        "question": "Is personal data collected for stated purposes and limited to what those purposes need?",
+        "answer": "yes",
+        "note": ""
+      },
+      {
+        "question": "Is there a regular review of data that is no longer needed?",
+        "answer": "yes",
+        "note": ""
+      }
+    ],
+    "OBL-CONSENT-001": [
+      {
+        "question": "Are consents recorded with what was agreed and when?",
+        "answer": "yes",
+        "note": ""
+      },
+      {
+        "question": "Can people withdraw consent as easily as they gave it?",
+        "answer": "yes",
+        "note": ""
+      }
+    ],
+    "OBL-NOTICE-001": [
+      {
+        "question": "Are people given the information the NDPA lists before their data is collected?",
+        "answer": "no",
+        "note": "Not in place."
+      },
+      {
+        "question": "Does the notice name the lawful basis and the purposes?",
+        "answer": "no",
+        "note": "Not in place."
+      }
+    ],
+    "OBL-POLICY-001": [
+      {
+        "question": "Is a privacy policy published on the organisation's platforms?",
+        "answer": "yes",
+        "note": ""
+      },
+      {
+        "question": "Has it been reviewed against the NDPA?",
+        "answer": "yes",
+        "note": ""
+      }
+    ],
+    "OBL-RIGHTS-001": [
+      {
+        "question": "Is there a way for people to ask what data the organisation holds about them?",
+        "answer": "yes",
+        "note": ""
+      },
+      {
+        "question": "Are requests logged and answered without unreasonable delay?",
+        "answer": "yes",
+        "note": ""
+      }
+    ],
+    "OBL-ROPA-001": [
+      {
+        "question": "Is there a record of what personal data is processed, why, where it is kept and who receives it?",
+        "answer": "yes",
+        "note": ""
+      }
+    ],
+    "OBL-DPIA-001": [
+      {
+        "question": "Has a data privacy impact assessment been done for each high-risk activity?",
+        "answer": "yes",
+        "note": ""
+      },
+      {
+        "question": "Were its actions completed before the processing started?",
+        "answer": "yes",
+        "note": ""
+      }
+    ],
+    "OBL-SECURITY-001": [
+      {
+        "question": "Are access controls, backups and encryption in place for personal data?",
+        "answer": "yes",
+        "note": ""
+      },
+      {
+        "question": "Are staff duties around personal data defined?",
+        "answer": "yes",
+        "note": ""
+      }
+    ],
+    "OBL-SECURITY-002": [
+      {
+        "question": "Is there a schedule for checking and maintaining security systems?",
+        "answer": "no",
+        "note": "Not in place."
+      }
+    ],
+    "OBL-BREACH-001": [
+      {
+        "question": "Is there a written breach response plan naming who decides and who notifies?",
+        "answer": "yes",
+        "note": ""
+      },
+      {
+        "question": "Could the Commission be notified within 72 hours of becoming aware of a breach?",
+        "answer": "no",
+        "note": "Not in place."
+      }
+    ],
+    "OBL-PROCESSORS-001": [
+      {
+        "question": "Is there a data processing agreement with each processor (for example payroll or cloud providers)?",
+        "answer": "yes",
+        "note": ""
+      },
+      {
+        "question": "Are processors checked for the protections the NDPA requires?",
+        "answer": "yes",
+        "note": ""
+      }
+    ],
+    "OBL-TRANSFER-001": [
+      {
+        "question": "Is each transfer outside Nigeria covered by adequate protection or another NDPA basis?",
+        "answer": "yes",
+        "note": ""
+      }
+    ],
+    "OBL-RETENTION-001": [
+      {
+        "question": "Is there a retention schedule saying how long each kind of data is kept?",
+        "answer": "no",
+        "note": "Not in place."
+      },
+      {
+        "question": "Is data deleted or anonymised when the period ends?",
+        "answer": "no",
+        "note": "Not in place."
+      }
+    ],
+    "OBL-TRAINING-001": [
+      {
+        "question": "Is there a training schedule on data privacy for staff?",
+        "answer": "yes",
+        "note": ""
+      },
+      {
+        "question": "Is attendance recorded?",
+        "answer": "yes",
+        "note": ""
+      }
+    ],
+    "OBL-CHILDREN-001": [
+      {
+        "question": "Is a parent's or guardian's consent obtained where children's data relies on consent?",
+        "answer": "yes",
+        "note": ""
+      },
+      {
+        "question": "Is there a way to verify age?",
+        "answer": "yes",
+        "note": ""
+      }
+    ],
+    "OBL-SENSITIVE-001": [
+      {
+        "question": "Is a listed ground recorded for each kind of sensitive personal data (health, religion and so on)?",
+        "answer": "no",
+        "note": "Not in place."
+      }
+    ]
+  }
+}

@@ -1,0 +1,239 @@
+{
+  "id": "eval-health-software-2045",
+  "name": "Lodiwa Health Systems",
+  "disclaimer": "Fictional organisation for demonstration and evaluation. All names, places and data are invented; any resemblance to a real organisation is coincidental.",
+  "city": "Lagos",
+  "state": "Lagos",
+  "description": "A small company that runs patient record software for private clinics and keeps the records on their behalf.",
+  "sector_label": "Health records service provider",
+  "staff_count": 14,
+  "registration": {
+    "household_only": false,
+    "keeps_filing_system": true,
+    "data_subjects_6_months": 133,
+    "commercial_ict_services": false,
+    "sectors": [
+      "health"
+    ],
+    "listed_types": [],
+    "factors": [
+      "sensitive_data",
+      "systematic_or_automated",
+      "technical_organisational_measures",
+      "vulnerable_data_subjects"
+    ],
+    "is_trader": false,
+    "is_artisan": false,
+    "staff_count": 14,
+    "routine_contact_files_only": null,
+    "transmits_data_as_trade_object": null,
+    "social_media_community": false,
+    "exempt_class": null,
+    "processors_engaged_12_months": null,
+    "tenant_id": null
+  },
+  "practices": {
+    "has_website": true,
+    "uses_cookies": false,
+    "relies_on_consent": false,
+    "collects_directly": false,
+    "high_risk_processing": true,
+    "deploys_tracking_software": false,
+    "uses_processors": true,
+    "transfers_abroad": true,
+    "processes_children_data": false,
+    "processes_sensitive_data": true
+  },
+  "systems": [
+    {
+      "name": "Hosted clinic records software",
+      "people": "clinic patients (processed for clients)",
+      "holds": [
+        "Patient records held for clinics"
+      ],
+      "shared_with": []
+    },
+    {
+      "name": "HR and payroll files",
+      "people": "staff",
+      "holds": [
+        "Staff records, bank details and payroll"
+      ],
+      "shared_with": []
+    }
+  ],
+  "data_categories": [
+    {
+      "name": "Patient records held for clinics",
+      "sensitive": true
+    },
+    {
+      "name": "Staff records, bank details and payroll",
+      "sensitive": false
+    }
+  ],
+  "vendors": [
+    {
+      "service": "Cloud hosting",
+      "country": "South Africa",
+      "system": "Hosted clinic records software",
+      "has_agreement": true
+    }
+  ],
+  "transfers": [
+    {
+      "country": "South Africa",
+      "purpose": "Cloud hosting"
+    }
+  ],
+  "evidence": {
+    "OBL-LAWFUL-001": [
+      {
+        "question": "Has the organisation recorded which lawful basis it relies on for each purpose?",
+        "answer": "yes",
+        "note": ""
+      },
+      {
+        "question": "Can it explain why that basis fits each purpose?",
+        "answer": "yes",
+        "note": ""
+      }
+    ],
+    "OBL-PRINCIPLES-001": [
+      {
+        "question": "Is personal data collected for stated purposes and limited to what those purposes need?",
+        "answer": "no",
+        "note": "Not in place."
+      },
+      {
+        "question": "Is there a regular review of data that is no longer needed?",
+        "answer": "no",
+        "note": "Not in place."
+      }
+    ],
+    "OBL-POLICY-001": [
+      {
+        "question": "Is a privacy policy published on the organisation's platforms?",
+        "answer": "yes",
+        "note": ""
+      },
+      {
+        "question": "Has it been reviewed against the NDPA?",
+        "answer": "no",
+        "note": "Not in place."
+      }
+    ],
+    "OBL-RIGHTS-001": [
+      {
+        "question": "Is there a way for people to ask what data the organisation holds about them?",
+        "answer": "yes",
+        "note": ""
+      },
+      {
+        "question": "Are requests logged and answered without unreasonable delay?",
+        "answer": "yes",
+        "note": ""
+      }
+    ],
+    "OBL-ROPA-001": [
+      {
+        "question": "Is there a record of what personal data is processed, why, where it is kept and who receives it?",
+        "answer": "no",
+        "note": "Not in place."
+      }
+    ],
+    "OBL-DPIA-001": [
+      {
+        "question": "Has a data privacy impact assessment been done for each high-risk activity?",
+        "answer": "yes",
+        "note": ""
+      },
+      {
+        "question": "Were its actions completed before the processing started?",
+        "answer": "yes",
+        "note": ""
+      }
+    ],
+    "OBL-SECURITY-001": [
+      {
+        "question": "Are access controls, backups and encryption in place for personal data?",
+        "answer": "yes",
+        "note": ""
+      },
+      {
+        "question": "Are staff duties around personal data defined?",
+        "answer": "no",
+        "note": "Not in place."
+      }
+    ],
+    "OBL-SECURITY-002": [
+      {
+        "question": "Is there a schedule for checking and maintaining security systems?",
+        "answer": "yes",
+        "note": ""
+      }
+    ],
+    "OBL-BREACH-001": [
+      {
+        "question": "Is there a written breach response plan naming who decides and who notifies?",
+        "answer": "yes",
+        "note": ""
+      },
+      {
+        "question": "Could the Commission be notified within 72 hours of becoming aware of a breach?",
+        "answer": "yes",
+        "note": ""
+      }
+    ],
+    "OBL-PROCESSORS-001": [
+      {
+        "question": "Is there a data processing agreement with each processor (for example payroll or cloud providers)?",
+        "answer": "yes",
+        "note": ""
+      },
+      {
+        "question": "Are processors checked for the protections the NDPA requires?",
+        "answer": "yes",
+        "note": ""
+      }
+    ],
+    "OBL-TRANSFER-001": [
+      {
+        "question": "Is each transfer outside Nigeria covered by adequate protection or another NDPA basis?",
+        "answer": "yes",
+        "note": ""
+      }
+    ],
+    "OBL-RETENTION-001": [
+      {
+        "question": "Is there a retention schedule saying how long each kind of data is kept?",
+        "answer": "yes",
+        "note": ""
+      },
+      {
+        "question": "Is data deleted or anonymised when the period ends?",
+        "answer": "yes",
+        "note": ""
+      }
+    ],
+    "OBL-TRAINING-001": [
+      {
+        "question": "Is there a training schedule on data privacy for staff?",
+        "answer": "yes",
+        "note": ""
+      },
+      {
+        "question": "Is attendance recorded?",
+        "answer": "yes",
+        "note": ""
+      }
+    ],
+    "OBL-SENSITIVE-001": [
+      {
+        "question": "Is a listed ground recorded for each kind of sensitive personal data (health, religion and so on)?",
+        "answer": "yes",
+        "note": ""
+      }
+    ]
+  }
+}

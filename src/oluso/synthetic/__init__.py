@@ -1,1 +1,1 @@
-"""Fictional Nigerian organisation generator for demos and evaluation. Filled in M5."""
+"""Fictional Nigerian organisations for the demo and the evaluation (brief Section 6.4)."""

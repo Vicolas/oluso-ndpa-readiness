@@ -1,0 +1,34 @@
+{
+  "organisation_id": "eval-ecommerce-small-trader-2043",
+  "disclaimer": "Fictional organisation for demonstration and evaluation. All names, places and data are invented; any resemblance to a real organisation is coincidental.",
+  "expected": {
+    "act_applies": "yes",
+    "major_importance": "needs professional confirmation",
+    "registration": "needs professional confirmation",
+    "tier": null,
+    "registration_fee_naira": null,
+    "deciding_refs": [
+      "REF-REG-LISTED-SECTORS",
+      "REF-NOT-MAJOR-SMALL-TRADERS"
+    ],
+    "why": "E-commerce is a designated sector (GAID Sch. 7 para. 1(1)(c)), but a trader with fewer than 15 staff keeping only routine contact files is not of major importance under para. 4(b). The text points both ways (the owner's U09 rule)."
+  },
+  "gaps": [
+    "OBL-COOKIES-001",
+    "OBL-NOTICE-001",
+    "OBL-PROCESSORS-001",
+    "OBL-SECURITY-001",
+    "OBL-SECURITY-002",
+    "OBL-TRAINING-001"
+  ],
+  "met": [
+    "OBL-BREACH-001",
+    "OBL-LAWFUL-001",
+    "OBL-POLICY-001",
+    "OBL-PRINCIPLES-001",
+    "OBL-RETENTION-001",
+    "OBL-RIGHTS-001",
+    "OBL-ROPA-001",
+    "OBL-TRANSFER-001"
+  ]
+}

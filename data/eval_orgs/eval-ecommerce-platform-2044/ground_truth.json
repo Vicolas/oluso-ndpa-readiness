@@ -1,0 +1,36 @@
+{
+  "organisation_id": "eval-ecommerce-platform-2044",
+  "disclaimer": "Fictional organisation for demonstration and evaluation. All names, places and data are invented; any resemblance to a real organisation is coincidental.",
+  "expected": {
+    "act_applies": "yes",
+    "major_importance": "yes",
+    "registration": "yes",
+    "tier": null,
+    "registration_fee_naira": null,
+    "deciding_refs": [
+      "REF-REG-LISTED-SECTORS",
+      "REF-OHL-FACTORS"
+    ],
+    "why": "E-commerce is a designated sector (GAID Sch. 7 para. 1(1)(c)) and para. 4 does not fit a platform that is not itself a trader, so it must register, even with fewer than 200 data subjects. No list or band gives its class, and it meets fewer than four para. 2 factors, so the class needs confirmation."
+  },
+  "gaps": [
+    "OBL-LAWFUL-001",
+    "OBL-PRINCIPLES-001",
+    "OBL-RIGHTS-001",
+    "OBL-SOFTWARE-001",
+    "OBL-TRAINING-001"
+  ],
+  "met": [
+    "OBL-BREACH-001",
+    "OBL-CONSENT-001",
+    "OBL-COOKIES-001",
+    "OBL-NOTICE-001",
+    "OBL-POLICY-001",
+    "OBL-PROCESSORS-001",
+    "OBL-RETENTION-001",
+    "OBL-ROPA-001",
+    "OBL-SECURITY-001",
+    "OBL-SECURITY-002",
+    "OBL-TRANSFER-001"
+  ]
+}

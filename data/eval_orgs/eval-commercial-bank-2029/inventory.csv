@@ -1,0 +1,5 @@
+system,people,categories,sensitive,approx_people,stored_in,retention,shared_with
+Core banking system,customers,Identity details and BVN; Transactions,no,567344,South Africa,Not defined,Cloud backup
+Account opening biometrics,customers,Identity details and BVN; Fingerprints for account opening,yes,567344,Nigeria,Not defined,No one
+Card platform,customers,Transactions,no,567344,Nigeria,Not defined,Card processing
+HR and payroll files,staff,"Staff records, bank details and payroll",no,2822,Nigeria,Not defined,No one

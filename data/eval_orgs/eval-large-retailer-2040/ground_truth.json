@@ -1,0 +1,34 @@
+{
+  "organisation_id": "eval-large-retailer-2040",
+  "disclaimer": "Fictional organisation for demonstration and evaluation. All names, places and data are invented; any resemblance to a real organisation is coincidental.",
+  "expected": {
+    "act_applies": "yes",
+    "major_importance": "yes",
+    "registration": "yes",
+    "tier": "UHL",
+    "registration_fee_naira": 250000,
+    "deciding_refs": [
+      "REF-REG-200-IN-SIX-MONTHS",
+      "REF-UHL-VOLUME"
+    ],
+    "why": "A trader with hundreds of staff that passes customer data to others for their own business, so para. 4 does not exclude it; over 5,000 data subjects puts it in UHL (GAID Sch. 7 para. 3(1)(b))."
+  },
+  "gaps": [
+    "OBL-CONSENT-001",
+    "OBL-COOKIES-001",
+    "OBL-RIGHTS-001",
+    "OBL-ROPA-001",
+    "OBL-SECURITY-001",
+    "OBL-SECURITY-002"
+  ],
+  "met": [
+    "OBL-BREACH-001",
+    "OBL-LAWFUL-001",
+    "OBL-NOTICE-001",
+    "OBL-POLICY-001",
+    "OBL-PRINCIPLES-001",
+    "OBL-PROCESSORS-001",
+    "OBL-RETENTION-001",
+    "OBL-TRAINING-001"
+  ]
+}

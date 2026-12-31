@@ -1,0 +1,17 @@
+{
+  "organisation_id": "eval-household-2042",
+  "disclaimer": "Fictional organisation for demonstration and evaluation. All names, places and data are invented; any resemblance to a real organisation is coincidental.",
+  "expected": {
+    "act_applies": "no",
+    "major_importance": "no",
+    "registration": "no",
+    "tier": null,
+    "registration_fee_naira": null,
+    "deciding_refs": [
+      "REF-NDPA-HOUSEHOLD-EXEMPTION"
+    ],
+    "why": "Processing solely for personal or household purposes is outside the NDPA (s.3), so nothing here applies."
+  },
+  "gaps": [],
+  "met": []
+}

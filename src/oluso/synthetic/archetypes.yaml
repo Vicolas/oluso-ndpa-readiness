@@ -1,0 +1,915 @@
+# Archetypes for fictional Nigerian organisations (brief Section 6.4).
+#
+# Each archetype fixes what decides the registration result (sector, listed type, a range
+# of data-subject numbers that stays inside one band, the para. 4 and para. 6 facts) and
+# states the expected result, read from the GAID, in `expected`. The generator varies
+# everything that does not change the result: name, city, the exact numbers inside the
+# ranges, and which obligations are planted as gaps.
+#
+# `expected` is written from the law, never copied from Olùṣọ́'s output, so the
+# classification evaluation tests the classifier against the text.
+#
+# Volume ranges avoid the band edges (200, 1,000, 5,000) unless the archetype is about an
+# edge, and then the number is exact. `data_subjects: null` means the number is not known.
+#
+# Each system names the data categories it holds. Each vendor names the system it serves;
+# a vendor outside Nigeria is a transfer abroad. `shared_with` lists recipients that are not
+# processors (a partner lender, partner brands). The generator adds staff and payroll
+# records to every organisation with staff.
+#
+# Sch. 7 references below are to GAID Schedule 7. "Deciding refs" are register ids the
+# answer must cite.
+
+cities:
+  - [Lagos, Lagos]
+  - [Ibadan, Oyo]
+  - [Abuja, FCT]
+  - [Port Harcourt, Rivers]
+  - [Kano, Kano]
+  - [Enugu, Enugu]
+  - [Benin City, Edo]
+  - [Kaduna, Kaduna]
+  - [Abeokuta, Ogun]
+  - [Jos, Plateau]
+  - [Calabar, Cross River]
+  - [Owerri, Imo]
+  - [Ilorin, Kwara]
+  - [Uyo, Akwa Ibom]
+
+# Invented words, not real places, people or brands; the generator adds a suffix. Real
+# words (Baobab, Sunbird) were dropped: several already name Nigerian businesses. The
+# showcase names are kept out, so they stay unique.
+name_stems:
+  [Akoreti, Benuza, Chikalo, Dorinma, Efunlo, Fotiza, Gbenoro, Hadimu, Ikwesu, Jolabu,
+   Kemuro, Lodiwa, Morudi, Nkaleso, Obiravo, Pelumo, Rinzuma, Sakodi, Ubakiri, Vemora,
+   Wazilo, Ofemba, Kirodu, Tamuze, Bisoro, Ekunda, Faroji, Ilasuwa, Madoki, Yenkoro]
+
+# Obligations a generator may plant as gaps: those whose conditions do not depend on the
+# registration result, so whether they apply is certain from the profile alone.
+plantable_when_applicable:
+  - OBL-LAWFUL-001
+  - OBL-PRINCIPLES-001
+  - OBL-CONSENT-001
+  - OBL-NOTICE-001
+  - OBL-POLICY-001
+  - OBL-COOKIES-001
+  - OBL-RIGHTS-001
+  - OBL-ROPA-001
+  - OBL-DPIA-001
+  - OBL-SOFTWARE-001
+  - OBL-SECURITY-001
+  - OBL-SECURITY-002
+  - OBL-BREACH-001
+  - OBL-PROCESSORS-001
+  - OBL-TRANSFER-001
+  - OBL-RETENTION-001
+  - OBL-TRAINING-001
+  - OBL-CHILDREN-001
+  - OBL-SENSITIVE-001
+
+archetypes:
+  # ------------------------------------------------------------------ showcase (4)
+  - id: microfinance-bank
+    kind: showcase
+    seed: 101
+    name: Ìrètí Microfinance Bank
+    city: [Lagos, Lagos]
+    description: A microfinance bank with four branches serving traders and salary earners, offering savings, small loans and a mobile app.
+    sector_label: Microfinance banking
+    staff: [62, 62]
+    data_subjects: [3200, 3200]
+    people: customers
+    registration: {sectors: [financial], listed_types: [microfinance_bank]}
+    practices: {has_website: true, uses_cookies: true, relies_on_consent: true, collects_directly: true, high_risk_processing: true, deploys_tracking_software: false, processes_children_data: false}
+    data_categories:
+      - {name: Identity details and BVN}
+      - {name: Contact details}
+      - {name: Account and transaction history}
+      - {name: Loan applications and guarantor details}
+      - {name: CCTV footage}
+    systems:
+      - {name: Core banking system, holds: [Identity details and BVN, Contact details, Account and transaction history]}
+      - {name: Mobile banking app, holds: [Contact details, Account and transaction history]}
+      - {name: Loan origination spreadsheet, holds: [Identity details and BVN, Loan applications and guarantor details]}
+      - {name: CCTV at branches, holds: [CCTV footage]}
+    vendors:
+      - {service: Core banking software hosting, country: Nigeria, system: Core banking system}
+      - {service: SMS alerts, country: Nigeria, system: Mobile banking app}
+    gaps: [OBL-ROPA-001, OBL-BREACH-001, OBL-RETENTION-001, OBL-PROCESSORS-001]
+    expected:
+      act_applies: "yes"
+      major_importance: "yes"
+      registration: "yes"
+      tier: EHL
+      registration_fee_naira: 100000
+      deciding_refs: [REF-REG-LISTED-SECTORS, REF-EHL-LIST-AND-FEE, REF-EHL-VOLUME]
+      why: Microfinance banks are listed EHL in GAID Sch. 7 para. 3(1)(c), and 3,200 data subjects in six months is also in the EHL band of para. 3(1)(d), so the two agree. The financial sector is designated by para. 1(1)(c).
+
+  - id: fintech-payments
+    kind: showcase
+    seed: 102
+    name: Tobalu Pay
+    city: [Lagos, Lagos]
+    description: A payments start-up whose app lets small businesses take card and transfer payments and pay suppliers.
+    sector_label: Fintech and payments
+    staff: [48, 48]
+    data_subjects: [48000, 48000]
+    people: app users and merchants
+    registration: {sectors: [financial], listed_types: [fintech, payment_gateway], commercial_ict_services: true}
+    practices: {has_website: true, uses_cookies: true, relies_on_consent: true, collects_directly: true, high_risk_processing: true, deploys_tracking_software: true, processes_children_data: false}
+    data_categories:
+      - {name: Identity details and BVN}
+      - {name: Contact details}
+      - {name: Card and transaction data}
+      - {name: Device and location data}
+      - {name: Support conversations}
+    systems:
+      - {name: Payments platform, holds: [Identity details and BVN, Card and transaction data]}
+      - {name: Mobile app, holds: [Contact details, Device and location data]}
+      - {name: Customer support desk, holds: [Contact details, Support conversations]}
+      - {name: Cloud data warehouse, holds: [Card and transaction data, Device and location data]}
+    vendors:
+      - {service: Cloud hosting, country: Ireland, system: Payments platform}
+      - {service: Identity verification, country: Nigeria, system: Payments platform}
+      - {service: Customer support software, country: United States, system: Customer support desk}
+      - {service: Data warehouse hosting, country: Ireland, system: Cloud data warehouse}
+    gaps: [OBL-TRANSFER-001, OBL-DPIA-001, OBL-COOKIES-001, OBL-TRAINING-001]
+    expected:
+      act_applies: "yes"
+      major_importance: "yes"
+      registration: "yes"
+      tier: UHL
+      registration_fee_naira: 250000
+      deciding_refs: [REF-UHL-LIST-AND-FEE, REF-UHL-VOLUME]
+      why: Fintechs and payment gateway service providers are listed UHL in GAID Sch. 7 para. 3(1)(a), and 48,000 data subjects in six months is over 5,000, the UHL band of para. 3(1)(b), so the two agree.
+
+  - id: secondary-school
+    kind: showcase
+    seed: 103
+    name: Harmattan College
+    city: [Abuja, FCT]
+    description: A private day and boarding secondary school that keeps pupil records, parents' contacts and health notes.
+    sector_label: Private secondary education
+    staff: [55, 55]
+    data_subjects: [640, 640]
+    people: pupils and parents
+    registration: {sectors: [education], listed_types: [school_primary_secondary]}
+    practices: {has_website: true, uses_cookies: false, relies_on_consent: true, collects_directly: true, high_risk_processing: false, deploys_tracking_software: false, processes_children_data: true}
+    data_categories:
+      - {name: Pupil records and results}
+      - {name: "Parents' contact details"}
+      - {name: Health and allergy notes, sensitive: true}
+      - {name: Photographs}
+      - {name: Fees and payments}
+    systems:
+      - {name: School management system, holds: [Pupil records and results, "Parents' contact details", Photographs]}
+      - {name: Fees spreadsheet, holds: ["Parents' contact details", Fees and payments]}
+      - {name: Sick bay register, holds: [Health and allergy notes]}
+    vendors:
+      - {service: School management software, country: Nigeria, system: School management system}
+    gaps: [OBL-CHILDREN-001, OBL-POLICY-001, OBL-SECURITY-001, OBL-RIGHTS-001]
+    expected:
+      act_applies: "yes"
+      major_importance: "yes"
+      registration: "yes"
+      tier: OHL
+      registration_fee_naira: 10000
+      deciding_refs: [REF-OHL-LIST-AND-FEE, REF-OHL-VOLUME]
+      why: Primary and secondary schools are listed OHL in GAID Sch. 7 para. 3(1)(e), and 640 data subjects in six months is in the OHL band of para. 3(1)(f), so the two agree.
+
+  - id: secondary-hospital
+    kind: showcase
+    seed: 104
+    name: Ọ̀nà Specialist Hospital
+    city: [Ibadan, Oyo]
+    description: A private secondary-care hospital with outpatient clinics, a maternity ward and a laboratory. Patients book appointments on WhatsApp.
+    sector_label: Secondary health care
+    staff: [140, 140]
+    data_subjects: [3800, 3800]
+    people: patients
+    registration: {sectors: [health], listed_types: [hospital_secondary_tertiary]}
+    practices: {has_website: true, uses_cookies: false, relies_on_consent: true, collects_directly: true, high_risk_processing: true, deploys_tracking_software: false, processes_children_data: true}
+    data_categories:
+      - {name: Identity and contact details}
+      - {name: Medical records and test results, sensitive: true}
+      - {name: HMO and billing details}
+      - {name: Next of kin}
+    systems:
+      - {name: Electronic medical records, holds: [Identity and contact details, Medical records and test results, Next of kin]}
+      - {name: Laboratory system, holds: [Identity and contact details, Medical records and test results]}
+      - {name: Billing and HMO claims, holds: [Identity and contact details, HMO and billing details]}
+      - {name: Appointment line on WhatsApp, holds: [Identity and contact details, Medical records and test results]}
+    vendors:
+      - {service: Electronic medical records hosting, country: Nigeria, system: Electronic medical records}
+      - {service: HMO claims processing, country: Nigeria, system: Billing and HMO claims}
+      - {service: WhatsApp Business messaging, country: United States, system: Appointment line on WhatsApp}
+    gaps: [OBL-SENSITIVE-001, OBL-SECURITY-002, OBL-NOTICE-001, OBL-BREACH-001, OBL-RETENTION-001]
+    expected:
+      act_applies: "yes"
+      major_importance: "yes"
+      registration: "yes"
+      tier: EHL
+      registration_fee_naira: 100000
+      deciding_refs: [REF-EHL-LIST-AND-FEE, REF-EHL-VOLUME]
+      why: Hospitals providing secondary or tertiary care are listed EHL in GAID Sch. 7 para. 3(1)(c), and 3,800 data subjects in six months is in the EHL band of para. 3(1)(d), so the two agree.
+
+  # ------------------------------------------------------------------ evaluation
+  - id: eval-microfinance
+    kind: eval
+    suffix: Microfinance Bank
+    description: A microfinance bank offering savings and small business loans.
+    sector_label: Microfinance banking
+    staff: [20, 90]
+    data_subjects: [1200, 4800]
+    people: customers
+    registration: {sectors: [financial], listed_types: [microfinance_bank]}
+    practices: {has_website: true, uses_cookies: true, relies_on_consent: true, collects_directly: true, high_risk_processing: false, deploys_tracking_software: false, processes_children_data: false}
+    data_categories: [{name: Identity details}, {name: Account history}, {name: Loan files}]
+    systems:
+      - {name: Core banking system, holds: [Identity details, Account history]}
+      - {name: Loan spreadsheet, holds: [Identity details, Loan files]}
+    vendors: [{service: Core banking hosting, country: Nigeria, system: Core banking system}]
+    expected:
+      act_applies: "yes"
+      major_importance: "yes"
+      registration: "yes"
+      tier: EHL
+      registration_fee_naira: 100000
+      deciding_refs: [REF-EHL-LIST-AND-FEE, REF-EHL-VOLUME]
+      why: Listed EHL (GAID Sch. 7 para. 3(1)(c)), with numbers in the EHL band (para. 3(1)(d)).
+
+  - id: eval-microfinance-number-unknown
+    kind: eval
+    suffix: Microfinance Bank
+    description: A microfinance bank that has not counted how many customers' data it handled in the last six months.
+    sector_label: Microfinance banking
+    staff: [15, 40]
+    data_subjects: null
+    people: customers
+    registration: {sectors: [financial], listed_types: [microfinance_bank]}
+    practices: {has_website: false, uses_cookies: false, relies_on_consent: true, collects_directly: true, high_risk_processing: false, deploys_tracking_software: false, processes_children_data: false}
+    data_categories: [{name: Identity details}, {name: Account history}]
+    systems:
+      - {name: Core banking system, holds: [Identity details, Account history]}
+    vendors: []
+    expected:
+      act_applies: "yes"
+      major_importance: "yes"
+      registration: "yes"
+      tier: null
+      registration_fee_naira: null
+      deciding_refs: [REF-REG-LISTED-SECTORS, REF-EHL-LIST-AND-FEE]
+      why: The financial sector designates it (GAID Sch. 7 para. 1(1)(c)) and microfinance banks are listed EHL (para. 3(1)(c)), but without the number of data subjects it cannot be checked whether its numbers put it in another class (para. 3(1)(b), (d), (f)). It must register; the class needs confirmation.
+
+  - id: eval-commercial-bank
+    kind: eval
+    suffix: Bank
+    description: A commercial bank with branches across the country, a mobile app and cards.
+    sector_label: Commercial banking
+    staff: [800, 3000]
+    data_subjects: [60000, 900000]
+    people: customers
+    registration: {sectors: [financial], listed_types: [commercial_bank]}
+    practices: {has_website: true, uses_cookies: true, relies_on_consent: true, collects_directly: true, high_risk_processing: true, deploys_tracking_software: true, processes_children_data: false}
+    data_categories: [{name: Identity details and BVN}, {name: Transactions}, {name: Fingerprints for account opening, sensitive: true}]
+    systems:
+      - {name: Core banking system, holds: [Identity details and BVN, Transactions]}
+      - {name: Account opening biometrics, holds: [Identity details and BVN, Fingerprints for account opening]}
+      - {name: Card platform, holds: [Transactions]}
+    vendors:
+      - {service: Card processing, country: Nigeria, system: Card platform}
+      - {service: Cloud backup, country: South Africa, system: Core banking system}
+    expected:
+      act_applies: "yes"
+      major_importance: "yes"
+      registration: "yes"
+      tier: UHL
+      registration_fee_naira: 250000
+      deciding_refs: [REF-UHL-LIST-AND-FEE, REF-UHL-VOLUME]
+      why: Commercial banks are listed UHL (GAID Sch. 7 para. 3(1)(a)), with over 5,000 data subjects (para. 3(1)(b)).
+
+  - id: eval-mortgage-bank
+    kind: eval
+    suffix: Mortgage Bank
+    description: A primary mortgage bank lending to salary earners buying their first homes.
+    sector_label: Mortgage banking
+    staff: [25, 70]
+    data_subjects: [1100, 4500]
+    people: borrowers and savers
+    registration: {sectors: [financial], listed_types: [mortgage_bank]}
+    practices: {has_website: true, uses_cookies: false, relies_on_consent: false, collects_directly: true, high_risk_processing: false, deploys_tracking_software: false, processes_children_data: false}
+    data_categories: [{name: Identity details}, {name: Income and property details}]
+    systems:
+      - {name: Mortgage management system, holds: [Identity details, Income and property details]}
+    vendors: []
+    expected:
+      act_applies: "yes"
+      major_importance: "yes"
+      registration: "yes"
+      tier: EHL
+      registration_fee_naira: 100000
+      deciding_refs: [REF-EHL-LIST-AND-FEE, REF-EHL-VOLUME]
+      why: Mortgage banks are listed EHL (GAID Sch. 7 para. 3(1)(c)), with numbers in the EHL band (para. 3(1)(d)).
+
+  - id: eval-insurer
+    kind: eval
+    suffix: Insurance
+    description: An insurer selling motor, health and life policies through agents and online.
+    sector_label: Insurance
+    staff: [150, 600]
+    data_subjects: [7000, 120000]
+    people: policyholders
+    registration: {sectors: [insurance], listed_types: [insurance_company]}
+    practices: {has_website: true, uses_cookies: true, relies_on_consent: true, collects_directly: true, high_risk_processing: true, deploys_tracking_software: false, processes_children_data: false}
+    data_categories: [{name: Identity details}, {name: Policy details}, {name: Claims and medical reports, sensitive: true}]
+    systems:
+      - {name: Policy administration system, holds: [Identity details, Policy details]}
+      - {name: Claims portal, holds: [Identity details, Claims and medical reports]}
+    vendors: [{service: Claims assessment, country: Nigeria, system: Claims portal}]
+    expected:
+      act_applies: "yes"
+      major_importance: "yes"
+      registration: "yes"
+      tier: UHL
+      registration_fee_naira: 250000
+      deciding_refs: [REF-UHL-LIST-AND-FEE, REF-UHL-VOLUME]
+      why: Insurance companies are listed UHL (GAID Sch. 7 para. 3(1)(a)), with over 5,000 data subjects (para. 3(1)(b)).
+
+  - id: eval-university
+    kind: eval
+    suffix: University
+    description: A private university with undergraduate and postgraduate programmes and an online learning platform.
+    sector_label: Higher education
+    staff: [300, 900]
+    data_subjects: [1500, 4900]
+    people: students and applicants
+    registration: {sectors: [education], listed_types: [higher_institution]}
+    practices: {has_website: true, uses_cookies: true, relies_on_consent: true, collects_directly: true, high_risk_processing: false, deploys_tracking_software: false, processes_children_data: false}
+    data_categories: [{name: Student records}, {name: Coursework and grades}, {name: Disability support notes, sensitive: true}]
+    systems:
+      - {name: Student records system, holds: [Student records, Disability support notes]}
+      - {name: Learning platform, holds: [Student records, Coursework and grades]}
+    vendors: [{service: Learning platform, country: United States, system: Learning platform}]
+    expected:
+      act_applies: "yes"
+      major_importance: "yes"
+      registration: "yes"
+      tier: EHL
+      registration_fee_naira: 100000
+      deciding_refs: [REF-EHL-LIST-AND-FEE, REF-EHL-VOLUME]
+      why: Higher institutions are listed EHL (GAID Sch. 7 para. 3(1)(c)), with numbers in the EHL band (para. 3(1)(d)).
+
+  - id: eval-primary-school
+    kind: eval
+    suffix: Nursery and Primary School
+    description: A nursery and primary school that keeps registers and fees records on paper and in a spreadsheet.
+    sector_label: Primary education
+    staff: [15, 40]
+    data_subjects: [250, 900]
+    people: pupils and parents
+    registration: {sectors: [education], listed_types: [school_primary_secondary]}
+    practices: {has_website: false, uses_cookies: false, relies_on_consent: true, collects_directly: true, high_risk_processing: false, deploys_tracking_software: false, processes_children_data: true}
+    data_categories: [{name: Pupil records}, {name: "Parents' contacts"}, {name: Fees paid}]
+    systems:
+      - {name: Class registers, holds: [Pupil records, "Parents' contacts"]}
+      - {name: Fees spreadsheet, holds: ["Parents' contacts", Fees paid]}
+    vendors: []
+    expected:
+      act_applies: "yes"
+      major_importance: "yes"
+      registration: "yes"
+      tier: OHL
+      registration_fee_naira: 10000
+      deciding_refs: [REF-OHL-LIST-AND-FEE, REF-OHL-VOLUME]
+      why: Primary schools are listed OHL (GAID Sch. 7 para. 3(1)(e)), with numbers in the OHL band (para. 3(1)(f)).
+
+  - id: eval-training-provider
+    kind: eval
+    suffix: Training Academy
+    description: A corporate training provider running courses for companies' staff, in class and online.
+    sector_label: Corporate training
+    staff: [8, 30]
+    data_subjects: [300, 950]
+    people: trainees and client companies
+    registration: {listed_types: [corporate_training]}
+    practices: {has_website: true, uses_cookies: true, relies_on_consent: true, collects_directly: true, high_risk_processing: false, deploys_tracking_software: false, processes_children_data: false}
+    data_categories: [{name: Trainee contacts}, {name: Assessment results}]
+    systems:
+      - {name: Course booking site, holds: [Trainee contacts]}
+      - {name: Online course platform, holds: [Trainee contacts, Assessment results]}
+    vendors: [{service: Online course platform, country: United Kingdom, system: Online course platform}]
+    expected:
+      act_applies: "yes"
+      major_importance: "yes"
+      registration: "yes"
+      tier: OHL
+      registration_fee_naira: 10000
+      deciding_refs: [REF-REG-200-IN-SIX-MONTHS, REF-OHL-LIST-AND-FEE, REF-OHL-VOLUME]
+      why: Over 200 data subjects in six months designates it (GAID Sch. 7 para. 1(1)(a)); corporate training providers are listed OHL (para. 3(1)(e)), with numbers in the OHL band (para. 3(1)(f)).
+
+  - id: eval-small-hotel
+    kind: eval
+    suffix: Hotel and Suites
+    description: A 30-suite hotel that copies guests' identity cards at check-in and takes online bookings.
+    sector_label: Hospitality
+    staff: [10, 35]
+    data_subjects: [300, 950]
+    people: guests
+    registration: {sectors: [hospitality], listed_types: [small_hotel]}
+    practices: {has_website: true, uses_cookies: false, relies_on_consent: false, collects_directly: true, high_risk_processing: false, deploys_tracking_software: false, processes_children_data: false}
+    data_categories: [{name: Guest identity cards}, {name: Contact details}, {name: CCTV footage}]
+    systems:
+      - {name: Front desk register, holds: [Guest identity cards, Contact details]}
+      - {name: Online bookings, holds: [Contact details]}
+      - {name: CCTV, holds: [CCTV footage]}
+    vendors: [{service: Online booking platform, country: Netherlands, system: Online bookings}]
+    expected:
+      act_applies: "yes"
+      major_importance: "yes"
+      registration: "yes"
+      tier: OHL
+      registration_fee_naira: 10000
+      deciding_refs: [REF-OHL-LIST-AND-FEE, REF-OHL-VOLUME]
+      why: Hotels with fewer than 50 suites are listed OHL (GAID Sch. 7 para. 3(1)(e)), with numbers in the OHL band (para. 3(1)(f)).
+
+  - id: eval-medical-lab
+    kind: eval
+    suffix: Diagnostic Laboratory
+    description: An independent diagnostic laboratory that sends some patients their results on WhatsApp.
+    sector_label: Medical laboratory
+    staff: [6, 25]
+    data_subjects: [250, 950]
+    people: patients
+    registration: {sectors: [health], listed_types: [medical_laboratory]}
+    practices: {has_website: false, uses_cookies: false, relies_on_consent: true, collects_directly: true, high_risk_processing: true, deploys_tracking_software: false, processes_children_data: false}
+    data_categories: [{name: Patient details}, {name: Test results, sensitive: true}]
+    systems:
+      - {name: Laboratory system, holds: [Patient details, Test results]}
+      - {name: Results sent on WhatsApp, holds: [Patient details, Test results]}
+    vendors: [{service: WhatsApp Business messaging, country: United States, system: Results sent on WhatsApp}]
+    expected:
+      act_applies: "yes"
+      major_importance: "yes"
+      registration: "yes"
+      tier: OHL
+      registration_fee_naira: 10000
+      deciding_refs: [REF-OHL-LIST-AND-FEE, REF-OHL-VOLUME]
+      why: Independent medical laboratories are listed OHL (GAID Sch. 7 para. 3(1)(e)), with numbers in the OHL band (para. 3(1)(f)).
+
+  - id: eval-health-centre
+    kind: eval
+    suffix: Primary Health Centre
+    description: A primary health centre running clinics, antenatal care and immunisation.
+    sector_label: Primary health care
+    staff: [5, 20]
+    data_subjects: [300, 950]
+    people: patients
+    registration: {sectors: [health], listed_types: [primary_health_centre]}
+    practices: {has_website: false, uses_cookies: false, relies_on_consent: false, collects_directly: true, high_risk_processing: false, deploys_tracking_software: false, processes_children_data: true}
+    data_categories: [{name: Patient details}, {name: Treatment notes, sensitive: true}, {name: Immunisation records, sensitive: true}]
+    systems:
+      - {name: Patient cards, holds: [Patient details, Treatment notes]}
+      - {name: Immunisation register, holds: [Patient details, Immunisation records]}
+    vendors: []
+    expected:
+      act_applies: "yes"
+      major_importance: "yes"
+      registration: "yes"
+      tier: OHL
+      registration_fee_naira: 10000
+      deciding_refs: [REF-OHL-LIST-AND-FEE, REF-OHL-VOLUME]
+      why: Primary health centres are listed OHL (GAID Sch. 7 para. 3(1)(e)), with numbers in the OHL band (para. 3(1)(f)).
+
+  - id: eval-telecoms
+    kind: eval
+    suffix: Telecom
+    description: A mobile network operator with prepaid and postpaid subscribers.
+    sector_label: Telecommunications
+    staff: [400, 2000]
+    data_subjects: [200000, 2000000]
+    people: subscribers
+    registration: {sectors: [communication], listed_types: [telecoms], commercial_ict_services: true}
+    practices: {has_website: true, uses_cookies: true, relies_on_consent: true, collects_directly: true, high_risk_processing: true, deploys_tracking_software: true, processes_children_data: false}
+    data_categories: [{name: Subscriber identity and NIN}, {name: Call and location records}, {name: Billing details}]
+    systems:
+      - {name: Subscriber registration, holds: [Subscriber identity and NIN]}
+      - {name: Billing system, holds: [Subscriber identity and NIN, Billing details]}
+      - {name: Network analytics, holds: [Call and location records]}
+    vendors: [{service: Network analytics support, country: India, system: Network analytics}]
+    expected:
+      act_applies: "yes"
+      major_importance: "yes"
+      registration: "yes"
+      tier: UHL
+      registration_fee_naira: 250000
+      deciding_refs: [REF-UHL-LIST-AND-FEE, REF-UHL-VOLUME]
+      why: Telecommunication companies are listed UHL (GAID Sch. 7 para. 3(1)(a)), with over 5,000 data subjects (para. 3(1)(b)).
+
+  - id: eval-logistics
+    kind: eval
+    suffix: Logistics
+    description: A parcel delivery company with an app that tracks its riders.
+    sector_label: Logistics and delivery
+    staff: [30, 120]
+    data_subjects: [1500, 4500]
+    people: senders and recipients
+    registration: {}
+    practices: {has_website: true, uses_cookies: true, relies_on_consent: false, collects_directly: true, high_risk_processing: false, deploys_tracking_software: true, processes_children_data: false}
+    data_categories: [{name: Names and addresses}, {name: Phone numbers}, {name: Rider location}]
+    systems:
+      - {name: Delivery app, holds: [Names and addresses, Phone numbers]}
+      - {name: Rider tracking, holds: [Rider location]}
+    vendors: [{service: Maps and routing, country: United States, system: Rider tracking}]
+    expected:
+      act_applies: "yes"
+      major_importance: "yes"
+      registration: "yes"
+      tier: EHL
+      registration_fee_naira: 100000
+      deciding_refs: [REF-REG-200-IN-SIX-MONTHS, REF-EHL-VOLUME]
+      why: Not a listed type or sector, but over 200 data subjects in six months designates it (GAID Sch. 7 para. 1(1)(a)), and its numbers are in the EHL band (para. 3(1)(d)).
+
+  - id: eval-large-retailer
+    kind: eval
+    suffix: Supermarkets
+    description: A supermarket chain whose loyalty programme passes members' details to partner brands for their own promotions.
+    sector_label: Retail chain
+    staff: [200, 800]
+    data_subjects: [9000, 60000]
+    people: loyalty card members
+    registration: {is_trader: true, routine_contact_files_only: false, transmits_data_as_trade_object: true}
+    practices: {has_website: true, uses_cookies: true, relies_on_consent: true, collects_directly: true, high_risk_processing: false, deploys_tracking_software: false, processes_children_data: false}
+    data_categories: [{name: "Loyalty members' contacts"}, {name: Purchase history}, {name: CCTV footage}]
+    systems:
+      - {name: Loyalty programme, holds: ["Loyalty members' contacts", Purchase history], shared_with: [Partner brands]}
+      - {name: Point of sale, holds: [Purchase history]}
+      - {name: CCTV, holds: [CCTV footage]}
+    vendors: [{service: Loyalty programme platform, country: Nigeria, system: Loyalty programme}]
+    expected:
+      act_applies: "yes"
+      major_importance: "yes"
+      registration: "yes"
+      tier: UHL
+      registration_fee_naira: 250000
+      deciding_refs: [REF-REG-200-IN-SIX-MONTHS, REF-UHL-VOLUME]
+      why: A trader with hundreds of staff that passes customer data to others for their own business, so para. 4 does not exclude it; over 5,000 data subjects puts it in UHL (GAID Sch. 7 para. 3(1)(b)).
+
+  - id: eval-small-consultancy
+    kind: eval
+    suffix: Consulting
+    description: A small management consultancy advising family businesses.
+    sector_label: Management consulting
+    staff: [3, 12]
+    data_subjects: [40, 180]
+    people: client contacts
+    registration: {}
+    practices: {has_website: true, uses_cookies: false, relies_on_consent: false, collects_directly: true, high_risk_processing: false, deploys_tracking_software: false, processes_children_data: false}
+    data_categories: [{name: Client contact details}, {name: Engagement notes}]
+    systems:
+      - {name: Email, holds: [Client contact details]}
+      - {name: Client spreadsheet, holds: [Client contact details, Engagement notes]}
+    vendors: [{service: Email hosting, country: United States, system: Email}]
+    expected:
+      act_applies: "yes"
+      major_importance: "no"
+      registration: "no"
+      tier: null
+      registration_fee_naira: null
+      deciding_refs: [REF-REG-200-IN-SIX-MONTHS, REF-REG-COMMERCIAL-ICT, REF-REG-LISTED-SECTORS]
+      why: 200 or fewer data subjects, no commercial ICT services and no listed sector, so none of the GAID Sch. 7 para. 1 triggers applies. The NDPA still applies to it.
+
+  - id: eval-household
+    kind: eval
+    suffix: Household
+    description: A family keeping contacts and photographs for its own personal use.
+    sector_label: Personal or household use
+    staff: [0, 0]
+    data_subjects: [20, 60]
+    people: family and friends
+    registration: {household_only: true}
+    practices: {has_website: false, uses_cookies: false, relies_on_consent: false, collects_directly: false, high_risk_processing: false, deploys_tracking_software: false, processes_children_data: false}
+    data_categories: [{name: Family contacts}, {name: Photographs}]
+    systems:
+      - {name: Phone contacts, holds: [Family contacts]}
+      - {name: Family photo album, holds: [Photographs]}
+    vendors: []
+    no_gaps: true
+    expected:
+      act_applies: "no"
+      major_importance: "no"
+      registration: "no"
+      tier: null
+      registration_fee_naira: null
+      deciding_refs: [REF-NDPA-HOUSEHOLD-EXEMPTION]
+      why: Processing solely for personal or household purposes is outside the NDPA (s.3), so nothing here applies.
+
+  - id: eval-ecommerce-small-trader
+    kind: eval
+    suffix: Stores (online)
+    description: A small online fashion shop selling through Instagram, WhatsApp and its website.
+    sector_label: E-commerce (small online shop)
+    staff: [3, 9]
+    data_subjects: [120, 180]
+    people: customers
+    registration: {sectors: [e_commerce], is_trader: true, routine_contact_files_only: true, transmits_data_as_trade_object: false}
+    practices: {has_website: true, uses_cookies: true, relies_on_consent: false, collects_directly: true, high_risk_processing: false, deploys_tracking_software: false, processes_children_data: false}
+    data_categories: [{name: Customer names and phone numbers}, {name: Delivery addresses}]
+    systems:
+      - {name: Website orders, holds: [Customer names and phone numbers, Delivery addresses]}
+      - {name: WhatsApp Business, holds: [Customer names and phone numbers]}
+    vendors:
+      - {service: Website and payments, country: Nigeria, system: Website orders}
+      - {service: WhatsApp Business messaging, country: United States, system: WhatsApp Business}
+    expected:
+      act_applies: "yes"
+      major_importance: needs professional confirmation
+      registration: needs professional confirmation
+      tier: null
+      registration_fee_naira: null
+      deciding_refs: [REF-REG-LISTED-SECTORS, REF-NOT-MAJOR-SMALL-TRADERS]
+      why: E-commerce is a designated sector (GAID Sch. 7 para. 1(1)(c)), but a trader with fewer than 15 staff keeping only routine contact files is not of major importance under para. 4(b). The text points both ways (the owner's U09 rule).
+
+  - id: eval-ecommerce-platform
+    kind: eval
+    suffix: Market (platform)
+    description: An online marketplace that connects buyers with independent sellers; it does not sell goods itself.
+    sector_label: E-commerce marketplace platform
+    staff: [8, 14]
+    data_subjects: [100, 190]
+    people: buyers and sellers
+    registration: {sectors: [e_commerce], is_trader: false, is_artisan: false}
+    practices: {has_website: true, uses_cookies: true, relies_on_consent: true, collects_directly: true, high_risk_processing: false, deploys_tracking_software: true, processes_children_data: false}
+    data_categories: [{name: Buyer and seller accounts}, {name: Order history}]
+    systems:
+      - {name: Marketplace website, holds: [Buyer and seller accounts, Order history]}
+      - {name: Seller dashboard, holds: [Buyer and seller accounts]}
+    vendors: [{service: Cloud hosting, country: Germany, system: Marketplace website}]
+    expected:
+      act_applies: "yes"
+      major_importance: "yes"
+      registration: "yes"
+      tier: null
+      registration_fee_naira: null
+      deciding_refs: [REF-REG-LISTED-SECTORS, REF-OHL-FACTORS]
+      why: E-commerce is a designated sector (GAID Sch. 7 para. 1(1)(c)) and para. 4 does not fit a platform that is not itself a trader, so it must register, even with fewer than 200 data subjects. No list or band gives its class, and it meets fewer than four para. 2 factors, so the class needs confirmation.
+
+  - id: eval-health-software
+    kind: eval
+    suffix: Health Systems
+    description: A small company that runs patient record software for private clinics and keeps the records on their behalf.
+    sector_label: Health records service provider
+    staff: [10, 30]
+    data_subjects: [80, 190]
+    people: clinic patients (processed for clients)
+    registration:
+      sectors: [health]
+      factors: [sensitive_data, vulnerable_data_subjects, systematic_or_automated, technical_organisational_measures]
+    practices: {has_website: true, uses_cookies: false, relies_on_consent: false, collects_directly: false, high_risk_processing: true, deploys_tracking_software: false, processes_children_data: false}
+    data_categories: [{name: Patient records held for clinics, sensitive: true}]
+    systems:
+      - {name: Hosted clinic records software, holds: [Patient records held for clinics]}
+    vendors: [{service: Cloud hosting, country: South Africa, system: Hosted clinic records software}]
+    expected:
+      act_applies: "yes"
+      major_importance: "yes"
+      registration: "yes"
+      tier: OHL
+      registration_fee_naira: 10000
+      deciding_refs: [REF-REG-LISTED-SECTORS, REF-OHL-FACTORS]
+      why: A service provider in the health sector is designated (GAID Sch. 7 para. 1(1)(c)); with no list or band, it meets four OHL factors in para. 2(4), which suffice.
+
+  - id: eval-device-repair
+    kind: eval
+    suffix: Phone and Laptop Clinic
+    description: A phone and laptop repair and data-recovery service that works on customers' own devices; it does not sell devices.
+    sector_label: Device repair service
+    staff: [3, 8]
+    data_subjects: [80, 190]
+    people: customers
+    registration: {commercial_ict_services: true, factors: [sensitive_data]}
+    practices: {has_website: false, uses_cookies: false, relies_on_consent: false, collects_directly: true, high_risk_processing: false, deploys_tracking_software: false, processes_children_data: false}
+    data_categories: [{name: Customer names and phone numbers}, {name: Data on devices left for repair}]
+    systems:
+      - {name: Job cards, holds: [Customer names and phone numbers]}
+      - {name: "Customers' devices in the workshop", holds: [Data on devices left for repair]}
+    vendors: []
+    expected:
+      act_applies: "yes"
+      major_importance: "yes"
+      registration: "yes"
+      tier: null
+      registration_fee_naira: null
+      deciding_refs: [REF-REG-COMMERCIAL-ICT, REF-OHL-FACTORS]
+      why: ICT services on digital devices that store personal data and belong to others designate it (GAID Sch. 7 para. 1(1)(b)), so it must register. No list or band gives its class and it meets fewer than four para. 2 factors, so the class needs confirmation.
+
+  - id: eval-artisan
+    kind: eval
+    suffix: Tailoring
+    description: A tailor who keeps customers' measurements in a notebook and their numbers on a phone.
+    sector_label: Tailoring (artisan)
+    staff: [2, 6]
+    data_subjects: [250, 600]
+    people: customers
+    registration: {is_artisan: true, routine_contact_files_only: true, transmits_data_as_trade_object: false}
+    practices: {has_website: false, uses_cookies: false, relies_on_consent: false, collects_directly: true, high_risk_processing: false, deploys_tracking_software: false, processes_children_data: false}
+    data_categories: [{name: "Customer names, phone numbers and measurements"}]
+    systems:
+      - {name: Measurement book, holds: ["Customer names, phone numbers and measurements"]}
+    vendors: []
+    expected:
+      act_applies: "yes"
+      major_importance: needs professional confirmation
+      registration: needs professional confirmation
+      tier: OHL
+      registration_fee_naira: null
+      deciding_refs: [REF-REG-200-IN-SIX-MONTHS, REF-NOT-MAJOR-SMALL-TRADERS]
+      why: Over 200 data subjects designates it (GAID Sch. 7 para. 1(1)(a)), but artisans keeping only routine contact files are not of major importance (para. 4(b)). The text points both ways.
+
+  - id: eval-school-over-5000
+    kind: eval
+    suffix: Schools (group)
+    description: A group of four secondary schools sharing one management system and a parent app.
+    sector_label: Group of secondary schools
+    staff: [300, 600]
+    data_subjects: [6000, 9000]
+    people: pupils and parents
+    registration: {sectors: [education], listed_types: [school_primary_secondary]}
+    practices: {has_website: true, uses_cookies: true, relies_on_consent: true, collects_directly: true, high_risk_processing: false, deploys_tracking_software: false, processes_children_data: true}
+    data_categories: [{name: Pupil records}, {name: Health notes, sensitive: true}, {name: "Parents' contacts"}]
+    systems:
+      - {name: School management system, holds: [Pupil records, Health notes]}
+      - {name: Parent app, holds: ["Parents' contacts", Pupil records]}
+    vendors: [{service: Parent app, country: Nigeria, system: Parent app}]
+    expected:
+      act_applies: "yes"
+      major_importance: "yes"
+      registration: "yes"
+      tier: null
+      registration_fee_naira: null
+      deciding_refs: [REF-OHL-LIST-AND-FEE, REF-UHL-VOLUME]
+      why: Schools are listed OHL (GAID Sch. 7 para. 3(1)(e)), but over 5,000 data subjects puts any organisation not on the UHL list in UHL (para. 3(1)(b)). The GAID places it in both, so the class needs confirmation; it must register either way.
+
+  - id: eval-small-fintech
+    kind: eval
+    suffix: Pay (early-stage)
+    description: An early-stage wallet app that has just launched in one city.
+    sector_label: Early-stage fintech
+    staff: [4, 12]
+    data_subjects: [250, 900]
+    people: app users
+    registration: {sectors: [financial], listed_types: [fintech], commercial_ict_services: true}
+    practices: {has_website: true, uses_cookies: true, relies_on_consent: true, collects_directly: true, high_risk_processing: true, deploys_tracking_software: true, processes_children_data: false}
+    data_categories: [{name: Identity details and BVN}, {name: Transactions}]
+    systems:
+      - {name: Wallet app, holds: [Identity details and BVN, Transactions]}
+    vendors: [{service: Cloud hosting, country: Ireland, system: Wallet app}]
+    expected:
+      act_applies: "yes"
+      major_importance: "yes"
+      registration: "yes"
+      tier: null
+      registration_fee_naira: null
+      deciding_refs: [REF-UHL-LIST-AND-FEE, REF-OHL-VOLUME]
+      why: Fintechs are listed UHL (GAID Sch. 7 para. 3(1)(a)), but its numbers are in the OHL band (para. 3(1)(f)). The GAID places it in both, so the class needs confirmation; it must register either way.
+
+  - id: eval-government-agency
+    kind: eval
+    suffix: State Agency
+    description: A state government agency that issues building permits through a portal and paper files.
+    sector_label: Government agency
+    staff: [150, 500]
+    data_subjects: [20000, 300000]
+    people: residents applying for permits
+    registration: {sectors: [public_service], listed_types: [mda]}
+    practices: {has_website: true, uses_cookies: false, relies_on_consent: false, collects_directly: true, high_risk_processing: false, deploys_tracking_software: false, processes_children_data: false}
+    data_categories: [{name: Applicant identity and NIN}, {name: Addresses and building plans}]
+    systems:
+      - {name: Permit portal, holds: [Applicant identity and NIN, Addresses and building plans]}
+      - {name: Paper files, holds: [Applicant identity and NIN, Addresses and building plans]}
+    vendors: [{service: Portal hosting, country: Nigeria, system: Permit portal}]
+    expected:
+      act_applies: "yes"
+      major_importance: "yes"
+      registration: "yes"
+      tier: null
+      registration_fee_naira: null
+      deciding_refs: [REF-EHL-LIST-AND-FEE, REF-UHL-VOLUME]
+      why: MDAs are listed EHL (GAID Sch. 7 para. 3(1)(c)), but over 5,000 data subjects puts any organisation not on the UHL list in UHL (para. 3(1)(b)). The class needs confirmation.
+
+  - id: eval-exactly-1000
+    kind: eval
+    suffix: Cleaning Services
+    description: An office and home cleaning company that handled exactly 1,000 clients' data in the last six months.
+    sector_label: Cleaning services
+    staff: [20, 60]
+    data_subjects: [1000, 1000]
+    people: clients
+    registration: {}
+    practices: {has_website: true, uses_cookies: false, relies_on_consent: false, collects_directly: true, high_risk_processing: false, deploys_tracking_software: false, processes_children_data: false}
+    data_categories: [{name: Client addresses and phone numbers}, {name: Access codes and keys log}]
+    systems:
+      - {name: Bookings spreadsheet, holds: [Client addresses and phone numbers, Access codes and keys log]}
+    vendors: []
+    expected:
+      act_applies: "yes"
+      major_importance: "yes"
+      registration: "yes"
+      tier: null
+      registration_fee_naira: null
+      deciding_refs: [REF-OHL-VOLUME, REF-EHL-VOLUME]
+      why: Over 200 data subjects designates it (GAID Sch. 7 para. 1(1)(a)), but exactly 1,000 is in neither the OHL band ("less than 1,000", para. 3(1)(f)) nor the EHL band ("over 1,000", para. 3(1)(d)). The class needs confirmation.
+
+  - id: eval-exactly-5000
+    kind: eval
+    suffix: Waste Services
+    description: A waste collection company that billed exactly 5,000 subscribing households in the last six months.
+    sector_label: Waste collection
+    staff: [40, 90]
+    data_subjects: [5000, 5000]
+    people: subscribing households
+    registration: {}
+    practices: {has_website: true, uses_cookies: false, relies_on_consent: false, collects_directly: true, high_risk_processing: false, deploys_tracking_software: false, processes_children_data: false}
+    data_categories: [{name: Household addresses and phone numbers}, {name: Billing history}]
+    systems:
+      - {name: Billing system, holds: [Household addresses and phone numbers, Billing history]}
+    vendors: []
+    expected:
+      act_applies: "yes"
+      major_importance: "yes"
+      registration: "yes"
+      tier: null
+      registration_fee_naira: null
+      deciding_refs: [REF-EHL-VOLUME, REF-UHL-VOLUME]
+      why: Over 200 data subjects designates it (GAID Sch. 7 para. 1(1)(a)), but exactly 5,000 is in neither the EHL band ("less than 5,000", para. 3(1)(d)) nor the UHL band ("over 5,000", para. 3(1)(b)). The class needs confirmation.
+
+  - id: eval-faith-based
+    kind: eval
+    suffix: Church (faith-based)
+    description: A church with weekly services, a membership database and giving records.
+    sector_label: Faith-based organisation
+    staff: [10, 40]
+    data_subjects: [1200, 4000]
+    people: members
+    registration: {exempt_class: faith_based}
+    practices: {has_website: true, uses_cookies: false, relies_on_consent: true, collects_directly: true, high_risk_processing: false, deploys_tracking_software: false, processes_children_data: true}
+    data_categories: [{name: "Members' contacts and birthdays"}, {name: Religious affiliation, sensitive: true}, {name: Giving records}]
+    systems:
+      - {name: Membership database, holds: ["Members' contacts and birthdays", Religious affiliation]}
+      - {name: Giving register, holds: [Giving records]}
+    vendors: []
+    expected:
+      act_applies: "yes"
+      major_importance: "yes"
+      registration: "no"
+      tier: EHL
+      registration_fee_naira: null
+      deciding_refs: [REF-REGISTRATION-EXEMPT-CLASSES, REF-NDPA-APPLICATION]
+      why: Faith-based organisations are exempt from registration (GAID Sch. 7 para. 6(b)), but the NDPA still applies (s.2) and religious beliefs are sensitive personal data (s.30). Its numbers are in the EHL band.
+
+  - id: eval-community-association
+    kind: eval
+    suffix: Community Development Association
+    description: A residents' community development association that collects dues and runs a WhatsApp group.
+    sector_label: Community-based association
+    staff: [0, 1]
+    data_subjects: [300, 900]
+    people: residents and members
+    registration: {exempt_class: community_based}
+    practices: {has_website: false, uses_cookies: false, relies_on_consent: false, collects_directly: true, high_risk_processing: false, deploys_tracking_software: false, processes_children_data: false}
+    data_categories: [{name: "Members' names, phone numbers and addresses"}, {name: Dues paid}]
+    systems:
+      - {name: Dues register, holds: ["Members' names, phone numbers and addresses", Dues paid]}
+      - {name: WhatsApp group, holds: ["Members' names, phone numbers and addresses"]}
+    vendors: [{service: WhatsApp messaging, country: United States, system: WhatsApp group}]
+    expected:
+      act_applies: "yes"
+      major_importance: "yes"
+      registration: "no"
+      tier: OHL
+      registration_fee_naira: null
+      deciding_refs: [REF-REGISTRATION-EXEMPT-CLASSES, REF-NDPA-APPLICATION]
+      why: Community-based associations are exempt from registration (GAID Sch. 7 para. 6(a)); the NDPA still applies (s.2). Its numbers are in the OHL band.
+
+  - id: eval-trader-large-staff
+    kind: eval
+    suffix: Building Materials
+    description: A building materials trader that passes its credit customers' details to a partner lender, which uses them to offer loans.
+    sector_label: Building materials trading
+    staff: [18, 40]
+    data_subjects: [300, 900]
+    people: contractors and walk-in customers
+    registration: {is_trader: true, routine_contact_files_only: false, transmits_data_as_trade_object: true}
+    practices: {has_website: false, uses_cookies: false, relies_on_consent: false, collects_directly: true, high_risk_processing: false, deploys_tracking_software: false, processes_children_data: false}
+    data_categories: [{name: Customer contacts and credit history}, {name: Delivery addresses}]
+    systems:
+      - {name: Credit customers ledger, holds: [Customer contacts and credit history], shared_with: [Partner lender]}
+      - {name: Delivery book, holds: [Delivery addresses]}
+    vendors: []
+    expected:
+      act_applies: "yes"
+      major_importance: "yes"
+      registration: "yes"
+      tier: OHL
+      registration_fee_naira: 10000
+      deciding_refs: [REF-REG-200-IN-SIX-MONTHS, REF-OHL-VOLUME]
+      why: A trader with 15 or more staff that passes customer data to others for their own business, so para. 4 does not exclude it; over 200 data subjects designates it (GAID Sch. 7 para. 1(1)(a)) and its numbers are in the OHL band (para. 3(1)(f)).

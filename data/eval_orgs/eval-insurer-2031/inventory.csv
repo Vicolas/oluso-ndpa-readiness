@@ -1,0 +1,4 @@
+system,people,categories,sensitive,approx_people,stored_in,retention,shared_with
+Policy administration system,policyholders,Identity details; Policy details,no,30519,Nigeria,Not defined,No one
+Claims portal,policyholders,Identity details; Claims and medical reports,yes,30519,Nigeria,Not defined,Claims assessment
+HR and payroll files,staff,"Staff records, bank details and payroll",no,490,Nigeria,Not defined,No one
