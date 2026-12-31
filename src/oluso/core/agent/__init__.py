@@ -1,1 +1,1 @@
-"""LangGraph readiness agent: nodes and graph. Filled in M6."""
+"""The Olùṣọ́ readiness agent: its steps and its report (brief Section 6.5)."""

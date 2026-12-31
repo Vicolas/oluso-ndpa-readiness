@@ -14,5 +14,7 @@ numpy==2.5.5
 google-genai==3.12.0
 groq==1.7.0
 httpx==0.29.0
+# Agent (M6): LangGraph wires the seven readiness steps into an inspectable graph.
+langgraph==1.3.6
 # Install the oluso package itself (from src/) so `import oluso` works everywhere.
 .

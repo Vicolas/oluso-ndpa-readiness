@@ -7,7 +7,7 @@ PY := $(VENV)/bin/python
 PIP := $(VENV)/bin/pip
 
 .DEFAULT_GOAL := help
-.PHONY: help setup run run-pilot test lint format build-corpus inspect-corpus download-model build-index eval eval-ask generate-orgs eval-classification
+.PHONY: help setup run run-pilot test lint format build-corpus inspect-corpus download-model build-index eval eval-ask generate-orgs eval-classification eval-gaps showcase-reports agent-graph
 
 help: ## List available commands
 	@grep -E '^[a-zA-Z_-]+:.*?## ' $(MAKEFILE_LIST) | awk 'BEGIN {FS = ":.*?## "}; {printf "  %-15s %s\n", $$1, $$2}'
@@ -61,3 +61,12 @@ generate-orgs: ## Regenerate the fictional organisations in data/showcase/ and d
 
 eval-classification: ## Score registration and tier rules on the fictional organisations
 	$(PY) scripts/eval_classification.py
+
+eval-gaps: ## Score gap detection on the fictional organisations (agent without a model)
+	$(PY) scripts/eval_gaps.py
+
+showcase-reports: ## Pre-compute the showcase reports (add ARGS=--use-model on the owner's Mac)
+	$(PY) scripts/build_showcase_reports.py $(ARGS)
+
+agent-graph: ## Write the agent's LangGraph diagram into docs/architecture.md
+	$(PY) scripts/export_agent_graph.py
