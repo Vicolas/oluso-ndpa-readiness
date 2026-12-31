@@ -39,5 +39,6 @@ def get_retriever() -> HybridRetriever:
         max_per_provision=config.max_per_provision,
         template_units=config.template_units,
         template_weight=config.template_weight,
+        topic_map=config.topic_map,
         rows_per_chunk=rows_per_chunk(chunks, manifest),
     )

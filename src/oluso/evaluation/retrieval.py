@@ -54,10 +54,13 @@ class Configuration:
     retriever: HybridRetriever
     mode: Mode
     boost: bool
+    topics: bool = False
 
 
 def _rank(config: Configuration, question: str) -> list[str]:
-    results = config.retriever.search(question, k=MRR_K, mode=config.mode, boost=config.boost)
+    results = config.retriever.search(
+        question, k=MRR_K, mode=config.mode, boost=config.boost, topics=config.topics
+    )
     return [unit_label(r.chunk) for r in results]
 
 
@@ -150,6 +153,7 @@ GROUP_TITLES = {
     "test": "Test (held out)",
     "dev": "Dev",
     "user_written": "Owner's questions",
+    "user_written_after_live_run": "Owner's questions written after the live run (U21 to U30)",
 }
 
 

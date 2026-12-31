@@ -176,6 +176,7 @@ class RetrievalConfig(_Strict):
     max_per_provision: int | None = Field(ge=1)
     template_units: tuple[str, ...]
     template_weight: float = Field(gt=0, le=1)
+    topic_map: bool = False
 
     def model_cache_path(self) -> Path:
         return project_root() / self.model_cache_dir

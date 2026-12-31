@@ -1,0 +1,147 @@
+# Topic map: everyday words that point to a provision (signposts for search).
+#
+# People ask about "our payroll company" or "test results"; the law says "data processor"
+# and "sensitive personal data". Search ranks provisions whose phrases appear in the
+# question, as a third list fused with BM25 and embeddings (docs/adr/0012-topic-map.md).
+#
+# How this file was written, so it measures something:
+# - Provision by provision through the NDPA (Part V onwards and s.3) and the GAID articles
+#   and schedules that set duties, from each provision's own subject, in the words a
+#   business owner would use for it. Not from the golden-set questions.
+# - The owner's questions U21 to U30 had been read before this file was written (they
+#   arrived the same day). The file was then frozen before any score on them was seen,
+#   and is changed only on the evidence of the dev questions. docs/evaluation.md says so.
+# - It only helps search: answers still quote and cite the retrieved law, and every check
+#   still applies. A wrong phrase costs a slot in the results, never a wrong citation.
+#
+# A phrase matches whole words, case ignored, with an optional plural "s" or "es".
+topics:
+  # --------------------------------------------------------------- NDPA
+  - provision: NDPA s.2
+    phrases: [does the law apply, does the act apply, apply to us, apply to my business, foreign company, based outside nigeria, outside nigeria]
+  - provision: NDPA s.3
+    phrases: [exempt, exemption, household, personal use, family use, police, law enforcement, investigation, crime, criminal, national security, journalism, journalist, news, artistic, creative work, content creator, public health emergency, legal claim, court case, lawsuit]
+  - provision: NDPA s.24
+    phrases: [principle, fairness, transparent, purpose, other purpose, new purpose, reuse, re-use, use it for something else, how long, keep the records, keep their details, retain, retention, delete after, minimum necessary, too much data, accurate, accuracy, out of date, outdated, wrong record, duty of care, accountability]
+  - provision: NDPA s.25
+    phrases: [lawful basis, legal basis, allowed to, permitted to, can we use, can we share, share with, sharing, disclose, disclosure, give to another company, third party, legitimate interest, contract, legal obligation, vital interest, public interest, without asking, without permission]
+  - provision: NDPA s.26
+    phrases: [consent, permission, agree, agreement to use, opt in, opt-in, tick box, pre-ticked, silence, implied consent, condition of service, forced consent]
+  - provision: NDPA s.27
+    phrases: [privacy notice, inform, tell customers, tell people, notify customers, information to give, let them know, transparency notice, signage, signs]
+  - provision: NDPA s.28
+    phrases: [impact assessment, dpia, risk assessment, high risk, new technology, new system, large scale, monitoring, surveillance, cctv, camera, tracking]
+  - provision: NDPA s.29
+    phrases: [processor, vendor, supplier, contractor, outsource, outsourcing, service provider, third-party provider, agency, payroll company, payroll provider, cloud provider, hosting, it company, developer, agent acting for us, sub-processor, on our behalf, responsible if they misuse]
+  - provision: NDPA s.30
+    phrases: [sensitive, health, medical, hospital, clinic, test result, lab result, diagnosis, disease, religion, religious, church, mosque, ethnic, ethnicity, tribe, political, trade union, biometric, fingerprint, face, sex life, sexual orientation, genetic]
+  - provision: NDPA s.31
+    phrases: [child, children, minor, pupil, student under, school, parent, guardian, under 18, kid, age verification, lacking capacity]
+  - provision: NDPA s.32
+    phrases: [data protection officer, dpo, privacy officer, compliance officer]
+  - provision: NDPA s.33
+    phrases: [dpco, compliance organisation, licensed consultant, data protection consultant, auditor, compliance service]
+  - provision: NDPA s.34
+    phrases: [access request, copy of my data, copy of their data, what data you have, correct, correction, rectify, rectification, wrong information, inaccurate, update record, erase, erasure, delete, deletion, remove, take down, restrict, restriction, right to be forgotten, subject access]
+  - provision: NDPA s.35
+    phrases: [withdraw consent, withdraw permission, change mind, changed her mind, changed his mind, no longer agree, revoke, opt out, opt-out, stop using]
+  - provision: NDPA s.36
+    phrases: [object, objection, unsubscribe, stop marketing, marketing, promotional, promotion, advert, advertising, sms blast, newsletter, direct marketing]
+  - provision: NDPA s.37
+    phrases: [automated decision, algorithm, credit scoring, credit score, profiling, ai decision, scoring model, decided by computer]
+  - provision: NDPA s.38
+    phrases: [portability, move data, transfer my data to, switch provider, machine readable]
+  - provision: NDPA s.39
+    phrases: [security, secure, protection measures, encrypt, encryption, password, access control, who can access, shared folder, lock, safeguard, misuse, unauthorised access, leak, personal phone, own phone, device, laptop]
+  - provision: NDPA s.40
+    phrases: [breach, data breach, hacked, hack, hacker, leaked, leak, exposed, publicly available, found online, google search, lost, stolen, ransomware, cyber attack, notify the commission, 72 hours]
+  - provision: NDPA s.41
+    phrases: [transfer abroad, send abroad, outside nigeria, foreign server, overseas, international transfer, cloud abroad, cross-border, cross border]
+  - provision: NDPA s.43
+    phrases: [transfer abroad, consent to transfer, standard contract, binding corporate rules, no adequacy]
+  - provision: NDPA s.44
+    phrases: [register, registration, registered, major importance, ndpc registration]
+  - provision: NDPA s.45
+    phrases: [fee, fees, levy, levies, how much to pay, cost of registration]
+  - provision: NDPA s.46
+    phrases: [complaint, complain, report to ndpc, investigate, investigation by the commission]
+  - provision: NDPA s.48
+    phrases: [fine, fines, penalty, penalties, sanction, sanctions, punished, punishment, consequence, enforcement]
+  - provision: NDPA s.49
+    phrases: [offence, offense, crime, criminal, jail, prison, imprisonment, prosecute, buy data, sell data, obtain data unlawfully]
+  - provision: NDPA s.51
+    phrases: [compensation, sue, damages, civil action, lawsuit]
+  - provision: NDPA s.53
+    phrases: [vicarious, liable, liability, responsible for staff, responsible for employees, employee misuse, rider, staff misuse, directors liable, officers liable]
+  - provision: NDPA s.65
+    phrases: [definition, meaning of, what is personal data, what counts as personal data, data subject, controller, processor meaning]
+
+  # --------------------------------------------------------------- GAID
+  - provision: GAID Art. 6
+    phrases: [household, personal use, family, personal purposes]
+  - provision: GAID Art. 7
+    phrases: [comply, compliance measures, what must we do, checklist, getting started, basic steps]
+  - provision: GAID Art. 9
+    phrases: [register, registration, registered, register with ndpc]
+  - provision: GAID Art. 10
+    phrases: [audit, compliance audit return, car, annual return, file with ndpc, filing, audit return]
+  - provision: GAID Art. 11
+    phrases: [data protection officer, dpo, appoint, designate]
+  - provision: GAID Art. 13
+    phrases: [record of processing, ropa, semi-annual report, dpo report, register of processing]
+  - provision: GAID Art. 16
+    phrases: [lawful basis, legal basis, which basis]
+  - provision: GAID Art. 17
+    phrases: [consent, permission, rely on consent]
+  - provision: GAID Art. 18
+    phrases: [consent required, marketing, promotional, promotion, advert, advertising, direct marketing, sensitive, health, child, children, new purpose, other purpose, transfer abroad, automated decision]
+  - provision: GAID Art. 19
+    phrases: [cookie, cookies, tracking, tracker, pixel, analytics, google analytics, meta pixel, website tracking, cookie banner]
+  - provision: GAID Art. 21
+    phrases: [contract, needed for the service, to deliver, to provide the service]
+  - provision: GAID Art. 22
+    phrases: [legal obligation, required by law, court order, regulator request, police request, law requires]
+  - provision: GAID Art. 26
+    phrases: [legitimate interest, business interest, our interest, balancing test]
+  - provision: GAID Art. 27
+    phrases: [privacy notice, privacy policy, inform, tell customers, notice, information to give]
+  - provision: GAID Art. 28
+    phrases: [impact assessment, dpia, high risk, cctv, camera, surveillance, biometric, large scale]
+  - provision: GAID Art. 29
+    phrases: [security, security system, monitoring security, maintain security, penetration test, vulnerability]
+  - provision: GAID Art. 30
+    phrases: [training, train staff, staff training, sensitisation, awareness]
+  - provision: GAID Art. 31
+    phrases: [software, data processing software, tracking software, monitoring software, deploy software]
+  - provision: GAID Art. 32
+    phrases: [platform misuse, prevent misuse, abuse of platform, used to breach privacy]
+  - provision: GAID Art. 33
+    phrases: [breach, data breach, hacked, leaked, exposed, notify, notification, 72 hours]
+  - provision: GAID Art. 34
+    phrases: [processing agreement, data processing agreement, contract with vendor, contract with supplier, written agreement, outsource, outsourcing, vendor, processor, payroll company, service provider]
+  - provision: GAID Art. 36
+    phrases: [correct, correction, rectify, rectification, wrong information, inaccurate, update record, credit report, wrong record]
+  - provision: GAID Art. 37
+    phrases: [portability, move data, switch provider]
+  - provision: GAID Art. 38
+    phrases: [right to be forgotten, erase, erasure, delete, deletion, remove, take down, no longer works, former employee, ex-employee, left the company]
+  - provision: GAID Art. 39
+    phrases: [complaint, complain, report to ndpc]
+  - provision: GAID Art. 40
+    phrases: [grievance, complaint letter, notice to address grievance, demand letter]
+  - provision: GAID Art. 41
+    phrases: [ethics, dignity, harass, harassment, shame, shaming, threaten, debt recovery, embarrass]
+  - provision: GAID Art. 43
+    phrases: [artificial intelligence, ai, emerging technology, machine learning, blockchain, iot]
+  - provision: GAID Art. 45
+    phrases: [transfer abroad, send abroad, outside nigeria, foreign server, overseas, cross-border, cross border]
+  - provision: GAID Sch. 7 para. 1
+    phrases: [major importance, must we register, do we need to register, designation]
+  - provision: GAID Sch. 7 para. 3
+    phrases: [uhl, ehl, ohl, ultra high level, extra high level, ordinary high level, which class, registration fee]
+  - provision: GAID Sch. 7 para. 4
+    phrases: [small business, trader, artisan, shop, small shop, not of major importance]
+  - provision: GAID Sch. 7 para. 6
+    phrases: [exempt from registration, church, mosque, faith-based, ngo, community association, cooperative]
+  - provision: GAID Sch. 10
+    phrases: [car fee, filing fee, audit fee]

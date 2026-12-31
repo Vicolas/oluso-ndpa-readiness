@@ -26,3 +26,7 @@ max_per_provision: 1
 # ("Schedule 4") still puts it first. Chosen on the dev questions only (docs/evaluation.md).
 template_units: [GAID Sch. 2, GAID Sch. 4, GAID Sch. 8, GAID Sch. 9]
 template_weight: 0.8
+
+# Signposts: everyday phrases that point to a provision (src/oluso/core/knowledge/topic_map.yaml),
+# fused as a third ranking. Kept or dropped on the evidence of the dev questions (docs/evaluation.md).
+topic_map: true

@@ -59,7 +59,7 @@ def test_grounded_answer_with_verified_citation() -> None:
     assert answer.status is AskStatus.ANSWERED
     assert answer.citations == ["GAID Art. 10(14)"]
     assert [s.ref for s in answer.sources if s.cited] == ["GAID Art. 10"]
-    assert answer.provider == "fake" and answer.prompt_version.startswith("2")
+    assert answer.provider == "fake" and answer.prompt_version.startswith("3")
 
 
 def test_model_says_not_answerable() -> None:

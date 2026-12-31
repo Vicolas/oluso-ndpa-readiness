@@ -76,8 +76,10 @@ def main() -> None:
         Configuration("hybrid_boost", "Hybrid + reference boost", main_retriever, "hybrid", True),
         Configuration("capped", "… + one chunk per provision", capped, "hybrid", boost),
         Configuration("tuned", "… + templates down-weighted", tuned, "hybrid", boost),
+        Configuration("topics", "… + topic map", tuned, "hybrid", boost, topics=True),
     ]
-    headline = "tuned"  # exactly what config/retrieval.yaml, and so the app, uses
+    # Exactly what config/retrieval.yaml, and so the app, uses.
+    headline = "topics" if config.topic_map else "tuned"
     results = evaluate(golden, configurations, headline, progress=lambda s: print(f"  {s}"))
 
     groups = golden.groups()
@@ -106,6 +108,7 @@ def main() -> None:
             "max_per_provision": config.max_per_provision,
             "template_units": list(config.template_units),
             "template_weight": config.template_weight,
+            "topic_map": config.topic_map,
         },
         "results": results,
     }

@@ -39,6 +39,9 @@ DOC = ROOT / "docs" / "evaluation.md"
 # The owner wrote these after the Milestone 3 fixes, before seeing any scores, so they are
 # the fair test of those fixes (golden set draft-2). Reported separately as well.
 WRITTEN_AFTER_FIXES = {f"U{n}" for n in range(11, 20)} | {"X11"}
+# Written after the first full live run, before the topic map and prompt version 3 were
+# measured: the fair test of those changes (golden set draft-4).
+WRITTEN_AFTER_LIVE_RUN = {f"U{n}" for n in range(21, 31)}
 BEGIN = "<!-- BEGIN GENERATED: ask (make eval-ask) -->"
 END = "<!-- END GENERATED: ask -->"
 
@@ -65,6 +68,25 @@ def run(service: AskService, qid: str, question: str) -> dict:
     }
 
 
+def share(rows: list[dict], test) -> float:
+    return round(sum(1 for r in rows if test(r)) / len(rows), 4) if rows else 0.0
+
+
+def _subset(ids: set[str], out_of_scope: list[dict], in_scope: list[dict]) -> dict:
+    chosen_out = [r for r in out_of_scope if r["id"] in ids]
+    chosen_in = [r for r in in_scope if r["id"] in ids]
+    answered = [r for r in chosen_in if r["status"] == AskStatus.ANSWERED.value]
+    return {
+        "questions": len(chosen_out) + len(chosen_in),
+        "out_of_scope_refused": share(
+            chosen_out, lambda r: r["status"] in ("not_in_corpus", "unverified")
+        ),
+        "in_scope_answered": share(chosen_in, lambda r: r["status"] == "answered"),
+        "in_scope_listed_provision_retrieved": share(chosen_in, lambda r: r["relevant_retrieved"]),
+        "answered_citing_a_relevant_provision": share(answered, lambda r: r["cites_relevant"]),
+    }
+
+
 def main() -> None:
     golden_sha = verified_hash(GOLDEN, GOLDEN_HASH)
     golden = GoldenSet.model_validate(yaml.safe_load(GOLDEN.read_text(encoding="utf-8")))
@@ -80,9 +102,6 @@ def main() -> None:
         row["cites_relevant"] = bool(cited_units & set(q.relevant))
         row["relevant_retrieved"] = bool(set(row.get("retrieved", [])) & set(q.relevant))
         in_scope.append(row)
-
-    def share(rows: list[dict], test) -> float:
-        return round(sum(1 for r in rows if test(r)) / len(rows), 4) if rows else 0.0
 
     answered = [r for r in in_scope if r["status"] == AskStatus.ANSWERED.value]
     summary = {
@@ -102,20 +121,8 @@ def main() -> None:
         "answers_with_a_caution": share(answered, lambda r: r["caution"]),
         "errors": sum(1 for r in out_of_scope + in_scope if r["status"] == "error"),
     }
-    fresh_out = [r for r in out_of_scope if r["id"] in WRITTEN_AFTER_FIXES]
-    fresh_in = [r for r in in_scope if r["id"] in WRITTEN_AFTER_FIXES]
-    fresh_answered = [r for r in fresh_in if r["status"] == AskStatus.ANSWERED.value]
-    fresh = {
-        "questions": len(fresh_out) + len(fresh_in),
-        "out_of_scope_refused": share(
-            fresh_out, lambda r: r["status"] in ("not_in_corpus", "unverified")
-        ),
-        "in_scope_answered": share(fresh_in, lambda r: r["status"] == "answered"),
-        "in_scope_listed_provision_retrieved": share(fresh_in, lambda r: r["relevant_retrieved"]),
-        "answered_citing_a_relevant_provision": share(
-            fresh_answered, lambda r: r["cites_relevant"]
-        ),
-    }
+    fresh = _subset(WRITTEN_AFTER_FIXES, out_of_scope, in_scope)
+    after_live_run = _subset(WRITTEN_AFTER_LIVE_RUN, out_of_scope, in_scope)
     used = {f"{r['provider']} {r['model']}" for r in out_of_scope + in_scope if r.get("provider")}
     providers = sorted(used)
     results = {
@@ -128,6 +135,7 @@ def main() -> None:
         "answer_key_status": golden.answer_key_status,
         "summary": summary,
         "summary_written_after_the_fixes": fresh,
+        "summary_written_after_the_live_run": after_live_run,
         "out_of_scope": out_of_scope,
         "in_scope": in_scope,
     }
@@ -171,6 +179,18 @@ def main() -> None:
             f"| Listed provision retrieved | {pct(fresh['in_scope_listed_provision_retrieved'])} |",
             f"| Answers citing a provision the answer key lists | "
             f"{pct(fresh['answered_citing_a_relevant_provision'])} |",
+            "",
+            f"**Questions the owner wrote after the first full live run** "
+            f"({after_live_run['questions']}: U21 to U30), the fair test of the topic map and "
+            "prompt version 3:",
+            "",
+            "| Check | Result |",
+            "|---|---|",
+            f"| In-scope questions answered | {pct(after_live_run['in_scope_answered'])} |",
+            f"| Listed provision retrieved | "
+            f"{pct(after_live_run['in_scope_listed_provision_retrieved'])} |",
+            f"| Answers citing a provision the answer key lists | "
+            f"{pct(after_live_run['answered_citing_a_relevant_provision'])} |",
             "",
             "Per-question results: `evals/results/ask_latest.json`.",
             "",
