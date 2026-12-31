@@ -1,7 +1,7 @@
 {
   "organisation_id": "secondary-school",
   "organisation_name": "Harmattan College",
-  "generated_at": "2026-12-31T09:17:56.823842Z",
+  "generated_at": "2026-12-31T09:48:41.158699Z",
   "disclaimer": "Olùṣọ́ is readiness software, not a Data Protection Compliance Organisation (DPCO) and not legal advice. This is a self-assessment draft for review by a licensed DPCO or legal counsel.",
   "limits": "This assessment is based on the organisation's declared practices and the structure of any data provided. It does not verify that records such as consents exist, or that data is accurate. Verification is part of the licensed DPCO's audit.",
   "assessment_basis": "Declared facts and answers to the evidence questions in the organisation's profile, read against the obligations register (each obligation cites confirmed provisions of the NDPA 2023 and GAID 2025) and the GAID Schedule 7 registration rules.",
@@ -499,7 +499,9 @@
     "value": 80,
     "assessed": 15,
     "unknown": 4,
-    "formula": "Each assessed obligation counts by severity (high 3, medium 2, low 1) and status (met 1, partially met 0.5, not met 0). Score = 100 × weighted total ÷ highest possible total. Obligations whose status is unknown are left out and counted separately, so the score never rewards missing answers."
+    "coverage": 80,
+    "withheld": null,
+    "formula": "Each assessed obligation counts by severity (high 3, medium 2, low 1) and status (met 1, partially met 0.5, not met 0). Score = 100 × weighted total ÷ highest possible total. Obligations whose status is unknown are left out and counted separately. No score is shown unless at least 70% of the applicable obligations, by severity weight, could be assessed, so leaving questions blank never earns a high score."
   },
   "providers": [],
   "prompt_version": null,

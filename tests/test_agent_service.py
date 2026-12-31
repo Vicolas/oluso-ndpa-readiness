@@ -55,3 +55,34 @@ def test_precomputed_showcase_reports_match_the_agent() -> None:
             (a.obligation_id, a.status) for a in fresh.assessments
         ], "re-run make showcase-reports"
         assert saved.score == fresh.score and saved.plan == fresh.plan
+
+
+def test_outside_tracing_stays_off_even_when_the_environment_asks_for_it(monkeypatch) -> None:
+    # Found on the Mac: with LANGSMITH_TRACING=true, LangGraph would send each step's
+    # state, the profile included, to an outside service.
+    import langchain_core.tracers.langchain as tracers
+
+    monkeypatch.setenv("LANGSMITH_TRACING", "true")
+    monkeypatch.setenv("LANGCHAIN_TRACING_V2", "true")
+    monkeypatch.setenv("LANGSMITH_API_KEY", "ls-not-a-real-key")
+    created: list[int] = []
+
+    def refuse(self, *args, **kwargs):
+        created.append(1)
+        raise AssertionError("an outside tracer was created")
+
+    monkeypatch.setattr(tracers.LangChainTracer, "__init__", refuse)
+    profile, _ = showcase()[0]
+    run_assessment(profile, today=TODAY)
+    assert created == []
+
+
+def test_household_use_is_outside_the_act_so_nothing_applies() -> None:
+    profile, _ = next(
+        (p, t)
+        for p, t in read_organisations(ROOT / "data" / "eval_orgs")
+        if p.id.startswith("eval-household")
+    )
+    report = run_assessment(profile, today=TODAY)
+    assert report.assessments == () and report.plan == ()
+    assert report.score.value is None and report.score.withheld == "No obligation applies."

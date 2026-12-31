@@ -111,12 +111,22 @@ def test_score_weights_by_severity_and_leaves_unknown_out() -> None:
         gap("A", Severity.HIGH, Status.MET),
         gap("B", Severity.LOW, Status.NOT_MET),
         gap("C", Severity.MEDIUM, Status.PARTIALLY_MET),
-        gap("D", Severity.HIGH, Status.UNKNOWN),
+        gap("D", Severity.LOW, Status.UNKNOWN),
     ]
     result = score(items)
-    # (3*1 + 1*0 + 2*0.5) / (3 + 1 + 2) = 4/6
-    assert (result.value, result.assessed, result.unknown) == (67, 3, 1)
+    # (3*1 + 1*0 + 2*0.5) / (3 + 1 + 2) = 4/6; 6 of 7 weight assessed
+    assert (result.value, result.assessed, result.unknown, result.coverage) == (67, 3, 1, 86)
     assert score([gap("D", status=Status.UNKNOWN)]).value is None
+
+
+def test_blank_answers_never_earn_a_high_score() -> None:
+    # Found on the Mac: one "yes" and everything else blank scored 100.
+    items = [gap("A", Severity.HIGH, Status.MET)] + [
+        gap(f"U{i}", Severity.HIGH, Status.UNKNOWN) for i in range(5)
+    ]
+    result = score(items)
+    assert result.value is None and result.coverage == 17
+    assert "Answer more of the evidence questions" in result.withheld
 
 
 # --- Prioritise -----------------------------------------------------------------------

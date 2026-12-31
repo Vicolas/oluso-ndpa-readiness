@@ -73,15 +73,22 @@ class PlanItem(_Frozen):
     due: date | None = None
 
 
+MIN_COVERAGE = 70  # per cent of the applicable obligations, by severity weight
+
+
 class ReadinessScore(_Frozen):
-    value: int | None  # 0 to 100; None when nothing could be assessed
+    value: int | None  # 0 to 100; None when too little could be assessed
     assessed: int
     unknown: int
+    coverage: int  # per cent of the applicable obligations assessed, by severity weight
+    withheld: str | None = None  # why no score is shown
     formula: str = (
         "Each assessed obligation counts by severity (high 3, medium 2, low 1) and status "
         "(met 1, partially met 0.5, not met 0). Score = 100 × weighted total ÷ highest "
         "possible total. Obligations whose status is unknown are left out and counted "
-        "separately, so the score never rewards missing answers."
+        "separately. No score is shown unless at least 70% of the applicable obligations, "
+        "by severity weight, could be assessed, so leaving questions blank never earns a "
+        "high score."
     )
 
 

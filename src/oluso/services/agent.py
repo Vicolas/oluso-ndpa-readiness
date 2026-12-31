@@ -18,6 +18,7 @@ from functools import lru_cache
 from typing import Any, TypedDict
 
 from langgraph.graph import END, START, StateGraph
+from langsmith import tracing_context
 
 from oluso.adapters.corpus_files import load_chunks
 from oluso.config import load_sources
@@ -226,7 +227,11 @@ def run_assessment(
     graph = build_graph(
         router, register or load_reference_register(), today or date.today(), established_on
     )
-    state = graph.invoke({"profile": profile, "description": description, "trace": []})
+    # LangGraph would send every step's state, the organisation's profile included, to an
+    # outside tracing service if LANGSMITH_TRACING or LANGCHAIN_TRACING_V2 were set in the
+    # environment. Olùṣọ́ keeps its own trace (counts only), so outside tracing is always off.
+    with tracing_context(enabled=False):
+        state = graph.invoke({"profile": profile, "description": description, "trace": []})
     report: ReadinessReport = state["report"]
     return report.model_copy(update={"trace": tuple(state["trace"])})
 

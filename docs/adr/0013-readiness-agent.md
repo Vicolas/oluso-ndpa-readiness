@@ -27,7 +27,17 @@ deciding what the law requires or whether an organisation meets it. The registra
 - **The score is transparent and never rewards missing answers:** severity-weighted
   (high 3, medium 2, low 1) credit for met (1), partially met (0.5) and not met (0), over
   the obligations that could be assessed. Unknown obligations are left out and counted
-  separately. The formula is stored in every report.
+  separately, and **no score is shown unless at least 70% of the applicable obligations, by
+  severity weight, could be assessed** (the report says why and how much was covered), so
+  answering one question and leaving the rest blank cannot score 100 (found on the Mac,
+  31 December). The formula is stored in every report.
+- **Outside tracing is always off.** LangGraph would send every step's state, the
+  organisation's profile included, to an outside tracing service if `LANGSMITH_TRACING` or
+  `LANGCHAIN_TRACING_V2` were set in the environment, a common developer setting. The
+  graph always runs inside `tracing_context(enabled=False)`; a test sets both variables and
+  fails if a tracer is created. Olùṣọ́'s own trace holds counts only.
+- **Outside the Act, nothing applies.** For processing solely for personal or household
+  purposes (NDPA s.3(1)) no obligation applies, not even those marked "always".
 - **Every report carries the limits statement** from the brief, the disclaimer, the basis
   of the assessment, the providers and prompt version used, and the trace.
 - **The plan** puts high-severity gaps that are not met in the first 30 days, other

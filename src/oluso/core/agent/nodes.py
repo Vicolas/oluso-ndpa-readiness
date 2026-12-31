@@ -16,6 +16,7 @@ from datetime import date
 from pydantic import BaseModel, ConfigDict, Field
 
 from oluso.core.agent.models import (
+    MIN_COVERAGE,
     GapExplanation,
     ObligationAssessment,
     PlanItem,
@@ -342,8 +343,18 @@ def prioritise(
 def score(assessments: Sequence[ObligationAssessment]) -> ReadinessScore:
     assessed = [a for a in assessments if a.status is not Status.UNKNOWN]
     unknown = len(assessments) - len(assessed)
-    if not assessed:
-        return ReadinessScore(value=None, assessed=0, unknown=unknown)
+    total = sum(SEVERITY_WEIGHT[a.severity] for a in assessments)
     best = sum(SEVERITY_WEIGHT[a.severity] for a in assessed)
+    coverage = round(100 * best / total) if total else 0
+    counts = {"assessed": len(assessed), "unknown": unknown, "coverage": coverage}
+    if not assessments:
+        return ReadinessScore(value=None, withheld="No obligation applies.", **counts)
+    if coverage < MIN_COVERAGE:
+        return ReadinessScore(
+            value=None,
+            withheld=f"Only {coverage}% of the applicable obligations could be assessed "
+            f"(at least {MIN_COVERAGE}% is needed). Answer more of the evidence questions.",
+            **counts,
+        )
     got = sum(SEVERITY_WEIGHT[a.severity] * STATUS_CREDIT[a.status] for a in assessed)
-    return ReadinessScore(value=round(100 * got / best), assessed=len(assessed), unknown=unknown)
+    return ReadinessScore(value=round(100 * got / best), **counts)
