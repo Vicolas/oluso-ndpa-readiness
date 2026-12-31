@@ -14,10 +14,11 @@ from components.layout import page_footer, page_header
 info = page_header("Privacy & AI Notice")
 
 st.header("Privacy & AI Notice")
-# Remove this note once live AI features ship (M3 onwards), so the notice stays accurate.
+# Keep this note in step with the build: remove it once every AI feature has shipped (M8).
 st.caption(
-    "Build status: this notice describes the finished app. In the current build no "
-    "AI features are switched on yet, so nothing is sent to any provider."
+    "Build status: this notice describes the finished app. In the current build the only "
+    "AI feature is Ask the Law, which sends your question (after identifiers are removed) "
+    "and the matching passages of the law to the AI provider."
 )
 
 st.subheader("Use fictional or anonymised information only")

@@ -3,13 +3,13 @@
     "eval": "retrieval",
     "answer_key_status": "provisional: answer key not yet human-reviewed",
     "date": "2026-12-28",
-    "golden_version": "draft-1",
-    "golden_sha256": "224ce4928f0b4e330291cdb227a9677c3b283a8e6aae492b25f36706bfa16907",
+    "golden_version": "draft-3",
+    "golden_sha256": "e393ba76c813bd296bd3a7babac662fcf45b157dc702d995d10d3b33130e2bfb",
     "counts": {
       "test": 28,
       "dev": 29,
-      "user_written": 10,
-      "out_of_scope": 10
+      "user_written": 19,
+      "out_of_scope": 11
     },
     "corpus_version": "NDPA-2023 / GAID-2025",
     "parser_version": "1.2.0",
@@ -52,10 +52,10 @@
             "mrr_at_10": 0.41617063492063494
           },
           "user_written": {
-            "n": 10,
-            "hit_at_5": 0.6,
-            "recall_at_5": 0.175,
-            "mrr_at_10": 0.2866666666666667
+            "n": 19,
+            "hit_at_5": 0.3684210526315789,
+            "recall_at_5": 0.14473684210526316,
+            "mrr_at_10": 0.2159356725146199
           }
         },
         "questions": {
@@ -929,6 +929,123 @@
               "GAID Art. 6",
               "GAID Sch. 7 para. 4"
             ]
+          },
+          "U11": {
+            "id": "U11",
+            "hit": 0.0,
+            "recall": 0.0,
+            "rr": 0.1111111111111111,
+            "retrieved": [
+              "GAID Sch. 7 para. 4",
+              "GAID Sch. 2",
+              "NDPA s.40",
+              "NDPA s.22",
+              "NDPA s.12"
+            ]
+          },
+          "U12": {
+            "id": "U12",
+            "hit": 0.0,
+            "recall": 0.0,
+            "rr": 0.0,
+            "retrieved": [
+              "GAID Sch. 7 para. 4",
+              "GAID Sch. 9",
+              "GAID Sch. 4",
+              "GAID Art. 35",
+              "GAID Sch. 2"
+            ]
+          },
+          "U13": {
+            "id": "U13",
+            "hit": 0.0,
+            "recall": 0.0,
+            "rr": 0.0,
+            "retrieved": [
+              "GAID Sch. 4",
+              "GAID Sch. 8",
+              "GAID Sch. 8",
+              "GAID Art. 7",
+              "GAID Art. 52"
+            ]
+          },
+          "U14": {
+            "id": "U14",
+            "hit": 0.0,
+            "recall": 0.0,
+            "rr": 0.0,
+            "retrieved": [
+              "GAID Sch. 7 para. 4",
+              "GAID Sch. 8",
+              "GAID Art. 41",
+              "NDPA s.15",
+              "NDPA s.22"
+            ]
+          },
+          "U15": {
+            "id": "U15",
+            "hit": 0.0,
+            "recall": 0.0,
+            "rr": 0.125,
+            "retrieved": [
+              "GAID Sch. 4",
+              "GAID Art. 9",
+              "GAID Sch. 2",
+              "NDPA s.40",
+              "NDPA s.40"
+            ]
+          },
+          "U16": {
+            "id": "U16",
+            "hit": 0.0,
+            "recall": 0.0,
+            "rr": 0.0,
+            "retrieved": [
+              "GAID Sch. 4",
+              "GAID Art. 41",
+              "NDPA s.14",
+              "GAID Sch. 4",
+              "GAID Sch. 2"
+            ]
+          },
+          "U17": {
+            "id": "U17",
+            "hit": 0.0,
+            "recall": 0.0,
+            "rr": 0.0,
+            "retrieved": [
+              "NDPA s.22",
+              "GAID Sch. 7 para. 4",
+              "GAID Sch. 4",
+              "GAID Art. 33",
+              "GAID Sch. 7 para. 3"
+            ]
+          },
+          "U18": {
+            "id": "U18",
+            "hit": 0.0,
+            "recall": 0.0,
+            "rr": 0.0,
+            "retrieved": [
+              "GAID Sch. 8",
+              "NDPA s.22",
+              "NDPA s.23",
+              "NDPA s.40",
+              "GAID Sch. 4"
+            ]
+          },
+          "U19": {
+            "id": "U19",
+            "hit": 1.0,
+            "recall": 1.0,
+            "rr": 1.0,
+            "retrieved": [
+              "GAID Art. 19",
+              "GAID Art. 17",
+              "GAID Art. 7",
+              "GAID Art. 9",
+              "NDPA s.64"
+            ]
           }
         }
       },
@@ -948,10 +1065,10 @@
             "mrr_at_10": 0.6585175736961452
           },
           "user_written": {
-            "n": 10,
-            "hit_at_5": 0.6,
-            "recall_at_5": 0.265,
-            "mrr_at_10": 0.42000000000000004
+            "n": 19,
+            "hit_at_5": 0.42105263157894735,
+            "recall_at_5": 0.19210526315789472,
+            "mrr_at_10": 0.3
           }
         },
         "questions": {
@@ -1134,7 +1251,7 @@
               "GAID Art. 27",
               "GAID Art. 18",
               "GAID Art. 21",
-              "NDPA s.26"
+              "NDPA s.35"
             ]
           },
           "G28": {
@@ -1444,8 +1561,8 @@
             "retrieved": [
               "GAID Art. 19",
               "GAID Art. 17",
-              "GAID Art. 27",
               "GAID Art. 18",
+              "GAID Art. 27",
               "GAID Art. 41"
             ]
           },
@@ -1825,6 +1942,123 @@
               "GAID Sch. 1",
               "GAID Art. 31"
             ]
+          },
+          "U11": {
+            "id": "U11",
+            "hit": 0.0,
+            "recall": 0.0,
+            "rr": 0.0,
+            "retrieved": [
+              "GAID Art. 29",
+              "GAID Art. 34",
+              "GAID Sch. 4",
+              "GAID Sch. 9",
+              "GAID Sch. 2"
+            ]
+          },
+          "U12": {
+            "id": "U12",
+            "hit": 0.0,
+            "recall": 0.0,
+            "rr": 0.0,
+            "retrieved": [
+              "GAID Sch. 2",
+              "NDPA s.41",
+              "GAID Art. 27",
+              "GAID Sch. 9",
+              "GAID Sch. 8"
+            ]
+          },
+          "U13": {
+            "id": "U13",
+            "hit": 0.0,
+            "recall": 0.0,
+            "rr": 0.0,
+            "retrieved": [
+              "GAID Sch. 4",
+              "GAID Sch. 8",
+              "GAID Sch. 8",
+              "GAID Sch. 2",
+              "GAID Sch. 2"
+            ]
+          },
+          "U14": {
+            "id": "U14",
+            "hit": 0.0,
+            "recall": 0.0,
+            "rr": 0.0,
+            "retrieved": [
+              "GAID Sch. 2",
+              "GAID Sch. 2",
+              "GAID Sch. 9",
+              "GAID Sch. 2",
+              "NDPA s.22"
+            ]
+          },
+          "U15": {
+            "id": "U15",
+            "hit": 0.0,
+            "recall": 0.0,
+            "rr": 0.0,
+            "retrieved": [
+              "GAID Sch. 9",
+              "GAID Art. 39",
+              "GAID Sch. 2",
+              "GAID Sch. 2",
+              "GAID Sch. 2"
+            ]
+          },
+          "U16": {
+            "id": "U16",
+            "hit": 1.0,
+            "recall": 0.5,
+            "rr": 0.5,
+            "retrieved": [
+              "GAID Sch. 9",
+              "GAID Art. 34",
+              "NDPA s.41",
+              "GAID Sch. 2",
+              "GAID Sch. 8"
+            ]
+          },
+          "U17": {
+            "id": "U17",
+            "hit": 0.0,
+            "recall": 0.0,
+            "rr": 0.0,
+            "retrieved": [
+              "GAID Sch. 2",
+              "GAID Sch. 2",
+              "NDPA s.41",
+              "GAID Sch. 2",
+              "GAID Sch. 2"
+            ]
+          },
+          "U18": {
+            "id": "U18",
+            "hit": 0.0,
+            "recall": 0.0,
+            "rr": 0.0,
+            "retrieved": [
+              "GAID Sch. 4",
+              "GAID Sch. 8",
+              "GAID Sch. 2",
+              "GAID Sch. 8",
+              "GAID Sch. 2"
+            ]
+          },
+          "U19": {
+            "id": "U19",
+            "hit": 1.0,
+            "recall": 0.5,
+            "rr": 1.0,
+            "retrieved": [
+              "GAID Art. 19",
+              "GAID Art. 17",
+              "GAID Sch. 8",
+              "GAID Art. 1",
+              "GAID Art. 31"
+            ]
           }
         }
       },
@@ -1844,10 +2078,10 @@
             "mrr_at_10": 0.6268282312925171
           },
           "user_written": {
-            "n": 10,
-            "hit_at_5": 0.5,
-            "recall_at_5": 0.24,
-            "mrr_at_10": 0.42000000000000004
+            "n": 19,
+            "hit_at_5": 0.3684210526315789,
+            "recall_at_5": 0.17894736842105263,
+            "mrr_at_10": 0.33157894736842103
           }
         },
         "questions": {
@@ -2721,6 +2955,123 @@
               "GAID Art. 21",
               "NDPA s.39"
             ]
+          },
+          "U11": {
+            "id": "U11",
+            "hit": 0.0,
+            "recall": 0.0,
+            "rr": 0.0,
+            "retrieved": [
+              "GAID Art. 29",
+              "GAID Sch. 4",
+              "GAID Art. 33",
+              "GAID Sch. 9",
+              "GAID Art. 34"
+            ]
+          },
+          "U12": {
+            "id": "U12",
+            "hit": 0.0,
+            "recall": 0.0,
+            "rr": 0.1,
+            "retrieved": [
+              "NDPA s.41",
+              "GAID Sch. 2",
+              "GAID Art. 27",
+              "GAID Sch. 8",
+              "GAID Sch. 9"
+            ]
+          },
+          "U13": {
+            "id": "U13",
+            "hit": 0.0,
+            "recall": 0.0,
+            "rr": 0.0,
+            "retrieved": [
+              "GAID Sch. 4",
+              "GAID Sch. 8",
+              "GAID Sch. 8",
+              "GAID Sch. 4",
+              "GAID Sch. 2"
+            ]
+          },
+          "U14": {
+            "id": "U14",
+            "hit": 0.0,
+            "recall": 0.0,
+            "rr": 0.0,
+            "retrieved": [
+              "GAID Sch. 2",
+              "GAID Sch. 2",
+              "GAID Sch. 9",
+              "GAID Sch. 2",
+              "NDPA s.22"
+            ]
+          },
+          "U15": {
+            "id": "U15",
+            "hit": 0.0,
+            "recall": 0.0,
+            "rr": 0.0,
+            "retrieved": [
+              "GAID Sch. 9",
+              "GAID Art. 39",
+              "GAID Sch. 2",
+              "GAID Sch. 8",
+              "GAID Art. 27"
+            ]
+          },
+          "U16": {
+            "id": "U16",
+            "hit": 1.0,
+            "recall": 0.5,
+            "rr": 1.0,
+            "retrieved": [
+              "GAID Art. 34",
+              "GAID Sch. 9",
+              "NDPA s.41",
+              "GAID Sch. 2",
+              "GAID Sch. 8"
+            ]
+          },
+          "U17": {
+            "id": "U17",
+            "hit": 0.0,
+            "recall": 0.0,
+            "rr": 0.0,
+            "retrieved": [
+              "GAID Sch. 2",
+              "GAID Sch. 2",
+              "GAID Sch. 2",
+              "NDPA s.41",
+              "GAID Sch. 2"
+            ]
+          },
+          "U18": {
+            "id": "U18",
+            "hit": 0.0,
+            "recall": 0.0,
+            "rr": 0.0,
+            "retrieved": [
+              "GAID Sch. 4",
+              "GAID Sch. 8",
+              "GAID Sch. 8",
+              "GAID Sch. 2",
+              "GAID Sch. 2"
+            ]
+          },
+          "U19": {
+            "id": "U19",
+            "hit": 1.0,
+            "recall": 0.5,
+            "rr": 1.0,
+            "retrieved": [
+              "GAID Art. 19",
+              "GAID Art. 17",
+              "GAID Sch. 8",
+              "GAID Sch. 9",
+              "GAID Art. 43"
+            ]
           }
         }
       },
@@ -2740,10 +3091,10 @@
             "mrr_at_10": 0.5863095238095238
           },
           "user_written": {
-            "n": 10,
-            "hit_at_5": 0.7,
-            "recall_at_5": 0.23166666666666663,
-            "mrr_at_10": 0.33333333333333337
+            "n": 19,
+            "hit_at_5": 0.42105263157894735,
+            "recall_at_5": 0.17456140350877192,
+            "mrr_at_10": 0.22807017543859648
           }
         },
         "questions": {
@@ -3615,7 +3966,124 @@
               "GAID Sch. 2",
               "GAID Sch. 9",
               "NDPA s.2",
-              "GAID Sch. 1"
+              "GAID Art. 31"
+            ]
+          },
+          "U11": {
+            "id": "U11",
+            "hit": 0.0,
+            "recall": 0.0,
+            "rr": 0.0,
+            "retrieved": [
+              "GAID Sch. 4",
+              "GAID Sch. 9",
+              "GAID Sch. 2",
+              "NDPA s.22",
+              "GAID Art. 33"
+            ]
+          },
+          "U12": {
+            "id": "U12",
+            "hit": 0.0,
+            "recall": 0.0,
+            "rr": 0.0,
+            "retrieved": [
+              "GAID Sch. 9",
+              "GAID Sch. 8",
+              "GAID Art. 27",
+              "NDPA s.40",
+              "GAID Art. 39"
+            ]
+          },
+          "U13": {
+            "id": "U13",
+            "hit": 0.0,
+            "recall": 0.0,
+            "rr": 0.0,
+            "retrieved": [
+              "GAID Sch. 8",
+              "GAID Sch. 8",
+              "GAID Sch. 4",
+              "GAID Sch. 4",
+              "GAID Sch. 4"
+            ]
+          },
+          "U14": {
+            "id": "U14",
+            "hit": 0.0,
+            "recall": 0.0,
+            "rr": 0.0,
+            "retrieved": [
+              "GAID Sch. 8",
+              "NDPA s.22",
+              "GAID Sch. 2",
+              "GAID Sch. 2",
+              "GAID Art. 38"
+            ]
+          },
+          "U15": {
+            "id": "U15",
+            "hit": 0.0,
+            "recall": 0.0,
+            "rr": 0.0,
+            "retrieved": [
+              "GAID Sch. 2",
+              "GAID Art. 9",
+              "GAID Sch. 9",
+              "GAID Sch. 4",
+              "GAID Art. 39"
+            ]
+          },
+          "U16": {
+            "id": "U16",
+            "hit": 0.0,
+            "recall": 0.0,
+            "rr": 0.0,
+            "retrieved": [
+              "GAID Sch. 2",
+              "GAID Art. 6",
+              "GAID Sch. 8",
+              "GAID Art. 27",
+              "GAID Sch. 4"
+            ]
+          },
+          "U17": {
+            "id": "U17",
+            "hit": 0.0,
+            "recall": 0.0,
+            "rr": 0.0,
+            "retrieved": [
+              "GAID Sch. 2",
+              "GAID Sch. 2",
+              "NDPA s.22",
+              "GAID Sch. 8",
+              "GAID Sch. 4"
+            ]
+          },
+          "U18": {
+            "id": "U18",
+            "hit": 0.0,
+            "recall": 0.0,
+            "rr": 0.0,
+            "retrieved": [
+              "GAID Sch. 8",
+              "GAID Sch. 4",
+              "GAID Art. 52",
+              "GAID Art. 2",
+              "GAID Sch. 4"
+            ]
+          },
+          "U19": {
+            "id": "U19",
+            "hit": 1.0,
+            "recall": 1.0,
+            "rr": 1.0,
+            "retrieved": [
+              "GAID Art. 19",
+              "GAID Art. 17",
+              "GAID Art. 31",
+              "GAID Art. 7",
+              "GAID Sch. 8"
             ]
           }
         }
@@ -3636,10 +4104,10 @@
             "mrr_at_10": 0.6488095238095238
           },
           "user_written": {
-            "n": 10,
-            "hit_at_5": 0.7,
-            "recall_at_5": 0.23166666666666663,
-            "mrr_at_10": 0.33333333333333337
+            "n": 19,
+            "hit_at_5": 0.42105263157894735,
+            "recall_at_5": 0.17456140350877192,
+            "mrr_at_10": 0.22807017543859648
           }
         },
         "questions": {
@@ -4511,7 +4979,124 @@
               "GAID Sch. 2",
               "GAID Sch. 9",
               "NDPA s.2",
-              "GAID Sch. 1"
+              "GAID Art. 31"
+            ]
+          },
+          "U11": {
+            "id": "U11",
+            "hit": 0.0,
+            "recall": 0.0,
+            "rr": 0.0,
+            "retrieved": [
+              "GAID Sch. 4",
+              "GAID Sch. 9",
+              "GAID Sch. 2",
+              "NDPA s.22",
+              "GAID Art. 33"
+            ]
+          },
+          "U12": {
+            "id": "U12",
+            "hit": 0.0,
+            "recall": 0.0,
+            "rr": 0.0,
+            "retrieved": [
+              "GAID Sch. 9",
+              "GAID Sch. 8",
+              "GAID Art. 27",
+              "NDPA s.40",
+              "GAID Art. 39"
+            ]
+          },
+          "U13": {
+            "id": "U13",
+            "hit": 0.0,
+            "recall": 0.0,
+            "rr": 0.0,
+            "retrieved": [
+              "GAID Sch. 8",
+              "GAID Sch. 8",
+              "GAID Sch. 4",
+              "GAID Sch. 4",
+              "GAID Sch. 4"
+            ]
+          },
+          "U14": {
+            "id": "U14",
+            "hit": 0.0,
+            "recall": 0.0,
+            "rr": 0.0,
+            "retrieved": [
+              "GAID Sch. 8",
+              "NDPA s.22",
+              "GAID Sch. 2",
+              "GAID Sch. 2",
+              "GAID Art. 38"
+            ]
+          },
+          "U15": {
+            "id": "U15",
+            "hit": 0.0,
+            "recall": 0.0,
+            "rr": 0.0,
+            "retrieved": [
+              "GAID Sch. 2",
+              "GAID Art. 9",
+              "GAID Sch. 9",
+              "GAID Sch. 4",
+              "GAID Art. 39"
+            ]
+          },
+          "U16": {
+            "id": "U16",
+            "hit": 0.0,
+            "recall": 0.0,
+            "rr": 0.0,
+            "retrieved": [
+              "GAID Sch. 2",
+              "GAID Art. 6",
+              "GAID Sch. 8",
+              "GAID Art. 27",
+              "GAID Sch. 4"
+            ]
+          },
+          "U17": {
+            "id": "U17",
+            "hit": 0.0,
+            "recall": 0.0,
+            "rr": 0.0,
+            "retrieved": [
+              "GAID Sch. 2",
+              "GAID Sch. 2",
+              "NDPA s.22",
+              "GAID Sch. 8",
+              "GAID Sch. 4"
+            ]
+          },
+          "U18": {
+            "id": "U18",
+            "hit": 0.0,
+            "recall": 0.0,
+            "rr": 0.0,
+            "retrieved": [
+              "GAID Sch. 8",
+              "GAID Sch. 4",
+              "GAID Art. 52",
+              "GAID Art. 2",
+              "GAID Sch. 4"
+            ]
+          },
+          "U19": {
+            "id": "U19",
+            "hit": 1.0,
+            "recall": 1.0,
+            "rr": 1.0,
+            "retrieved": [
+              "GAID Art. 19",
+              "GAID Art. 17",
+              "GAID Art. 31",
+              "GAID Art. 7",
+              "GAID Sch. 8"
             ]
           }
         }
@@ -4532,10 +5117,10 @@
             "mrr_at_10": 0.6547619047619048
           },
           "user_written": {
-            "n": 10,
-            "hit_at_5": 0.7,
-            "recall_at_5": 0.23166666666666663,
-            "mrr_at_10": 0.37777777777777777
+            "n": 19,
+            "hit_at_5": 0.42105263157894735,
+            "recall_at_5": 0.17456140350877192,
+            "mrr_at_10": 0.2589807852965748
           }
         },
         "questions": {
@@ -5407,7 +5992,124 @@
               "GAID Sch. 2",
               "GAID Sch. 9",
               "NDPA s.2",
-              "GAID Sch. 1"
+              "GAID Art. 31"
+            ]
+          },
+          "U11": {
+            "id": "U11",
+            "hit": 0.0,
+            "recall": 0.0,
+            "rr": 0.0,
+            "retrieved": [
+              "GAID Sch. 4",
+              "GAID Sch. 9",
+              "GAID Sch. 2",
+              "NDPA s.22",
+              "GAID Art. 33"
+            ]
+          },
+          "U12": {
+            "id": "U12",
+            "hit": 0.0,
+            "recall": 0.0,
+            "rr": 0.0,
+            "retrieved": [
+              "GAID Sch. 9",
+              "GAID Sch. 8",
+              "GAID Art. 27",
+              "NDPA s.40",
+              "GAID Art. 39"
+            ]
+          },
+          "U13": {
+            "id": "U13",
+            "hit": 0.0,
+            "recall": 0.0,
+            "rr": 0.0,
+            "retrieved": [
+              "GAID Sch. 8",
+              "GAID Sch. 4",
+              "GAID Art. 52",
+              "GAID Sch. 9",
+              "GAID Sch. 2"
+            ]
+          },
+          "U14": {
+            "id": "U14",
+            "hit": 0.0,
+            "recall": 0.0,
+            "rr": 0.0,
+            "retrieved": [
+              "GAID Sch. 8",
+              "NDPA s.22",
+              "GAID Sch. 2",
+              "GAID Art. 38",
+              "GAID Art. 41"
+            ]
+          },
+          "U15": {
+            "id": "U15",
+            "hit": 0.0,
+            "recall": 0.0,
+            "rr": 0.0,
+            "retrieved": [
+              "GAID Sch. 2",
+              "GAID Art. 9",
+              "GAID Sch. 9",
+              "GAID Sch. 4",
+              "GAID Art. 39"
+            ]
+          },
+          "U16": {
+            "id": "U16",
+            "hit": 0.0,
+            "recall": 0.0,
+            "rr": 0.0,
+            "retrieved": [
+              "GAID Sch. 2",
+              "GAID Art. 6",
+              "GAID Sch. 8",
+              "GAID Art. 27",
+              "GAID Sch. 4"
+            ]
+          },
+          "U17": {
+            "id": "U17",
+            "hit": 0.0,
+            "recall": 0.0,
+            "rr": 0.0,
+            "retrieved": [
+              "GAID Sch. 2",
+              "NDPA s.22",
+              "GAID Sch. 8",
+              "GAID Sch. 4",
+              "GAID Art. 39"
+            ]
+          },
+          "U18": {
+            "id": "U18",
+            "hit": 0.0,
+            "recall": 0.0,
+            "rr": 0.14285714285714285,
+            "retrieved": [
+              "GAID Sch. 8",
+              "GAID Sch. 4",
+              "GAID Art. 52",
+              "GAID Art. 2",
+              "GAID Art. 39"
+            ]
+          },
+          "U19": {
+            "id": "U19",
+            "hit": 1.0,
+            "recall": 1.0,
+            "rr": 1.0,
+            "retrieved": [
+              "GAID Art. 19",
+              "GAID Art. 17",
+              "GAID Art. 31",
+              "GAID Art. 7",
+              "GAID Sch. 8"
             ]
           }
         }
@@ -5428,10 +6130,10 @@
             "mrr_at_10": 0.6607142857142857
           },
           "user_written": {
-            "n": 10,
-            "hit_at_5": 0.7,
-            "recall_at_5": 0.335,
-            "mrr_at_10": 0.5111111111111111
+            "n": 19,
+            "hit_at_5": 0.42105263157894735,
+            "recall_at_5": 0.22894736842105262,
+            "mrr_at_10": 0.3304093567251462
           }
         },
         "questions": {
@@ -6289,8 +6991,8 @@
               "GAID Art. 9",
               "GAID Sch. 7 para. 4",
               "GAID Art. 17",
-              "NDPA s.44",
-              "GAID Sch. 7"
+              "GAID Art. 19",
+              "NDPA s.44"
             ]
           },
           "U10": {
@@ -6301,9 +7003,126 @@
             "retrieved": [
               "GAID Art. 6",
               "NDPA s.2",
-              "GAID Sch. 1",
               "GAID Sch. 2",
-              "GAID Art. 31"
+              "GAID Art. 31",
+              "GAID Sch. 1"
+            ]
+          },
+          "U11": {
+            "id": "U11",
+            "hit": 0.0,
+            "recall": 0.0,
+            "rr": 0.0,
+            "retrieved": [
+              "NDPA s.22",
+              "GAID Art. 33",
+              "GAID Art. 29",
+              "GAID Sch. 4",
+              "GAID Sch. 9"
+            ]
+          },
+          "U12": {
+            "id": "U12",
+            "hit": 0.0,
+            "recall": 0.0,
+            "rr": 0.0,
+            "retrieved": [
+              "GAID Art. 27",
+              "GAID Sch. 9",
+              "NDPA s.40",
+              "GAID Sch. 8",
+              "GAID Art. 39"
+            ]
+          },
+          "U13": {
+            "id": "U13",
+            "hit": 0.0,
+            "recall": 0.0,
+            "rr": 0.0,
+            "retrieved": [
+              "GAID Art. 52",
+              "GAID Sch. 8",
+              "GAID Art. 43",
+              "GAID Sch. 5",
+              "GAID Art. 27"
+            ]
+          },
+          "U14": {
+            "id": "U14",
+            "hit": 0.0,
+            "recall": 0.0,
+            "rr": 0.0,
+            "retrieved": [
+              "NDPA s.22",
+              "GAID Art. 38",
+              "GAID Art. 41",
+              "GAID Sch. 8",
+              "GAID Art. 46"
+            ]
+          },
+          "U15": {
+            "id": "U15",
+            "hit": 0.0,
+            "recall": 0.0,
+            "rr": 0.0,
+            "retrieved": [
+              "GAID Art. 9",
+              "GAID Art. 39",
+              "GAID Art. 33",
+              "GAID Art. 27",
+              "GAID Art. 10"
+            ]
+          },
+          "U16": {
+            "id": "U16",
+            "hit": 0.0,
+            "recall": 0.0,
+            "rr": 0.0,
+            "retrieved": [
+              "GAID Art. 6",
+              "GAID Art. 27",
+              "GAID Sch. 5",
+              "NDPA s.65",
+              "NDPA s.53"
+            ]
+          },
+          "U17": {
+            "id": "U17",
+            "hit": 0.0,
+            "recall": 0.0,
+            "rr": 0.0,
+            "retrieved": [
+              "NDPA s.22",
+              "GAID Art. 39",
+              "GAID Sch. 2",
+              "GAID Sch. 8",
+              "NDPA s.27"
+            ]
+          },
+          "U18": {
+            "id": "U18",
+            "hit": 0.0,
+            "recall": 0.0,
+            "rr": 0.16666666666666666,
+            "retrieved": [
+              "GAID Art. 52",
+              "GAID Art. 2",
+              "GAID Art. 39",
+              "GAID Art. 27",
+              "GAID Sch. 8"
+            ]
+          },
+          "U19": {
+            "id": "U19",
+            "hit": 1.0,
+            "recall": 1.0,
+            "rr": 1.0,
+            "retrieved": [
+              "GAID Art. 19",
+              "GAID Art. 17",
+              "GAID Art. 31",
+              "GAID Art. 7",
+              "GAID Art. 43"
             ]
           }
         }
@@ -6844,8 +7663,8 @@
           "GAID Art. 9",
           "GAID Sch. 7 para. 4",
           "GAID Art. 17",
-          "NDPA s.44",
-          "GAID Sch. 7"
+          "GAID Art. 19",
+          "NDPA s.44"
         ],
         "recall": 0.5
       },
@@ -6860,44 +7679,172 @@
         "retrieved": [
           "GAID Art. 6",
           "NDPA s.2",
-          "GAID Sch. 1",
           "GAID Sch. 2",
-          "GAID Art. 31"
+          "GAID Art. 31",
+          "GAID Sch. 1"
         ],
         "recall": 0.3333333333333333
+      },
+      {
+        "id": "U11",
+        "question": "I run a supermarket in Ibadan with 22 employees. We recently installed CCTV cameras around the shop, including the checkout counters and stockroom, because of theft. Do I need to inform customers and staff that they are being recorded, and how long can we keep the recordings?",
+        "relevant": [
+          "NDPA s.27",
+          "NDPA s.24"
+        ],
+        "retrieved": [
+          "NDPA s.22",
+          "GAID Art. 33",
+          "GAID Art. 29",
+          "GAID Sch. 4",
+          "GAID Sch. 9"
+        ],
+        "recall": 0.0
+      },
+      {
+        "id": "U12",
+        "question": "I own a furniture business in Lekki, Lagos. We have collected over 800 customers' phone numbers and email addresses through purchases over the last three years. I want to start sending them promotional messages whenever we have new products or discounts. Am I allowed to use the contact details we already have?",
+        "relevant": [
+          "GAID Art. 18",
+          "NDPA s.36"
+        ],
+        "retrieved": [
+          "GAID Art. 27",
+          "GAID Sch. 9",
+          "NDPA s.40",
+          "GAID Sch. 8",
+          "GAID Art. 39"
+        ],
+        "recall": 0.0
+      },
+      {
+        "id": "U13",
+        "question": "I manage a diagnostic laboratory in Port Harcourt. Some patients ask us to send their test results through WhatsApp, while others have their spouses or relatives call us to request their results. Are we allowed to share results this way, and what precautions should we take?",
+        "relevant": [
+          "NDPA s.30",
+          "NDPA s.39"
+        ],
+        "retrieved": [
+          "GAID Art. 52",
+          "GAID Sch. 8",
+          "GAID Art. 43",
+          "GAID Sch. 5",
+          "GAID Art. 27"
+        ],
+        "recall": 0.0
+      },
+      {
+        "id": "U14",
+        "question": "I am the HR manager of a construction company in Abuja with about 120 employees. We keep copies of employees' identity cards, bank details, salary records, medical reports and next-of-kin information in a shared folder accessible to the management team. Is there anything wrong with this arrangement, and how long should we keep the records of employees who have left the company?",
+        "relevant": [
+          "NDPA s.39",
+          "NDPA s.24",
+          "NDPA s.30"
+        ],
+        "retrieved": [
+          "NDPA s.22",
+          "GAID Art. 38",
+          "GAID Art. 41",
+          "GAID Sch. 8",
+          "GAID Art. 46"
+        ],
+        "recall": 0.0
+      },
+      {
+        "id": "U15",
+        "question": "I run a car rental business in Enugu. A former customer recently sent us an email asking for a copy of every piece of information we have about him, including his driver's licence, booking history and previous correspondence. Are we required to provide all this information, and how much time do we have to respond?",
+        "relevant": [
+          "NDPA s.34"
+        ],
+        "retrieved": [
+          "GAID Art. 9",
+          "GAID Art. 39",
+          "GAID Art. 33",
+          "GAID Art. 27",
+          "GAID Art. 10"
+        ],
+        "recall": 0.0
+      },
+      {
+        "id": "U16",
+        "question": "We are a manufacturing company in Ogun State with 85 employees. We recently decided to outsource our payroll to a company based in Lagos, which will have access to our employees' bank details, salaries and tax information. If something happens to that information while it is in their possession, who will be held responsible, and what should we have in place before sharing it?",
+        "relevant": [
+          "NDPA s.29",
+          "GAID Art. 34"
+        ],
+        "retrieved": [
+          "GAID Art. 6",
+          "GAID Art. 27",
+          "GAID Sch. 5",
+          "NDPA s.65",
+          "NDPA s.53"
+        ],
+        "recall": 0.0
+      },
+      {
+        "id": "U17",
+        "question": "I manage a hotel in Calabar. We collect guests' names, phone numbers, home addresses and copies of their identity cards when they check in. We sometimes share our guest list with companies that organise conferences at our hotel. Are we allowed to do this, and do we need to keep all these records after guests have checked out?",
+        "relevant": [
+          "NDPA s.25",
+          "NDPA s.24"
+        ],
+        "retrieved": [
+          "NDPA s.22",
+          "GAID Art. 39",
+          "GAID Sch. 2",
+          "GAID Sch. 8",
+          "NDPA s.27"
+        ],
+        "recall": 0.0
+      },
+      {
+        "id": "U18",
+        "question": "I coordinate an NGO in Kaduna that provides educational support and food assistance to low-income families. We collect beneficiaries' names, photographs, household income information and details about their children. Our donors sometimes request this information as evidence of how their funds were used. Can we share these records with them?",
+        "relevant": [
+          "NDPA s.25",
+          "NDPA s.31"
+        ],
+        "retrieved": [
+          "GAID Art. 52",
+          "GAID Art. 2",
+          "GAID Art. 39",
+          "GAID Art. 27",
+          "GAID Sch. 8"
+        ],
+        "recall": 0.0
       }
     ],
     "score_separation": {
       "in_scope": {
-        "n": 67,
+        "n": 76,
         "top_dense_similarity": {
-          "min": 0.5576,
-          "median": 0.6927,
+          "min": 0.5577,
+          "median": 0.6913,
           "max": 0.8481
         },
         "top_bm25": {
           "min": 5.3998,
-          "median": 9.4571,
+          "median": 10.7861,
           "max": 39.7599
         }
       },
       "out_of_scope": {
-        "n": 10,
+        "n": 11,
         "top_dense_similarity": {
           "min": 0.5897,
-          "median": 0.6438,
-          "max": 0.698
+          "median": 0.6395,
+          "max": 0.6979
         },
         "top_bm25": {
           "min": 2.6525,
-          "median": 6.045,
-          "max": 8.8597
+          "median": 6.1437,
+          "max": 20.5133
         }
       },
       "out_of_scope_questions": [
         {
           "id": "X01",
-          "top_dense_similarity": 0.6559,
+          "top_dense_similarity": 0.656,
           "top_bm25": 8.6147
         },
         {
@@ -6917,12 +7864,12 @@
         },
         {
           "id": "X05",
-          "top_dense_similarity": 0.6669,
+          "top_dense_similarity": 0.667,
           "top_bm25": 4.3376
         },
         {
           "id": "X06",
-          "top_dense_similarity": 0.6394,
+          "top_dense_similarity": 0.6395,
           "top_bm25": 6.242
         },
         {
@@ -6937,13 +7884,18 @@
         },
         {
           "id": "X09",
-          "top_dense_similarity": 0.6585,
+          "top_dense_similarity": 0.6586,
           "top_bm25": 5.9462
         },
         {
           "id": "X10",
-          "top_dense_similarity": 0.698,
+          "top_dense_similarity": 0.6979,
           "top_bm25": 4.8161
+        },
+        {
+          "id": "X11",
+          "top_dense_similarity": 0.6274,
+          "top_bm25": 20.5133
         }
       ]
     }

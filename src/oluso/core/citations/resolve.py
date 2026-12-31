@@ -127,6 +127,51 @@ def resolve_text(unit: CorpusUnit, path: tuple[str, ...]) -> str | None:
     return "\n".join(lines) if lines is not None else None
 
 
+def _children(lines: list[str], start: int, end: int, own_line: bool) -> list[tuple[str, int, int]]:
+    """Direct sub-provisions inside lines[start:end]: (value, start, end) for each.
+
+    The first marker after the provision's own line sets the child level; only markers of
+    that kind count, so "(b)" inside "(1)" is not a child of the section itself.
+    """
+    first = start + 1 if own_line else start
+    kind = next((m.kind for line in lines[first:end] if (m := marker_of(line))), None)
+    out: list[tuple[str, int, int]] = []
+    for i in range(first, end):
+        marker = marker_of(lines[i])
+        if marker is None or marker.kind != kind:
+            continue
+        stop = i + 1
+        while stop < end and not _ends(marker, lines[stop]):
+            stop += 1
+        out.append((marker.value, i, stop))
+    return out
+
+
+def full_paths(unit: CorpusUnit, path: tuple[str, ...]) -> list[tuple[str, ...]]:
+    """Every complete path in ``unit`` that ``path`` could mean, level by level.
+
+    A path that exists exactly is returned alone. Otherwise one level may have been left
+    out, as models write "s.34(b)" for s.34(1)(b): each way of filling that level in is
+    returned, so the caller can tell one match from several.
+    """
+    lines = unit.text.split("\n")
+    exact: list[tuple[str, ...]] = []
+    filled: list[tuple[str, ...]] = []
+
+    def walk(span: tuple[int, int], done: tuple[str, ...], rest: tuple[str, ...], skipped: bool):
+        if not rest:
+            (filled if skipped else exact).append(done)
+            return
+        for value, s, e in _children(lines, span[0], span[1], own_line=bool(done)):
+            if value == rest[0]:
+                walk((s, e), (*done, value), rest[1:], skipped)
+            if not skipped:
+                walk((s, e), (*done, value), rest, True)
+
+    walk((0, len(lines)), (), path, False)
+    return exact or list(dict.fromkeys(filled))
+
+
 def child_markers(unit: CorpusUnit, path: tuple[str, ...], kind: str) -> list[str]:
     """Markers of the given kind directly listed inside ``path``, in order.
 

@@ -30,15 +30,17 @@ answers it?
   threshold in Milestone 3.
 
 Golden set re-frozen 2026-12-28: wording only; questions and answer key unchanged.
+Golden set `draft-2` (2026-12-28): adds the owner's questions U11 to U19 and one out-of-scope probe (X11, her U20), written after the Milestone 3 fixes and before any of their scores; nothing else changed. They are held out, and reported separately in the Ask the Law results as the fairest test of those fixes. On search alone (no query rewriting), only one of U11 to U19 (U19, on cookies) finds a listed provision in the top five, against seven of U01 to U10, so the owner's group falls from 70% to 42% hit@5. Long, everyday questions are the weak spot; the rewriting step in Ask the Law exists for exactly this, and the next live run will show how much it recovers.
+Golden set `draft-3` (2026-12-28): records the owner's review of those ten (all confirmed). The rest of the answer key is still unreviewed, so results stay provisional.
 
 ### Results
 
 <!-- BEGIN GENERATED: retrieval (make eval) -->
 
-> **Provisional: answer key not yet human-reviewed.** The answer key (golden set version `draft-1`) is a draft, not yet human-reviewed: the project owner has still to confirm it. Treat every number below as provisional.
+> **Provisional: answer key not yet human-reviewed.** The answer key (golden set version `draft-3`) is a draft, not yet human-reviewed: the project owner has still to confirm it. Treat every number below as provisional.
 
 - Run: 2026-12-28 · corpus `NDPA-2023 / GAID-2025` (parser 1.2.0) · model `BAAI/bge-small-en-v1.5` (fastembed 0.9.1)
-- Golden set `draft-1`, SHA-256 `224ce4928f0b…`: 28 test, 29 dev, 10 owner-written questions, 10 out-of-scope probes
+- Golden set `draft-3`, SHA-256 `e393ba76c813…`: 28 test, 29 dev, 19 owner-written questions, 11 out-of-scope probes
 - Metrics at provision level: hit@5, recall@5, MRR@10. Headline configuration: **… + templates down-weighted**.
 
 #### Test (held out) (n = 28)
@@ -65,17 +67,17 @@ Golden set re-frozen 2026-12-28: wording only; questions and answer key unchange
 | … + one chunk per provision | 83% | 71% | 0.66 |
 | **… + templates down-weighted** | 83% | 73% | 0.68 |
 
-#### Owner's questions (n = 10)
+#### Owner's questions (n = 19)
 
 | Configuration | hit@5 | recall@5 | MRR@10 |
 |---|---|---|---|
-| BM25 only | 60% | 18% | 0.29 |
-| Dense only | 60% | 26% | 0.42 |
-| Dense only, no BGE query prefix | 50% | 24% | 0.42 |
-| Hybrid (RRF) | 70% | 23% | 0.33 |
-| Hybrid + reference boost | 70% | 23% | 0.33 |
-| … + one chunk per provision | 70% | 23% | 0.38 |
-| **… + templates down-weighted** | 70% | 34% | 0.51 |
+| BM25 only | 37% | 14% | 0.22 |
+| Dense only | 42% | 19% | 0.30 |
+| Dense only, no BGE query prefix | 37% | 18% | 0.33 |
+| Hybrid (RRF) | 42% | 17% | 0.23 |
+| Hybrid + reference boost | 42% | 17% | 0.23 |
+| … + one chunk per provision | 42% | 17% | 0.26 |
+| **… + templates down-weighted** | 42% | 23% | 0.33 |
 
 #### Headline configuration by question style (test and dev)
 
@@ -123,8 +125,16 @@ Recall@5 below 100%. *Retrieved* lists the provisions of the top 5 chunks.
 | U06 | We're a microfinance bank. When is the yearly data protection audit due, and can we submit it ourselves? | GAID Art. 10, GAID Art. 9, GAID Sch. 7 para. 3, NDPA s.33 | GAID Art. 10, NDPA s.23, GAID Art. 13, NDPA s.22, NDPA s.33 | 50% |
 | U07 | A customer emailed asking us to delete everything we have about her. Do we have to do it? | NDPA s.34, GAID Art. 38 | GAID Art. 41, GAID Art. 38, GAID Art. 40, GAID Sch. 8, GAID Art. 24 | 50% |
 | U08 | Our church in Port Harcourt keeps a database of about 1,500 members, with their birthdays and home addresses. Does this law affect us? | NDPA s.2, GAID Sch. 7 para. 6, NDPA s.30 | GAID Sch. 2, NDPA s.9, GAID Art. 1, NDPA Sch., GAID Sch. 8 | 0% |
-| U09 | My e-commerce business is small, only about 150 customers through Instagram and our website. Since we're so small, can we ignore registration? | GAID Sch. 7 para. 1, GAID Sch. 7 para. 4, GAID Sch. 7 para. 3, NDPA s.44 | GAID Art. 9, GAID Sch. 7 para. 4, GAID Art. 17, NDPA s.44, GAID Sch. 7 | 50% |
-| U10 | I fix phones and laptops in Computer Village, and customers leave their devices with us for days. Does data protection apply to a repair shop like mine? | GAID Sch. 7 para. 1, NDPA s.2, GAID Sch. 7 para. 4 | GAID Art. 6, NDPA s.2, GAID Sch. 1, GAID Sch. 2, GAID Art. 31 | 33% |
+| U09 | My e-commerce business is small, only about 150 customers through Instagram and our website. Since we're so small, can we ignore registration? | GAID Sch. 7 para. 1, GAID Sch. 7 para. 4, GAID Sch. 7 para. 3, NDPA s.44 | GAID Art. 9, GAID Sch. 7 para. 4, GAID Art. 17, GAID Art. 19, NDPA s.44 | 50% |
+| U10 | I fix phones and laptops in Computer Village, and customers leave their devices with us for days. Does data protection apply to a repair shop like mine? | GAID Sch. 7 para. 1, NDPA s.2, GAID Sch. 7 para. 4 | GAID Art. 6, NDPA s.2, GAID Sch. 2, GAID Art. 31, GAID Sch. 1 | 33% |
+| U11 | I run a supermarket in Ibadan with 22 employees. We recently installed CCTV cameras around the shop, including the checkout counters and stockroom, because of theft. Do I need to inform customers and staff that they are being recorded, and how long can we keep the recordings? | NDPA s.27, NDPA s.24 | NDPA s.22, GAID Art. 33, GAID Art. 29, GAID Sch. 4, GAID Sch. 9 | 0% |
+| U12 | I own a furniture business in Lekki, Lagos. We have collected over 800 customers' phone numbers and email addresses through purchases over the last three years. I want to start sending them promotional messages whenever we have new products or discounts. Am I allowed to use the contact details we already have? | GAID Art. 18, NDPA s.36 | GAID Art. 27, GAID Sch. 9, NDPA s.40, GAID Sch. 8, GAID Art. 39 | 0% |
+| U13 | I manage a diagnostic laboratory in Port Harcourt. Some patients ask us to send their test results through WhatsApp, while others have their spouses or relatives call us to request their results. Are we allowed to share results this way, and what precautions should we take? | NDPA s.30, NDPA s.39 | GAID Art. 52, GAID Sch. 8, GAID Art. 43, GAID Sch. 5, GAID Art. 27 | 0% |
+| U14 | I am the HR manager of a construction company in Abuja with about 120 employees. We keep copies of employees' identity cards, bank details, salary records, medical reports and next-of-kin information in a shared folder accessible to the management team. Is there anything wrong with this arrangement, and how long should we keep the records of employees who have left the company? | NDPA s.39, NDPA s.24, NDPA s.30 | NDPA s.22, GAID Art. 38, GAID Art. 41, GAID Sch. 8, GAID Art. 46 | 0% |
+| U15 | I run a car rental business in Enugu. A former customer recently sent us an email asking for a copy of every piece of information we have about him, including his driver's licence, booking history and previous correspondence. Are we required to provide all this information, and how much time do we have to respond? | NDPA s.34 | GAID Art. 9, GAID Art. 39, GAID Art. 33, GAID Art. 27, GAID Art. 10 | 0% |
+| U16 | We are a manufacturing company in Ogun State with 85 employees. We recently decided to outsource our payroll to a company based in Lagos, which will have access to our employees' bank details, salaries and tax information. If something happens to that information while it is in their possession, who will be held responsible, and what should we have in place before sharing it? | NDPA s.29, GAID Art. 34 | GAID Art. 6, GAID Art. 27, GAID Sch. 5, NDPA s.65, NDPA s.53 | 0% |
+| U17 | I manage a hotel in Calabar. We collect guests' names, phone numbers, home addresses and copies of their identity cards when they check in. We sometimes share our guest list with companies that organise conferences at our hotel. Are we allowed to do this, and do we need to keep all these records after guests have checked out? | NDPA s.25, NDPA s.24 | NDPA s.22, GAID Art. 39, GAID Sch. 2, GAID Sch. 8, NDPA s.27 | 0% |
+| U18 | I coordinate an NGO in Kaduna that provides educational support and food assistance to low-income families. We collect beneficiaries' names, photographs, household income information and details about their children. Our donors sometimes request this information as evidence of how their funds were used. Can we share these records with them? | NDPA s.25, NDPA s.31 | GAID Art. 52, GAID Art. 2, GAID Art. 39, GAID Art. 27, GAID Sch. 8 | 0% |
 
 #### Score separation: in-scope vs out-of-scope (for the M3 threshold)
 
@@ -132,8 +142,8 @@ Best score any chunk receives (min / median / max). No threshold is chosen here.
 
 | Questions | n | Top dense similarity | Top BM25 score |
 |---|---|---|---|
-| in-scope | 67 | 0.558 / 0.693 / 0.848 | 5.4 / 9.5 / 39.8 |
-| out-of-scope | 10 | 0.590 / 0.644 / 0.698 | 2.7 / 6.0 / 8.9 |
+| in-scope | 76 | 0.558 / 0.691 / 0.848 | 5.4 / 10.8 / 39.8 |
+| out-of-scope | 11 | 0.590 / 0.639 / 0.698 | 2.7 / 6.1 / 20.5 |
 
 <!-- END GENERATED: retrieval -->
 
@@ -186,3 +196,107 @@ count over all questions, so those groups are not perfectly blind to the idea.
   best dense similarity and the best BM25 score overlap, so a score threshold alone cannot say
   "not in the corpus". Milestone 3 needs another signal (for example, the model judging the
   retrieved text, with citation validation).
+
+## Ask the Law (Milestone 3)
+
+**Question:** does Olùṣọ́ decline questions the NDPA and GAID do not answer, and do its
+answers cite provisions that really answer the question?
+
+### Method
+
+- **Same frozen answer key** as retrieval. The 11 out-of-scope probes (X01-X11) should be
+  declined; the 28 held-out test questions and the owner's 19 questions should be answered,
+  citing at least one provision the answer key lists.
+- **Declining is the model's judgement on the retrieved text, not a score threshold.** The
+  retrieval results above show in-scope and out-of-scope questions get overlapping scores, so
+  no threshold separates them. The model is shown only the retrieved passages and returns
+  `answerable: false` when they do not answer the question ([ADR 0009](adr/0009-grounded-answers-and-citation-checks.md)).
+- **Search in the law's own words.** Before retrieval, the model rewrites the question into up
+  to three short queries using the NDPA's and GAID's vocabulary ("personal data breach" for
+  "someone hacked our email list"). The question and the queries are searched together and
+  fused by rank. The share of questions where a provision the answer key lists reached the
+  model is reported below.
+- **Every citation is checked deterministically** against the corpus and against the passages
+  retrieved for that question. Citations that cannot be checked are cut back to the whole
+  provision or removed, and an answer left with no checked citation is withheld. Grouped
+  citations such as `[NDPA s.31(2)-(3)]` are expanded into single references first.
+- **Every figure is checked** (numbers, amounts, percentages, time limits): it must appear in a
+  retrieved passage of a provision cited in the same sentence, or the sentence is removed.
+- **Claims that the law is silent** ("not specified", "will be set later") get a caution, because
+  the model sees only part of the law.
+- **Runs with real providers, outside CI,** because it spends free-tier quota:
+  `make eval-ask` on a machine with API keys. Replies are cached on disk for that run, so
+  repeating it costs nothing for questions already asked. The deterministic parts (router,
+  redaction, citation checks, refusal paths) are tested in CI with a fake provider.
+
+### Results
+
+<!-- BEGIN GENERATED: ask (make eval-ask) -->
+
+Waiting for the rerun with prompt version 2 (`make eval-ask` on the owner's machine).
+The first run's results are below.
+
+<!-- END GENERATED: ask -->
+
+### First live run (prompt version 1, 2026-12-28) and what changed
+
+**Provisional: answer key not yet human-reviewed.** 48 questions, demo mode; Groq gave 43 of
+the replies because Gemini was overloaded.
+
+| Check | Result |
+|---|---|
+| Out-of-scope questions declined (10) | 100% |
+| In-scope questions answered (38) | 84% |
+| Answers citing a provision the answer key lists | 88% |
+| Answers where the citation check adjusted or removed a citation | 28% |
+| Provider errors | 0 |
+
+Reading the answers one by one found two that mislead although their citations passed:
+
+- **U05 (hacked email list)** gave the 72-hour rule but cited GAID Sch. 9, which does not state
+  it. The rule is in NDPA s.40 and GAID Art. 33, which search had ranked 9th and 10th.
+- **G40 (fines)** said the amounts would be set later. NDPA s.48 sets them, but search had not
+  found it.
+
+Both trace to plain-language questions missing the provision that answers them, and to checks
+that proved a citation was real but not that it supported the sentence. The changes above
+(search in the law's words, the figures check, the silence caution, grouped citations, prompt
+version 2) respond to these. Searching the eight problem questions in hand-written legal
+wording put a listed provision in the top five for seven of them (not G11, the microfinance
+fee, which needs GAID Sch. 7 para. 3). That was a spot check, not a measurement: the rerun
+table above measures the effect with the real rewriting step.
+
+**A bias to keep in mind when reading the rerun.** These fixes were designed after reading the
+failed answers, and the golden set's questions are the ones that exposed the failures. Gains
+on those questions overstate how well the fixes generalise. Two steps limit this: the search
+prompt's term list is the instruments' own defined terms rather than terms chosen from the
+failures, and a fresh set of questions written after these fixes (not yet drawn up) is the
+honest test. Most of the 28% adjusted citations were valid grouped citations
+the checker could not read, now expanded.
+
+### Known weaknesses
+
+- **The figures check covers numbers only.** A sentence can still overstate a correctly cited
+  provision in words. The Milestone 9 groundedness evaluation samples for that.
+- **The model decides what is out of scope.** A model that answers from its general knowledge
+  despite the instructions is caught only if its citations fail the check. Answers that cite a
+  retrieved provision but overstate what it says are not caught by the deterministic check;
+  the groundedness evaluation in Milestone 9 samples for this.
+- **Only the best passage of each provision is shown to the model** (retrieval keeps one chunk
+  per provision), so a long provision may be answered from part of its text. A sub-provision
+  the model did not see is never cited as checked: it is cut back to the whole provision.
+- **Free-tier models change.** Model IDs come from environment variables, and results always
+  record the provider, model and prompt version that produced them.
+- **Wrong reasoning from correctly cited law (first full live run, 30 December 2026).** U12
+  offered legitimate interest for marketing after quoting the consent rule; U13 used the
+  general grounds for health data without saying it is sensitive; U14 said no retention
+  period is set and treated the company's own managers as third parties. No deterministic
+  check catches these. They need a prompt change and a new live run, measured on fresh
+  questions.
+- **Search still misses some everyday questions.** U16 (outsourced payroll) never retrieved
+  NDPA s.29 or GAID Art. 34; U17 (sharing a guest list) missed s.24 and s.25. A topic map
+  in everyday words, or a re-ranking step, is the planned fix.
+- **The claims check is strict.** A sentence saying the law does not require something is
+  removed unless a cited passage says so itself, so a true sentence ("no fixed number of
+  days is set" for access requests) can be removed. That is the safer error in a compliance
+  tool.

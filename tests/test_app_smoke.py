@@ -15,6 +15,7 @@ DISCLAIMER_START = "Olùṣọ́ is a portfolio project. It is not legal advice"
 
 PAGES = [
     APP_DIR / "Home.py",
+    APP_DIR / "pages" / "4_Ask_the_Law.py",
     APP_DIR / "pages" / "8_Privacy_and_AI_Notice.py",
 ]
 

@@ -90,6 +90,14 @@ class Settings(BaseSettings):
     ollama_host: str = "http://localhost:11434"
     ollama_model: str | None = None
 
+    # Pilot Mode uses the local Ollama model only. An operator may add ONE hosted
+    # provider, and should do so only with a key whose terms exclude training on
+    # submitted data (brief Section 4.5). Unset means nothing leaves the machine.
+    oluso_pilot_hosted_provider: Literal["gemini", "groq"] | None = None
+    # Disk cache of LLM replies, for development and evaluation runs only. Never
+    # switch it on for the public demo: cached prompts can hold what visitors typed.
+    oluso_llm_cache: bool = False
+
 
 # --------------------------------------------------------------------------- #
 # YAML project configuration
@@ -176,6 +184,37 @@ class RetrievalConfig(_Strict):
         return project_root() / self.index_dir
 
 
+class GenerationConfig(_Strict):
+    temperature: float = Field(ge=0, le=2)
+    max_output_tokens: int = Field(ge=64)
+    timeout_seconds: float = Field(gt=0)
+    ollama_timeout_seconds: float = Field(gt=0)
+    ollama_context_tokens: int = Field(ge=2048)
+
+
+class RetryConfig(_Strict):
+    max_retries: int = Field(ge=0)
+    backoff_seconds: float = Field(ge=0)
+    max_wait_seconds: float = Field(ge=0)
+
+
+class AskTheLawConfig(_Strict):
+    rewrite_queries: bool
+    retrieval_k: int = Field(ge=1, le=10)
+    history_turns: int = Field(ge=0)
+    max_question_chars: int = Field(ge=50)
+
+
+class LLMConfig(_Strict):
+    generation: GenerationConfig
+    retries: RetryConfig
+    ask_the_law: AskTheLawConfig
+    cache_dir: str
+
+    def cache_path(self) -> Path:
+        return project_root() / self.cache_dir
+
+
 def _read_yaml(name: str) -> dict:
     path = config_dir() / name
     with path.open(encoding="utf-8") as f:
@@ -203,6 +242,11 @@ def load_deadlines() -> DeadlinesConfig:
 @lru_cache
 def load_retrieval() -> RetrievalConfig:
     return RetrievalConfig.model_validate(_read_yaml("retrieval.yaml"))
+
+
+@lru_cache
+def load_llm() -> LLMConfig:
+    return LLMConfig.model_validate(_read_yaml("llm.yaml"))
 
 
 @lru_cache
