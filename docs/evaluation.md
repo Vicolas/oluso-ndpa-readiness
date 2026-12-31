@@ -325,6 +325,10 @@ the checker could not read, now expanded.
   passages; U14 and U16 now have every key provision.
   Still missing in the replay: GAID Sch. 7 para. 1 (U02), Sch. 7 para. 3 (U03) and NDPA
   s.30 (U13). The live run with search prompt version 3 is the real test.
+- **A provision found without the one it depends on** (second live run). Provision links
+  (ADR 0015) now bring the provisions a found one names or depends on. In the replay, the
+  share of answer-key provisions shown rose from 81% to 85% (82% to 84% without U02 and
+  U03, for which the one hand-written link was made).
 - **The claims check is strict.** A sentence saying the law does not require something is
   removed unless a cited passage says so itself, so a true sentence ("no fixed number of
   days is set" for access requests) can be removed. That is the safer error in a compliance

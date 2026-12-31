@@ -11,8 +11,10 @@ Brief Module C and Section 4.3. The steps, in order:
 3. **Retrieve issue by issue** (``core/retrieval/selection.py``): one search with the
    question itself and one per issue, fused so that the question and each issue have
    one vote each. One passage per provision; a provision the question names
-   ("section 40") goes first. A follow-up question is searched
-   together with the previous one.
+   ("section 40") goes first. A few places go to provisions linked to those found
+   (``core/retrieval/links.py``): GAID Art. 11 with NDPA s.32, the provisions saying
+   who is "of major importance" with any that use the term. A follow-up question is
+   searched together with the previous one.
 4. **Ask the model** for JSON: ``answerable`` and ``answer``. The model is
    shown only the passages, and judges whether they answer the question. This
    is the out-of-scope check: retrieval scores alone cannot make it, because
@@ -54,6 +56,7 @@ from oluso.core.llm.router import ProviderRouter
 from oluso.core.models import Chunk, Message
 from oluso.core.privacy.redaction import Redaction, redact
 from oluso.core.qa.cautions import cautions_for
+from oluso.core.retrieval.links import ProvisionLinks
 from oluso.core.retrieval.models import unit_label
 from oluso.core.retrieval.query_refs import refs_in_query
 from oluso.core.retrieval.selection import fuse_lists, select_passages
@@ -162,6 +165,8 @@ class AskTheLaw:
         search_prompt: str | None = None,
         k: int = 5,
         search_depth: int = 20,
+        links: ProvisionLinks | None = None,
+        link_places: int = 0,
         history_turns: int = 3,
     ) -> None:
         self.retriever = retriever
@@ -172,6 +177,8 @@ class AskTheLaw:
         self.search_prompt = search_prompt  # None: search with the question only
         self.k = k  # passages shown to the model
         self.search_depth = search_depth  # results read from each search
+        self.links = links  # provisions that belong together (core/retrieval/links.py)
+        self.link_places = link_places
         self.history_turns = history_turns
 
     def ask(self, question: str, history: Sequence[Turn] = ()) -> AskAnswer:
@@ -272,7 +279,9 @@ class AskTheLaw:
             ranked = [self.retriever.retrieve(q, k=self.search_depth) for q in queries]
             issue_lists.append(fuse_lists(ranked))
         named = [str(ref) for ref in refs_in_query(question)]
-        return select_passages([question_list, *issue_lists], self.k, named)
+        return select_passages(
+            [question_list, *issue_lists], self.k, named, self.links, self.link_places
+        )
 
     def _reply(
         self,

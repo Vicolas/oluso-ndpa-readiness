@@ -37,6 +37,10 @@ ask_the_law:
   pilot_retrieval_k: 6
   # Results read from each search before the shortlist is chosen.
   search_depth: 20
+  # Places kept for provisions linked to those found (ADR 0015): a DPO question that finds
+  # NDPA s.32 also gets GAID Art. 11 and the Schedule 7 paragraphs on major importance.
+  # Never more than half the passages. 0 switches links off.
+  link_passages: 3
   # Earlier exchanges kept in session memory for follow-up questions.
   history_turns: 3
   # Longer questions are refused before anything is sent.

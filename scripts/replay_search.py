@@ -26,9 +26,11 @@ from collections.abc import Callable, Sequence
 
 import yaml
 
-from oluso.config import project_root
+from oluso.adapters.corpus_files import load_chunks
+from oluso.config import load_sources, project_root
 from oluso.core.models import Chunk
 from oluso.core.retrieval.golden import GoldenSet
+from oluso.core.retrieval.links import ProvisionLinks
 from oluso.core.retrieval.models import unit_label
 from oluso.core.retrieval.query_refs import refs_in_query
 from oluso.core.retrieval.selection import fuse_lists, select_passages
@@ -40,6 +42,8 @@ GOLDEN = ROOT / "evals" / "retrieval" / "golden.yaml"
 # The questions whose answers missed the law in the live run (docs/evaluation.md).
 FOCUS = ["U02", "U03", "U12", "U13", "U14", "U16"]
 DEPTH = 20
+# The "major importance" link was written after reading these two answers (ADR 0015).
+WRITTEN_AFTER = {"U02", "U03"}
 
 
 def _one_per_provision(ranking: Sequence[Chunk], named: list[str], budget: int):
@@ -74,6 +78,16 @@ def issues(budget: int) -> Callable:
     return choose
 
 
+def linked(budget: int, places: int = 3) -> Callable:
+    """With provision links (ADR 0015): up to ``places`` places for linked provisions."""
+    links = ProvisionLinks(load_chunks(load_sources().processed_path()))
+
+    def choose(question_list, query_lists, named):
+        return select_passages([question_list, *query_lists], budget, named, links, places)
+
+    return choose
+
+
 def turns(budget: int) -> Callable:
     """Tried and dropped: the best of each list, then the second best of each, ..."""
 
@@ -91,6 +105,8 @@ METHODS: dict[str, Callable] = {
     "now (10)": issues(10),
     "now, 12": issues(12),
     "turns, 10": turns(10),
+    "links, 10": linked(10),
+    "links, 6": linked(6),
 }
 
 
@@ -100,6 +116,8 @@ def main() -> None:
     questions = {q.id: q for q in golden.questions + golden.user_written}
     retriever = get_retriever()
     found = {m: 0 for m in METHODS}
+    fair = {m: 0 for m in METHODS}
+    fair_total = 0
     complete = {m: 0 for m in METHODS}
     total = 0
     rows = []
@@ -110,11 +128,13 @@ def main() -> None:
         named = [str(r) for r in refs_in_query(q.question)]
         relevant = set(q.relevant)
         total += len(relevant)
+        fair_total += 0 if qid in WRITTEN_AFTER else len(relevant)
         shown = {}
         for name, method in METHODS.items():
             units = {unit_label(c) for c in method(question_list, query_lists, named)}
             hit = relevant & units
             found[name] += len(hit)
+            fair[name] += 0 if qid in WRITTEN_AFTER else len(hit)
             complete[name] += hit == relevant
             shown[name] = hit
         if qid in FOCUS:
@@ -128,6 +148,9 @@ def main() -> None:
             f"{name:<14}{found[name]:>10}/{total} ({found[name] / total:.0%})"
             f"{complete[name]:>18}/{len(replay)}"
         )
+    print(f"\nWithout U02 and U03 ({fair_total} provisions):")
+    for name in METHODS:
+        print(f"  {name:<14}{fair[name]:>4}/{fair_total} ({fair[name] / fair_total:.0%})")
     print("\nThe questions whose answers missed the law:")
     for qid, relevant, shown in rows:
         print(f"  {qid}  key: {', '.join(relevant)}")

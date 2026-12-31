@@ -204,6 +204,7 @@ class AskTheLawConfig(_Strict):
     retrieval_k: int = Field(ge=1, le=12)
     pilot_retrieval_k: int = Field(default=6, ge=1, le=12)
     search_depth: int = Field(default=20, ge=1, le=50)
+    link_passages: int = Field(default=0, ge=0, le=6)
     history_turns: int = Field(ge=0)
     max_question_chars: int = Field(ge=50)
 
